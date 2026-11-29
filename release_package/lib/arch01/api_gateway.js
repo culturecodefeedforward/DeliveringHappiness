@@ -69,15 +69,65 @@ function findExactPaymentCodeMatches(content, registrations) {
     });
 }
 
+const ALLOWED_LEAD_LANES = new Set(['next_dhm', 'vlu_higher_purpose']);
+const VLU_ALLOWED_ANSWER_KEYS = new Set(['me', 'we', 'community', 'actionable', 'consent_accepted', 'model']);
+
+function normalizeVluHigherPurposeAnswers(rawAnswers) {
+    if (!rawAnswers || typeof rawAnswers !== 'object' || Array.isArray(rawAnswers)) {
+        return { ok: false, error: 'INVALID_VLU_ANSWERS', message: 'Thiếu dữ liệu khảo sát Higher Purpose' };
+    }
+    const unknownKeys = Object.keys(rawAnswers).filter(k => !VLU_ALLOWED_ANSWER_KEYS.has(k));
+    if (unknownKeys.length > 0) {
+        return { ok: false, error: 'UNSUPPORTED_VLU_FIELDS', message: 'Chứa trường dữ liệu không được phép' };
+    }
+    if (rawAnswers.consent_accepted !== true) {
+        return { ok: false, error: 'CONSENT_REQUIRED', message: 'Vui lòng xác nhận đồng ý lưu thông tin trước khi gửi' };
+    }
+    const readBoundedText = (val, required) => {
+        if (val === undefined || val === null) return required ? null : '';
+        if (typeof val !== 'string') return null;
+        const trimmed = val.trim();
+        if (required && trimmed.length === 0) return null;
+        if (trimmed.length > 2000) return null;
+        return trimmed;
+    };
+    const me = readBoundedText(rawAnswers.me, true);
+    const we = readBoundedText(rawAnswers.we, true);
+    const community = readBoundedText(rawAnswers.community, true);
+    const actionable = readBoundedText(rawAnswers.actionable, false);
+    if (me === null || we === null || community === null || actionable === null) {
+        return { ok: false, error: 'INVALID_VLU_ANSWERS', message: 'Vui lòng điền đủ 3 cột ME, WE, COMMUNITY (tối đa 2.000 ký tự mỗi ô)' };
+    }
+    return {
+        ok: true,
+        answers: {
+            model: 'higher_purpose_me_we_community_v1',
+            consent_accepted: true,
+            me,
+            we,
+            community,
+            actionable
+        }
+    };
+}
+
 /**
- * 1. Tiếp nhận Form Quan tâm (Leads)
+ * 1. Tiếp nhận Form Quan tâm (Leads) & Nhánh Higher Purpose (VLU)
  */
 async function handleLeadSubmission(db, payload) {
     if (!db || (!db.leads && !db.from)) {
         throw new Error('DATABASE_UNAVAILABLE: Kết nối cơ sở dữ liệu chưa sẵn sàng');
     }
 
-    const { full_name, email, phone, expected_cohort, source } = payload || {};
+    const { full_name, email, phone, expected_cohort, source, lane, survey_answers } = payload || {};
+    const requestedLane = lane === undefined || lane === null || String(lane).trim() === ''
+        ? 'next_dhm'
+        : String(lane).trim();
+    if (!ALLOWED_LEAD_LANES.has(requestedLane)) {
+        return { success: false, error: 'INVALID_LEAD_LANE', code: 400 };
+    }
+
+    const cleanName = full_name ? String(full_name).trim() : null;
     const cleanEmail = email ? String(email).trim().toLowerCase() : null;
     const cleanPhone = phone ? String(phone).trim() : null;
     const suppliedInterestUuid = payload && (payload.interest_uuid || payload.interestUuid);
@@ -87,7 +137,28 @@ async function handleLeadSubmission(db, payload) {
         return { success: false, error: 'INVALID_INTEREST_UUID', code: 400 };
     }
 
-    if (!cleanEmail && !cleanPhone) {
+    let normalizedCohort = expected_cohort || 'DHM10';
+    let normalizedSource = source || 'landing_page';
+    let normalizedSurveyAnswers = {};
+
+    if (requestedLane === 'vlu_higher_purpose') {
+        if (!cleanName || cleanName.length > 160) {
+            return { success: false, error: 'MISSING_FULL_NAME', code: 400, message: 'Vui lòng nhập Họ và tên (tối đa 160 ký tự)' };
+        }
+        if (!cleanEmail || cleanEmail.length > 160 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
+            return { success: false, error: 'INVALID_EMAIL', code: 400, message: 'Vui lòng nhập địa chỉ Email hợp lệ' };
+        }
+        if (!cleanPhone || !/^[0-9+\-().\s]{7,25}$/.test(cleanPhone)) {
+            return { success: false, error: 'INVALID_PHONE', code: 400, message: 'Vui lòng nhập Số điện thoại hợp lệ' };
+        }
+        const vluCheck = normalizeVluHigherPurposeAnswers(survey_answers);
+        if (!vluCheck.ok) {
+            return { success: false, error: vluCheck.error, code: 400, message: vluCheck.message };
+        }
+        normalizedCohort = 'VLU_INTRO_1H';
+        normalizedSource = (source ? String(source).trim().slice(0, 80) : '') || 'vlu_session_2026';
+        normalizedSurveyAnswers = vluCheck.answers;
+    } else if (!cleanEmail && !cleanPhone) {
         return { success: false, error: 'MISSING_CONTACT', code: 400, message: 'Bắt buộc phải có Email hoặc Số điện thoại để tiếp nhận quan tâm' };
     }
 
@@ -101,23 +172,29 @@ async function handleLeadSubmission(db, payload) {
     const leadRecord = {
         id: crypto.randomUUID(),
         interest_uuid,
-        full_name: full_name ? String(full_name).trim() : null,
+        full_name: cleanName,
         email: cleanEmail,
         phone: cleanPhone,
-        expected_cohort: expected_cohort || 'DHM10',
-        survey_answers: {},
-        source: source || 'landing_page',
+        lane: requestedLane,
+        expected_cohort: normalizedCohort,
+        survey_answers: normalizedSurveyAnswers,
+        source: normalizedSource,
         created_at: new Date().toISOString()
     };
 
     if (db.from) {
         if (clientInterestUuid) {
             const { data: existing, error: lookupError } = await db.from('leads')
-                .select('interest_uuid')
+                .select('interest_uuid,lane')
                 .eq('interest_uuid', interest_uuid)
                 .maybeSingle();
             if (lookupError) throw new Error(`DATABASE_ERROR: ${JSON.stringify(lookupError)}`);
-            if (existing) return duplicateAck();
+            if (existing) {
+                if (existing.lane && existing.lane !== requestedLane) {
+                    return { success: false, error: 'LEAD_UUID_CONFLICT', code: 409 };
+                }
+                return duplicateAck();
+            }
         }
         const { error } = await db.from('leads').insert(leadRecord);
         if (error) {
@@ -127,7 +204,12 @@ async function handleLeadSubmission(db, payload) {
     } else {
         if (clientInterestUuid && typeof db.leads.findOne === 'function') {
             const existing = await db.leads.findOne({ interest_uuid });
-            if (existing) return duplicateAck();
+            if (existing) {
+                if (existing.lane && existing.lane !== requestedLane) {
+                    return { success: false, error: 'LEAD_UUID_CONFLICT', code: 409 };
+                }
+                return duplicateAck();
+            }
         }
         try {
             await db.leads.insert(leadRecord);
@@ -140,7 +222,10 @@ async function handleLeadSubmission(db, payload) {
     return {
         success: true,
         interest_uuid,
-        message: 'Đã tiếp nhận thông tin quan tâm thành công'
+        lane: requestedLane,
+        message: requestedLane === 'vlu_higher_purpose'
+            ? 'Đã ghi nhận bài thực hành Higher Purpose thành công'
+            : 'Đã tiếp nhận thông tin quan tâm thành công'
     };
 }
 

@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Văn Lang University × Delivering Happiness — Trạm Higher Purpose (Me • We • Community)</title>
+  <meta name="description"
+    content="Không gian thực hành Higher Purpose (Me - We - Community) dành riêng cho phiên chia sẻ Delivering Happiness tại Văn Lang University." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <style>
+    :root {
+      --vlu-red: #c8102e;
+      --vlu-red-dark: #991b1b;
+      --vlu-gold: #d97706;
+      --dh-blue: #1d4ed8;
+      --dh-green: #047857;
+      --bg-page: #f8fafc;
+      --card-bg: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border-soft: #e2e8f0;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      max-width: 100%;
+      overflow-x: hidden;
+      font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      color: var(--text-main);
+      background:
+        radial-gradient(circle at 12% 8%, rgba(200, 16, 46, 0.08), transparent 36%),
+        radial-gradient(circle at 88% 12%, rgba(29, 78, 216, 0.07), transparent 34%),
+        var(--bg-page);
+      line-height: 1.55;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .topbar-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-logo-vlu {
+      height: 40px;
+      width: auto;
+      max-width: 112px;
+      object-fit: contain;
+      border-radius: 8px;
+      border: 1px solid var(--border-soft);
+      background: #ffffff;
+      padding: 2px 6px;
+    }
+
+    .brand-divider {
+      color: #94a3b8;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .brand-logo-cc {
+      height: 36px;
+      width: auto;
+      max-width: 96px;
+      object-fit: contain;
+      border-radius: 8px;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--text-main);
+      letter-spacing: -0.01em;
+    }
+
+    .brand-sub {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--vlu-red);
+    }
+
+    .session-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--vlu-red-dark);
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      white-space: nowrap;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 24px 16px 56px;
+    }
+
+    .hero-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-soft);
+      border-top: 5px solid var(--vlu-red);
+      border-radius: 20px;
+      padding: 28px 24px;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.06);
+      margin-bottom: 24px;
+      text-align: center;
+    }
+
+    .hero-kicker {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--dh-blue);
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .hero-card h1 {
+      margin: 0 0 12px;
+      font-size: clamp(1.38rem, 2.8vw, 2.05rem);
+      font-weight: 800;
+      color: #0b4a8b;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-quote {
+      margin: 0 auto;
+      max-width: 720px;
+      font-size: 0.96rem;
+      color: var(--text-muted);
+      background: #f8fafc;
+      border-radius: 12px;
+      padding: 12px 16px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .hero-quote strong {
+      color: var(--text-main);
+    }
+
+    .section-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+      margin-bottom: 20px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .step-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--vlu-red);
+      color: #ffffff;
+      font-size: 0.85rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .section-note {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .field-label {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #1e293b;
+    }
+
+    .req-mark {
+      color: var(--vlu-red);
+      margin-left: 2px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 0.94rem;
+      color: var(--text-main);
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 11px 13px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+    }
+
+    input:focus,
+    textarea:focus {
+      outline: none;
+      background: #ffffff;
+      border-color: var(--dh-blue);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.14);
+    }
+
+    .field-invalid {
+      border-color: #dc2626 !important;
+      background: #fef2f2 !important;
+    }
+
+    .mwc-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .pillar-card {
+      display: flex;
+      flex-direction: column;
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      background: #ffffff;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.03);
+    }
+
+    .pillar-me {
+      border-left: 5px solid var(--vlu-red);
+    }
+
+    .pillar-we {
+      border-left: 5px solid var(--dh-blue);
+    }
+
+    .pillar-community {
+      border-left: 5px solid var(--dh-green);
+    }
+
+    .pillar-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .pillar-tag {
+      font-size: 0.85rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .pillar-me .pillar-tag {
+      color: var(--vlu-red);
+    }
+
+    .pillar-we .pillar-tag {
+      color: var(--dh-blue);
+    }
+
+    .pillar-community .pillar-tag {
+      color: var(--dh-green);
+    }
+
+    .pillar-prompt {
+      margin: 0;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #1e293b;
+      min-height: 44px;
+    }
+
+    .pillar-textarea {
+      min-height: 132px;
+      resize: vertical;
+    }
+
+    .char-hint {
+      font-size: 0.74rem;
+      color: #64748b;
+      text-align: right;
+    }
+
+    .action-box {
+      margin-top: 18px;
+      padding: 16px;
+      border-radius: 14px;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+    }
+
+    .action-box .field-label {
+      color: #92400e;
+    }
+
+    .action-box textarea {
+      margin-top: 8px;
+      min-height: 82px;
+      background: #ffffff;
+      border-color: #fcd34d;
+    }
+
+    .consent-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: #f8fafc;
+      border: 1px solid var(--border-soft);
+      cursor: pointer;
+      font-size: 0.88rem;
+      color: #334155;
+    }
+
+    .consent-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--vlu-red);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .status-banner {
+      display: none;
+      margin-top: 16px;
+      padding: 13px 16px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .status-banner.is-visible {
+      display: block;
+    }
+
+    .status-banner.is-error {
+      background: #fef2f2;
+      color: #991b1b;
+      border: 1px solid #fecaca;
+    }
+
+    .status-banner.is-success {
+      background: #ecfdf5;
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+    }
+
+    .actions-bar {
+      margin-top: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      appearance: none;
+      border: none;
+      border-radius: 12px;
+      padding: 13px 24px;
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: #ffffff;
+      background: linear-gradient(135deg, var(--vlu-red) 0%, var(--vlu-red-dark) 100%);
+      box-shadow: 0 8px 20px rgba(200, 16, 46, 0.24);
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      transform: translateY(-1px);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      appearance: none;
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      color: #1e293b;
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover {
+      background: #f1f5f9;
+    }
+
+    .summary-shell {
+      display: none;
+      background: #ffffff;
+      border: 1px solid var(--border-soft);
+      border-top: 6px solid var(--dh-green);
+      border-radius: 20px;
+      padding: 28px 24px;
+      box-shadow: 0 16px 36px rgba(15, 23, 42, 0.08);
+    }
+
+    .summary-shell.is-visible {
+      display: block;
+    }
+
+    .summary-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid var(--border-soft);
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+    }
+
+    .summary-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: #ecfdf5;
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+      margin-bottom: 8px;
+    }
+
+    .summary-meta {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .summary-box {
+      border-radius: 14px;
+      padding: 16px;
+      background: #f8fafc;
+      border: 1px solid var(--border-soft);
+    }
+
+    .summary-box-title {
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 8px;
+    }
+
+    .summary-action {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+    }
+
+    .summary-value {
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .summary-toolbar {
+      margin-top: 22px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .footer-note {
+      margin-top: 28px;
+      text-align: center;
+      font-size: 0.78rem;
+      color: #64748b;
+    }
+
+    @media (max-width: 860px) {
+      .contact-grid,
+      .mwc-grid,
+      .summary-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .pillar-prompt {
+        min-height: 0;
+      }
+
+      .hero-card,
+      .section-card,
+      .summary-shell {
+        padding: 20px 16px;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+      }
+
+      .topbar,
+      #vluFormSection,
+      .summary-toolbar,
+      .footer-note {
+        display: none !important;
+      }
+
+      .summary-shell {
+        display: block !important;
+        box-shadow: none;
+        border: 1px solid #cbd5e1;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-lockup">
+        <img class="brand-logo-vlu" src="/assets/van_lang_university.png" alt="Logo Văn Lang University" />
+        <span class="brand-divider">×</span>
+        <img class="brand-logo-cc" src="/assets/culturecode-logo-light.jpg" alt="Logo CultureCode Delivering Happiness" />
+        <div class="brand-text">
+          <span class="brand-title">PHỤNG SỰ GIÁO DỤC • HIGHER PURPOSE</span>
+          <span class="brand-sub">Văn Lang University × Delivering Happiness</span>
+        </div>
+      </div>
+      <span class="session-pill">Thực hành 60 phút • Dành cho khách tham dự</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero-card">
+      <div class="hero-kicker">Trạm Thu Hoạch Suy Ngẫm • Me – We – Community</div>
+      <h1>AI TỐT HƠN LÊN NHỜ CÔNG VIỆC TÔI ĐANG LÀM?</h1>
+      <p class="hero-quote">
+        <strong>Higher Purpose</strong> không loại bỏ khó khăn — nó giúp chúng ta nhớ vì sao mình vẫn có thể tạo ra sự khác biệt mỗi ngày.
+      </p>
+    </section>
+
+    <section id="vluFormSection">
+      <form id="vluForm" novalidate>
+        <div class="section-card">
+          <div class="section-head">
+            <h2 class="section-title"><span class="step-badge">1</span>Thông tin người tham dự</h2>
+            <span class="section-note">Vào thẳng không cần mật khẩu • Lưu nháp tự động trên máy bạn</span>
+          </div>
+
+          <div class="contact-grid">
+            <div class="field-group">
+              <label class="field-label" for="vluFullName">Họ và tên <span class="req-mark">*</span></label>
+              <input id="vluFullName" name="fullName" type="text" maxlength="160" autocomplete="name"
+                placeholder="Ví dụ: Nguyễn Minh Anh" required />
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="vluPhone">Số điện thoại <span class="req-mark">*</span></label>
+              <input id="vluPhone" name="phone" type="tel" maxlength="25" autocomplete="tel"
+                placeholder="Ví dụ: 0909 123 456" required />
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="vluEmail">Email <span class="req-mark">*</span></label>
+              <input id="vluEmail" name="email" type="email" maxlength="160" autocomplete="email"
+                placeholder="Ví dụ: ten.ban@vlu.edu.vn" required />
+            </div>
+          </div>
+        </div>
+
+        <div class="section-card">
+          <div class="section-head">
+            <h2 class="section-title"><span class="step-badge">2</span>Bản đồ Higher Purpose của bạn</h2>
+            <span class="section-note">3 góc nhìn cốt lõi + 1 bước hành động nhỏ</span>
+          </div>
+
+          <div class="mwc-grid">
+            <div class="pillar-card pillar-me">
+              <div class="pillar-body">
+                <div class="pillar-tag">ME • Cá nhân</div>
+                <p class="pillar-prompt">Điều gì trong công việc hàng ngày của tôi tại VLU vẫn quan trọng với tôi? <span class="req-mark">*</span></p>
+                <textarea id="vluMe" name="me" class="pillar-textarea" maxlength="2000"
+                  placeholder="Viết điều giữ bạn gắn bó và thấy công việc có ý nghĩa mỗi ngày..." required></textarea>
+                <div class="char-hint"><span id="countMe">0</span>/2000</div>
+              </div>
+            </div>
+
+            <div class="pillar-card pillar-we">
+              <div class="pillar-body">
+                <div class="pillar-tag">WE • Sinh viên &amp; Tập thể</div>
+                <p class="pillar-prompt">Tôi ảnh hưởng thế nào đến trải nghiệm học tập cho sinh viên tại VLU? <span class="req-mark">*</span></p>
+                <textarea id="vluWe" name="we" class="pillar-textarea" maxlength="2000"
+                  placeholder="Khoảnh khắc hay cách làm việc của bạn giúp sinh viên và đồng nghiệp tốt hơn ra sao..." required></textarea>
+                <div class="char-hint"><span id="countWe">0</span>/2000</div>
+              </div>
+            </div>
+
+            <div class="pillar-card pillar-community">
+              <div class="pillar-body">
+                <div class="pillar-tag">COMMUNITY • Gia đình &amp; Xã hội</div>
+                <p class="pillar-prompt">Sinh viên, gia đình và xã hội nhận được giá trị gì từ tôi? <span class="req-mark">*</span></p>
+                <textarea id="vluCommunity" name="community" class="pillar-textarea" maxlength="2000"
+                  placeholder="Giá trị bền vững lan tỏa ra ngoài giảng đường tới gia đình và cộng đồng..." required></textarea>
+                <div class="char-hint"><span id="countCommunity">0</span>/2000</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="action-box">
+            <label class="field-label" for="vluActionable">Một hành động nhỏ tuần tới tôi sẽ làm để biến điều đó thành thật (không bắt buộc)</label>
+            <textarea id="vluActionable" name="actionable" maxlength="2000"
+              placeholder="Ví dụ: Dành 5 phút đầu giờ hỏi thăm và ghi nhận một nỗ lực tích cực của sinh viên..."></textarea>
+            <div class="char-hint"><span id="countActionable">0</span>/2000</div>
+          </div>
+
+          <div style="margin-top: 18px;">
+            <label class="consent-row" for="vluConsent">
+              <input id="vluConsent" name="consent" type="checkbox" required />
+              <span>Tôi đồng ý cho CultureCode và Ban Tổ Chức lưu trữ thông tin liên hệ cùng nội dung thực hành này để tổng hợp kết quả buổi chia sẻ và gửi tài liệu tham khảo liên quan. <span class="req-mark">*</span></span>
+            </label>
+          </div>
+
+          <div id="vluStatusBanner" class="status-banner" role="alert" aria-live="polite"></div>
+
+          <div class="actions-bar">
+            <button id="vluClearDraftBtn" type="button" class="btn-secondary">Xóa nháp trên máy</button>
+            <button id="vluSubmitBtn" type="submit" class="btn-primary">Gửi &amp; Tạo Thẻ Higher Purpose</button>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <section id="vluSummarySection" class="summary-shell" aria-live="polite">
+      <div class="summary-header">
+        <div>
+          <span class="summary-badge">✓ Đã ghi nhận thành công</span>
+          <h2 style="margin: 0 0 6px; font-size: 1.25rem;">Thẻ Higher Purpose Cá Nhân — Văn Lang University</h2>
+          <div id="summaryPersonMeta" class="summary-meta"></div>
+        </div>
+      </div>
+
+      <div class="summary-grid">
+        <div class="summary-box" style="border-top: 4px solid var(--vlu-red);">
+          <div class="summary-box-title" style="color: var(--vlu-red);">ME • Điều quan trọng với tôi</div>
+          <div id="summaryMeText" class="summary-value"></div>
+        </div>
+        <div class="summary-box" style="border-top: 4px solid var(--dh-blue);">
+          <div class="summary-box-title" style="color: var(--dh-blue);">WE • Trải nghiệm sinh viên VLU</div>
+          <div id="summaryWeText" class="summary-value"></div>
+        </div>
+        <div class="summary-box" style="border-top: 4px solid var(--dh-green);">
+          <div class="summary-box-title" style="color: var(--dh-green);">COMMUNITY • Giá trị cho gia đình &amp; xã hội</div>
+          <div id="summaryCommunityText" class="summary-value"></div>
+        </div>
+      </div>
+
+      <div id="summaryActionBox" class="summary-action" style="display: none;">
+        <div class="summary-box-title" style="color: #92400e;">Hành động nhỏ tuần tới</div>
+        <div id="summaryActionText" class="summary-value"></div>
+      </div>
+
+      <div id="copyFeedback" class="status-banner" style="margin-top: 14px;"></div>
+
+      <div class="summary-toolbar">
+        <button id="btnCopySummary" type="button" class="btn-primary">Sao chép nội dung thẻ</button>
+        <button id="btnPrintSummary" type="button" class="btn-secondary">In / Lưu PDF</button>
+        <button id="btnNewEntry" type="button" class="btn-secondary">Chỉnh sửa / Làm bản khác</button>
+      </div>
+    </section>
+
+    <p class="footer-note">
+      Career Wellbeing Starts With You | Văn Lang University × Delivering Happiness / CultureCode
+    </p>
+  </main>
+
+  <script>
+    (function () {
+      var DRAFT_KEY = 'vlu_higher_purpose_draft_v1';
+      var formSection = document.getElementById('vluFormSection');
+      var summarySection = document.getElementById('vluSummarySection');
+      var form = document.getElementById('vluForm');
+      var submitBtn = document.getElementById('vluSubmitBtn');
+      var clearDraftBtn = document.getElementById('vluClearDraftBtn');
+      var statusBanner = document.getElementById('vluStatusBanner');
+
+      var fields = {
+        fullName: document.getElementById('vluFullName'),
+        phone: document.getElementById('vluPhone'),
+        email: document.getElementById('vluEmail'),
+        me: document.getElementById('vluMe'),
+        we: document.getElementById('vluWe'),
+        community: document.getElementById('vluCommunity'),
+        actionable: document.getElementById('vluActionable'),
+        consent: document.getElementById('vluConsent')
+      };
+
+      var counters = [
+        [fields.me, document.getElementById('countMe')],
+        [fields.we, document.getElementById('countWe')],
+        [fields.community, document.getElementById('countCommunity')],
+        [fields.actionable, document.getElementById('countActionable')]
+      ];
+
+      var pendingSubmission = null;
+      var lastConfirmedData = null;
+
+      function createUuidV4() {
+        if (window.crypto && typeof window.crypto.randomUUID === 'function') {
+          return window.crypto.randomUUID().toLowerCase();
+        }
+        var bytes = new Uint8Array(16);
+        if (window.crypto && typeof window.crypto.getRandomValues === 'function') {
+          window.crypto.getRandomValues(bytes);
+        } else {
+          for (var i = 0; i < 16; i += 1) {
+            bytes[i] = Math.floor(Math.random() * 256);
+          }
+        }
+        bytes[6] = (bytes[6] & 0x0f) | 0x40;
+        bytes[8] = (bytes[8] & 0x3f) | 0x80;
+        var hex = [];
+        for (var j = 0; j < bytes.length; j += 1) {
+          hex.push(bytes[j].toString(16).padStart(2, '0'));
+        }
+        return (
+          hex.slice(0, 4).join('') + '-' +
+          hex.slice(4, 6).join('') + '-' +
+          hex.slice(6, 8).join('') + '-' +
+          hex.slice(8, 10).join('') + '-' +
+          hex.slice(10, 16).join('')
+        );
+      }
+
+      function updateCounters() {
+        counters.forEach(function (pair) {
+          pair[1].textContent = String((pair[0].value || '').length);
+        });
+      }
+
+      function saveDraft() {
+        try {
+          localStorage.setItem(DRAFT_KEY, JSON.stringify({
+            fullName: fields.fullName.value,
+            phone: fields.phone.value,
+            email: fields.email.value,
+            me: fields.me.value,
+            we: fields.we.value,
+            community: fields.community.value,
+            actionable: fields.actionable.value,
+            consent: fields.consent.checked
+          }));
+        } catch (err) {
+          // Bỏ qua nếu trình duyệt chặn lưu nháp cục bộ
+        }
+      }
+
+      function loadDraft() {
+        try {
+          var raw = localStorage.getItem(DRAFT_KEY);
+          if (!raw) return;
+          var parsed = JSON.parse(raw);
+          if (!parsed || typeof parsed !== 'object') return;
+          if (typeof parsed.fullName === 'string') fields.fullName.value = parsed.fullName;
+          if (typeof parsed.phone === 'string') fields.phone.value = parsed.phone;
+          if (typeof parsed.email === 'string') fields.email.value = parsed.email;
+          if (typeof parsed.me === 'string') fields.me.value = parsed.me;
+          if (typeof parsed.we === 'string') fields.we.value = parsed.we;
+          if (typeof parsed.community === 'string') fields.community.value = parsed.community;
+          if (typeof parsed.actionable === 'string') fields.actionable.value = parsed.actionable;
+          fields.consent.checked = parsed.consent === true;
+        } catch (err) {
+          // Bỏ qua dữ liệu nháp hỏng
+        }
+      }
+
+      function setBanner(el, msg, isError) {
+        if (!msg) {
+          el.className = 'status-banner';
+          el.textContent = '';
+          return;
+        }
+        el.className = 'status-banner is-visible ' + (isError ? 'is-error' : 'is-success');
+        el.textContent = msg;
+      }
+
+      function clearInvalidMarks() {
+        Object.keys(fields).forEach(function (k) {
+          if (fields[k] && fields[k].classList) {
+            fields[k].classList.remove('field-invalid');
+          }
+        });
+      }
+
+      function validateForm() {
+        clearInvalidMarks();
+        var fullName = (fields.fullName.value || '').trim();
+        var phone = (fields.phone.value || '').trim();
+        var email = (fields.email.value || '').trim().toLowerCase();
+        var me = (fields.me.value || '').trim();
+        var we = (fields.we.value || '').trim();
+        var community = (fields.community.value || '').trim();
+        var actionable = (fields.actionable.value || '').trim();
+
+        var firstInvalid = null;
+        var errorMsg = '';
+
+        if (!fullName) {
+          fields.fullName.classList.add('field-invalid');
+          firstInvalid = firstInvalid || fields.fullName;
+          errorMsg = errorMsg || 'Vui lòng nhập Họ và tên của bạn.';
+        }
+        if (!phone || !/^[0-9+\-().\s]{7,25}$/.test(phone)) {
+          fields.phone.classList.add('field-invalid');
+          firstInvalid = firstInvalid || fields.phone;
+          errorMsg = errorMsg || 'Vui lòng nhập Số điện thoại hợp lệ (7–25 ký tự).';
+        }
+        if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          fields.email.classList.add('field-invalid');
+          firstInvalid = firstInvalid || fields.email;
+          errorMsg = errorMsg || 'Vui lòng nhập địa chỉ Email hợp lệ.';
+        }
+        if (!me) {
+          fields.me.classList.add('field-invalid');
+          firstInvalid = firstInvalid || fields.me;
+          errorMsg = errorMsg || 'Vui lòng điền nội dung ở cột ME.';
+        }
+        if (!we) {
+          fields.we.classList.add('field-invalid');
+          firstInvalid = firstInvalid || fields.we;
+          errorMsg = errorMsg || 'Vui lòng điền nội dung ở cột WE.';
+        }
+        if (!community) {
+          fields.community.classList.add('field-invalid');
+          firstInvalid = firstInvalid || fields.community;
+          errorMsg = errorMsg || 'Vui lòng điền nội dung ở cột COMMUNITY.';
+        }
+        if (!fields.consent.checked) {
+          firstInvalid = firstInvalid || fields.consent;
+          errorMsg = errorMsg || 'Vui lòng tick xác nhận đồng ý lưu thông tin trước khi gửi.';
+        }
+
+        if (firstInvalid) {
+          setBanner(statusBanner, errorMsg, true);
+          firstInvalid.focus();
+          return null;
+        }
+
+        return {
+          full_name: fullName,
+          email: email,
+          phone: phone,
+          lane: 'vlu_higher_purpose',
+          source: 'vlu_session_2026',
+          survey_answers: {
+            model: 'higher_purpose_me_we_community_v1',
+            consent_accepted: true,
+            me: me,
+            we: we,
+            community: community,
+            actionable: actionable
+          }
+        };
+      }
+
+      function renderSummary(payload) {
+        lastConfirmedData = payload;
+        document.getElementById('summaryPersonMeta').textContent =
+          payload.full_name + ' • ' + payload.email + ' • ' + payload.phone;
+        document.getElementById('summaryMeText').textContent = payload.survey_answers.me;
+        document.getElementById('summaryWeText').textContent = payload.survey_answers.we;
+        document.getElementById('summaryCommunityText').textContent = payload.survey_answers.community;
+
+        var actionBox = document.getElementById('summaryActionBox');
+        var actionText = document.getElementById('summaryActionText');
+        if (payload.survey_answers.actionable) {
+          actionText.textContent = payload.survey_answers.actionable;
+          actionBox.style.display = 'block';
+        } else {
+          actionText.textContent = '';
+          actionBox.style.display = 'none';
+        }
+
+        formSection.style.display = 'none';
+        summarySection.classList.add('is-visible');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      Object.keys(fields).forEach(function (k) {
+        fields[k].addEventListener('input', function () {
+          fields[k].classList.remove('field-invalid');
+          updateCounters();
+          saveDraft();
+        });
+        fields[k].addEventListener('change', saveDraft);
+      });
+
+      clearDraftBtn.addEventListener('click', function () {
+        form.reset();
+        clearInvalidMarks();
+        setBanner(statusBanner, '', false);
+        updateCounters();
+        pendingSubmission = null;
+        try {
+          localStorage.removeItem(DRAFT_KEY);
+        } catch (err) {
+          // ignore
+        }
+      });
+
+      form.addEventListener('submit', async function (event) {
+        event.preventDefault();
+        setBanner(statusBanner, '', false);
+        var payload = validateForm();
+        if (!payload) return;
+
+        var fingerprint = JSON.stringify(payload);
+        if (!pendingSubmission || pendingSubmission.fingerprint !== fingerprint) {
+          pendingSubmission = {
+            fingerprint: fingerprint,
+            interestUuid: createUuidV4()
+          };
+        }
+        payload.interest_uuid = pendingSubmission.interestUuid;
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Đang gửi bài thực hành...';
+
+        try {
+          var response = await fetch('/api/leads', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Accept': 'application/json'
+            },
+            body: JSON.stringify(payload)
+          });
+          var result = null;
+          try {
+            result = await response.json();
+          } catch (parseErr) {
+            result = null;
+          }
+
+          if (!response.ok || !result || result.success !== true || result.interest_uuid !== payload.interest_uuid) {
+            var serverMsg = result && result.message ? result.message : 'Máy chủ chưa xác nhận lưu thành công.';
+            throw new Error(serverMsg);
+          }
+
+          pendingSubmission = null;
+          try {
+            localStorage.removeItem(DRAFT_KEY);
+          } catch (err) {
+            // ignore
+          }
+          renderSummary(payload);
+        } catch (err) {
+          setBanner(
+            statusBanner,
+            'Chưa gửi được bài: ' + (err && err.message ? err.message : 'Lỗi kết nối') +
+              '. Nội dung bạn đã viết vẫn được giữ nguyên — vui lòng bấm gửi lại.',
+            true
+          );
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Gửi & Tạo Thẻ Higher Purpose';
+        }
+      });
+
+      document.getElementById('btnCopySummary').addEventListener('click', async function () {
+        if (!lastConfirmedData) return;
+        var a = lastConfirmedData.survey_answers;
+        var lines = [
+          'HIGHER PURPOSE — VĂN LANG UNIVERSITY × DELIVERING HAPPINESS',
+          'Họ tên: ' + lastConfirmedData.full_name,
+          'Email: ' + lastConfirmedData.email,
+          'SĐT: ' + lastConfirmedData.phone,
+          '',
+          '1. ME (Điều quan trọng với tôi):',
+          a.me,
+          '',
+          '2. WE (Trải nghiệm sinh viên VLU):',
+          a.we,
+          '',
+          '3. COMMUNITY (Giá trị cho gia đình & xã hội):',
+          a.community
+        ];
+        if (a.actionable) {
+          lines.push('', '4. HÀNH ĐỘNG NHỎ TUẦN TỚI:', a.actionable);
+        }
+        var copyEl = document.getElementById('copyFeedback');
+        try {
+          await navigator.clipboard.writeText(lines.join('\n'));
+          setBanner(copyEl, 'Đã sao chép toàn bộ nội dung thẻ vào bộ nhớ tạm.', false);
+        } catch (err) {
+          setBanner(copyEl, 'Trình duyệt chưa cấp quyền sao chép tự động; bạn có thể dùng nút In / Lưu PDF.', true);
+        }
+      });
+
+      document.getElementById('btnPrintSummary').addEventListener('click', function () {
+        window.print();
+      });
+
+      document.getElementById('btnNewEntry').addEventListener('click', function () {
+        summarySection.classList.remove('is-visible');
+        formSection.style.display = 'block';
+        setBanner(statusBanner, '', false);
+        setBanner(document.getElementById('copyFeedback'), '', false);
+      });
+
+      loadDraft();
+      updateCounters();
+    })();
+  </script>
+</body>
+
+</html>
