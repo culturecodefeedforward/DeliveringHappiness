@@ -560,11 +560,92 @@
       align-items: center;
     }
 
+    .quick-links-bar {
+      margin-top: 16px;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .quick-link-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #0f172a;
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .quick-link-pill:hover {
+      background: #f1f5f9;
+      border-color: #94a3b8;
+      transform: translateY(-1px);
+    }
+
+    .quick-link-pill.is-linkedin {
+      color: #0a66c2;
+      border-color: #bfdbfe;
+      background: #eff6ff;
+    }
+
+    .quick-link-pill.is-linkedin:hover {
+      background: #dbeafe;
+      border-color: #93c5fd;
+    }
+
+    .summary-connect-box {
+      margin-top: 20px;
+      padding: 16px;
+      border-radius: 14px;
+      background: #f8fafc;
+      border: 1px solid var(--border-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .summary-connect-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin: 0 0 2px;
+    }
+
+    .summary-connect-sub {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
     .footer-note {
       margin-top: 28px;
       text-align: center;
       font-size: 0.78rem;
       color: #64748b;
+    }
+
+    .footer-links {
+      margin-top: 8px;
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: #334155;
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 3px;
     }
 
     @media (max-width: 860px) {
@@ -592,7 +673,9 @@
 
       .topbar,
       #vluFormSection,
+      .quick-links-bar,
       .summary-toolbar,
+      .summary-connect-box,
       .footer-note {
         display: none !important;
       }
@@ -612,7 +695,10 @@
       <div class="brand-lockup">
         <img class="brand-logo-vlu" src="/assets/van_lang_university.png" alt="Logo Văn Lang University" />
         <span class="brand-divider">×</span>
-        <img class="brand-logo-cc" src="/assets/culturecode-logo-light.jpg" alt="Logo CultureCode Delivering Happiness" />
+        <a href="https://www.linkedin.com/company/culturecodecommunity/" target="_blank" rel="noopener noreferrer"
+          title="CultureCode Community trên LinkedIn">
+          <img class="brand-logo-cc" src="/assets/culturecode-logo-light.jpg" alt="Logo CultureCode Delivering Happiness" />
+        </a>
         <div class="brand-text">
           <span class="brand-title">PHỤNG SỰ GIÁO DỤC • HIGHER PURPOSE</span>
           <span class="brand-sub">Văn Lang University × Delivering Happiness</span>
@@ -629,6 +715,14 @@
       <p class="hero-quote">
         <strong>Higher Purpose</strong> không loại bỏ khó khăn — nó giúp chúng ta nhớ vì sao mình vẫn có thể tạo ra sự khác biệt mỗi ngày.
       </p>
+      <div class="quick-links-bar">
+        <a id="heroDhLink" class="quick-link-pill" href="https://delivering-happiness.vercel.app/" target="_blank" rel="noopener noreferrer">
+          🌐 Landing page Delivering Happiness
+        </a>
+        <a id="heroLinkedinLink" class="quick-link-pill is-linkedin" href="https://www.linkedin.com/company/culturecodecommunity/" target="_blank" rel="noopener noreferrer">
+          🔗 LinkedIn CultureCode Community
+        </a>
+      </div>
     </section>
 
     <section id="vluFormSection">
@@ -758,11 +852,30 @@
         <button id="btnPrintSummary" type="button" class="btn-secondary">In / Lưu PDF</button>
         <button id="btnNewEntry" type="button" class="btn-secondary">Chỉnh sửa / Làm bản khác</button>
       </div>
+
+      <div class="summary-connect-box">
+        <div>
+          <p class="summary-connect-title">Kết nối cùng Delivering Happiness &amp; CultureCode</p>
+          <p class="summary-connect-sub">Tìm hiểu thêm chương trình Delivering Happiness Masterclass và theo dõi hoạt động cộng đồng.</p>
+        </div>
+        <div class="quick-links-bar" style="margin-top: 0; justify-content: flex-start;">
+          <a id="summaryDhLink" class="quick-link-pill" href="https://delivering-happiness.vercel.app/" target="_blank" rel="noopener noreferrer">
+            🌐 Trang chủ Delivering Happiness
+          </a>
+          <a id="summaryLinkedinLink" class="quick-link-pill is-linkedin" href="https://www.linkedin.com/company/culturecodecommunity/" target="_blank" rel="noopener noreferrer">
+            🔗 LinkedIn CultureCode
+          </a>
+        </div>
+      </div>
     </section>
 
-    <p class="footer-note">
-      Career Wellbeing Starts With You | Văn Lang University × Delivering Happiness / CultureCode
-    </p>
+    <footer class="footer-note">
+      <div>Career Wellbeing Starts With You | Văn Lang University × Delivering Happiness / CultureCode</div>
+      <div class="footer-links">
+        <a id="footerDhLink" href="https://delivering-happiness.vercel.app/" target="_blank" rel="noopener noreferrer">Landing page Delivering Happiness</a>
+        <a id="footerLinkedinLink" href="https://www.linkedin.com/company/culturecodecommunity/" target="_blank" rel="noopener noreferrer">LinkedIn CultureCode Community</a>
+      </div>
+    </footer>
   </main>
 
   <script>
