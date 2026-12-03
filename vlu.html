@@ -4,9 +4,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Văn Lang University × Delivering Happiness — Trạm Higher Purpose (Me • We • Community)</title>
+  <title>Văn Lang University × Delivering Happiness — Trạm I•A•M &amp; Higher Purpose</title>
   <meta name="description"
-    content="Không gian thực hành Higher Purpose (Me - We - Community) dành riêng cho phiên chia sẻ Delivering Happiness tại Văn Lang University." />
+    content="Không gian thực hành 2 trạm I•A•M (Interested - Actionable - Meaningful) và Higher Purpose (Me - We - Community) dành riêng cho Văn Lang University × Delivering Happiness." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap"
@@ -710,7 +710,7 @@
 
   <main class="container">
     <section class="hero-card">
-      <div class="hero-kicker">Trạm Thu Hoạch Suy Ngẫm • Me – We – Community</div>
+      <div class="hero-kicker">Hành trình 2 Trạm • Trạm 1: I•A•M &amp; Trạm 2: Higher Purpose (Me – We – Community)</div>
       <h1>AI TỐT HƠN LÊN NHỜ CÔNG VIỆC TÔI ĐANG LÀM?</h1>
       <p class="hero-quote">
         <strong>Higher Purpose</strong> không loại bỏ khó khăn — nó giúp chúng ta nhớ vì sao mình vẫn có thể tạo ra sự khác biệt mỗi ngày.
@@ -756,8 +756,47 @@
 
         <div class="section-card">
           <div class="section-head">
-            <h2 class="section-title"><span class="step-badge">2</span>Bản đồ Higher Purpose của bạn</h2>
-            <span class="section-note">3 góc nhìn cốt lõi + 1 bước hành động nhỏ</span>
+            <h2 class="section-title"><span class="step-badge">2</span>Trạm 1: Thu hoạch buổi chia sẻ I•A•M</h2>
+            <span class="section-note">Interested – Actionable – Meaningful • Ghi lại điều chạm nhất sau buổi chia sẻ</span>
+          </div>
+
+          <div class="mwc-grid">
+            <div class="pillar-card pillar-me">
+              <div class="pillar-body">
+                <div class="pillar-tag">I • INTERESTED</div>
+                <p class="pillar-prompt">Điều gì trong buổi chia sẻ hôm nay khiến bạn hứng thú hoặc mở ra góc nhìn mới? <span class="req-mark">*</span></p>
+                <textarea id="vluIamInterested" name="iamInterested" class="pillar-textarea" maxlength="2000"
+                  placeholder="Ghi lại ý tưởng, câu chuyện hoặc góc nhìn khiến bạn tâm đắc..." required></textarea>
+                <div class="char-hint"><span id="countIamInterested">0</span>/2000</div>
+              </div>
+            </div>
+
+            <div class="pillar-card pillar-we">
+              <div class="pillar-body">
+                <div class="pillar-tag">A • ACTIONABLE</div>
+                <p class="pillar-prompt">Điều gì bạn thấy có thể áp dụng thiết thực ngay vào công việc hoặc lớp học? <span class="req-mark">*</span></p>
+                <textarea id="vluIamActionable" name="iamActionable" class="pillar-textarea" maxlength="2000"
+                  placeholder="Một cách làm, thói quen hay phương pháp cụ thể bạn muốn thử ngay..." required></textarea>
+                <div class="char-hint"><span id="countIamActionable">0</span>/2000</div>
+              </div>
+            </div>
+
+            <div class="pillar-card pillar-community">
+              <div class="pillar-body">
+                <div class="pillar-tag">M • MEANINGFUL</div>
+                <p class="pillar-prompt">Điều gì mang lại ý nghĩa sâu sắc nhất với bạn qua buổi chia sẻ này? <span class="req-mark">*</span></p>
+                <textarea id="vluIamMeaningful" name="iamMeaningful" class="pillar-textarea" maxlength="2000"
+                  placeholder="Thông điệp chạm đến giá trị sống và hành trình nghề nghiệp của bạn..." required></textarea>
+                <div class="char-hint"><span id="countIamMeaningful">0</span>/2000</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-card">
+          <div class="section-head">
+            <h2 class="section-title"><span class="step-badge">3</span>Trạm 2: Bản đồ Higher Purpose của bạn</h2>
+            <span class="section-note">3 góc nhìn ME – WE – COMMUNITY + 1 bước hành động nhỏ</span>
           </div>
 
           <div class="mwc-grid">
@@ -810,7 +849,7 @@
 
           <div class="actions-bar">
             <button id="vluClearDraftBtn" type="button" class="btn-secondary">Xóa nháp trên máy</button>
-            <button id="vluSubmitBtn" type="submit" class="btn-primary">Gửi &amp; Tạo Thẻ Higher Purpose</button>
+            <button id="vluSubmitBtn" type="submit" class="btn-primary">Gửi &amp; Tạo Thẻ 2 Trạm</button>
           </div>
         </div>
       </form>
@@ -819,12 +858,29 @@
     <section id="vluSummarySection" class="summary-shell" aria-live="polite">
       <div class="summary-header">
         <div>
-          <span class="summary-badge">✓ Đã ghi nhận thành công</span>
-          <h2 style="margin: 0 0 6px; font-size: 1.25rem;">Thẻ Higher Purpose Cá Nhân — Văn Lang University</h2>
+          <span class="summary-badge">✓ Đã ghi nhận thành công 2 Trạm</span>
+          <h2 style="margin: 0 0 6px; font-size: 1.25rem;">Thẻ Thu Hoạch I•A•M &amp; Higher Purpose — Văn Lang University</h2>
           <div id="summaryPersonMeta" class="summary-meta"></div>
         </div>
       </div>
 
+      <h3 style="margin: 4px 0 10px; font-size: 0.92rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em;">Trạm 1 • I•A•M (Interested – Actionable – Meaningful)</h3>
+      <div class="summary-grid" style="margin-bottom: 18px;">
+        <div class="summary-box" style="border-top: 4px solid var(--vlu-red);">
+          <div class="summary-box-title" style="color: var(--vlu-red);">I • Interested (Điều hứng thú)</div>
+          <div id="summaryIamInterestedText" class="summary-value"></div>
+        </div>
+        <div class="summary-box" style="border-top: 4px solid var(--dh-blue);">
+          <div class="summary-box-title" style="color: var(--dh-blue);">A • Actionable (Áp dụng ngay)</div>
+          <div id="summaryIamActionableText" class="summary-value"></div>
+        </div>
+        <div class="summary-box" style="border-top: 4px solid var(--dh-green);">
+          <div class="summary-box-title" style="color: var(--dh-green);">M • Meaningful (Điều ý nghĩa)</div>
+          <div id="summaryIamMeaningfulText" class="summary-value"></div>
+        </div>
+      </div>
+
+      <h3 style="margin: 4px 0 10px; font-size: 0.92rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em;">Trạm 2 • Higher Purpose (ME – WE – COMMUNITY)</h3>
       <div class="summary-grid">
         <div class="summary-box" style="border-top: 4px solid var(--vlu-red);">
           <div class="summary-box-title" style="color: var(--vlu-red);">ME • Điều quan trọng với tôi</div>
@@ -880,7 +936,8 @@
 
   <script>
     (function () {
-      var DRAFT_KEY = 'vlu_higher_purpose_draft_v1';
+      var DRAFT_KEY = 'vlu_higher_purpose_draft_v2';
+      var LEGACY_DRAFT_KEY = 'vlu_higher_purpose_draft_v1';
       var formSection = document.getElementById('vluFormSection');
       var summarySection = document.getElementById('vluSummarySection');
       var form = document.getElementById('vluForm');
@@ -892,6 +949,9 @@
         fullName: document.getElementById('vluFullName'),
         phone: document.getElementById('vluPhone'),
         email: document.getElementById('vluEmail'),
+        iamInterested: document.getElementById('vluIamInterested'),
+        iamActionable: document.getElementById('vluIamActionable'),
+        iamMeaningful: document.getElementById('vluIamMeaningful'),
         me: document.getElementById('vluMe'),
         we: document.getElementById('vluWe'),
         community: document.getElementById('vluCommunity'),
@@ -900,6 +960,9 @@
       };
 
       var counters = [
+        [fields.iamInterested, document.getElementById('countIamInterested')],
+        [fields.iamActionable, document.getElementById('countIamActionable')],
+        [fields.iamMeaningful, document.getElementById('countIamMeaningful')],
         [fields.me, document.getElementById('countMe')],
         [fields.we, document.getElementById('countWe')],
         [fields.community, document.getElementById('countCommunity')],
@@ -938,7 +1001,9 @@
 
       function updateCounters() {
         counters.forEach(function (pair) {
-          pair[1].textContent = String((pair[0].value || '').length);
+          if (pair[0] && pair[1]) {
+            pair[1].textContent = String((pair[0].value || '').length);
+          }
         });
       }
 
@@ -948,6 +1013,9 @@
             fullName: fields.fullName.value,
             phone: fields.phone.value,
             email: fields.email.value,
+            iamInterested: fields.iamInterested.value,
+            iamActionable: fields.iamActionable.value,
+            iamMeaningful: fields.iamMeaningful.value,
             me: fields.me.value,
             we: fields.we.value,
             community: fields.community.value,
@@ -961,13 +1029,16 @@
 
       function loadDraft() {
         try {
-          var raw = localStorage.getItem(DRAFT_KEY);
+          var raw = localStorage.getItem(DRAFT_KEY) || localStorage.getItem(LEGACY_DRAFT_KEY);
           if (!raw) return;
           var parsed = JSON.parse(raw);
           if (!parsed || typeof parsed !== 'object') return;
           if (typeof parsed.fullName === 'string') fields.fullName.value = parsed.fullName;
           if (typeof parsed.phone === 'string') fields.phone.value = parsed.phone;
           if (typeof parsed.email === 'string') fields.email.value = parsed.email;
+          if (typeof parsed.iamInterested === 'string') fields.iamInterested.value = parsed.iamInterested;
+          if (typeof parsed.iamActionable === 'string') fields.iamActionable.value = parsed.iamActionable;
+          if (typeof parsed.iamMeaningful === 'string') fields.iamMeaningful.value = parsed.iamMeaningful;
           if (typeof parsed.me === 'string') fields.me.value = parsed.me;
           if (typeof parsed.we === 'string') fields.we.value = parsed.we;
           if (typeof parsed.community === 'string') fields.community.value = parsed.community;
@@ -1001,6 +1072,9 @@
         var fullName = (fields.fullName.value || '').trim();
         var phone = (fields.phone.value || '').trim();
         var email = (fields.email.value || '').trim().toLowerCase();
+        var iamInterested = (fields.iamInterested.value || '').trim();
+        var iamActionable = (fields.iamActionable.value || '').trim();
+        var iamMeaningful = (fields.iamMeaningful.value || '').trim();
         var me = (fields.me.value || '').trim();
         var we = (fields.we.value || '').trim();
         var community = (fields.community.value || '').trim();
@@ -1024,20 +1098,35 @@
           firstInvalid = firstInvalid || fields.email;
           errorMsg = errorMsg || 'Vui lòng nhập địa chỉ Email hợp lệ.';
         }
+        if (!iamInterested) {
+          fields.iamInterested.classList.add('field-invalid');
+          firstInvalid = firstInvalid || fields.iamInterested;
+          errorMsg = errorMsg || 'Vui lòng điền nội dung ở ô I • Interested (Trạm 1).';
+        }
+        if (!iamActionable) {
+          fields.iamActionable.classList.add('field-invalid');
+          firstInvalid = firstInvalid || fields.iamActionable;
+          errorMsg = errorMsg || 'Vui lòng điền nội dung ở ô A • Actionable (Trạm 1).';
+        }
+        if (!iamMeaningful) {
+          fields.iamMeaningful.classList.add('field-invalid');
+          firstInvalid = firstInvalid || fields.iamMeaningful;
+          errorMsg = errorMsg || 'Vui lòng điền nội dung ở ô M • Meaningful (Trạm 1).';
+        }
         if (!me) {
           fields.me.classList.add('field-invalid');
           firstInvalid = firstInvalid || fields.me;
-          errorMsg = errorMsg || 'Vui lòng điền nội dung ở cột ME.';
+          errorMsg = errorMsg || 'Vui lòng điền nội dung ở cột ME (Trạm 2).';
         }
         if (!we) {
           fields.we.classList.add('field-invalid');
           firstInvalid = firstInvalid || fields.we;
-          errorMsg = errorMsg || 'Vui lòng điền nội dung ở cột WE.';
+          errorMsg = errorMsg || 'Vui lòng điền nội dung ở cột WE (Trạm 2).';
         }
         if (!community) {
           fields.community.classList.add('field-invalid');
           firstInvalid = firstInvalid || fields.community;
-          errorMsg = errorMsg || 'Vui lòng điền nội dung ở cột COMMUNITY.';
+          errorMsg = errorMsg || 'Vui lòng điền nội dung ở cột COMMUNITY (Trạm 2).';
         }
         if (!fields.consent.checked) {
           firstInvalid = firstInvalid || fields.consent;
@@ -1057,8 +1146,13 @@
           lane: 'vlu_higher_purpose',
           source: 'vlu_session_2026',
           survey_answers: {
-            model: 'higher_purpose_me_we_community_v1',
+            model: 'vlu_2stations_iam_mwc_v2',
             consent_accepted: true,
+            iam: {
+              interested: iamInterested,
+              actionable: iamActionable,
+              meaningful: iamMeaningful
+            },
             me: me,
             we: we,
             community: community,
@@ -1071,6 +1165,10 @@
         lastConfirmedData = payload;
         document.getElementById('summaryPersonMeta').textContent =
           payload.full_name + ' • ' + payload.email + ' • ' + payload.phone;
+        var iam = (payload.survey_answers && payload.survey_answers.iam) || {};
+        document.getElementById('summaryIamInterestedText').textContent = iam.interested || '';
+        document.getElementById('summaryIamActionableText').textContent = iam.actionable || '';
+        document.getElementById('summaryIamMeaningfulText').textContent = iam.meaningful || '';
         document.getElementById('summaryMeText').textContent = payload.survey_answers.me;
         document.getElementById('summaryWeText').textContent = payload.survey_answers.we;
         document.getElementById('summaryCommunityText').textContent = payload.survey_answers.community;
@@ -1107,6 +1205,7 @@
         pendingSubmission = null;
         try {
           localStorage.removeItem(DRAFT_KEY);
+          localStorage.removeItem(LEGACY_DRAFT_KEY);
         } catch (err) {
           // ignore
         }
@@ -1154,6 +1253,7 @@
           pendingSubmission = null;
           try {
             localStorage.removeItem(DRAFT_KEY);
+            localStorage.removeItem(LEGACY_DRAFT_KEY);
           } catch (err) {
             // ignore
           }
@@ -1167,19 +1267,26 @@
           );
         } finally {
           submitBtn.disabled = false;
-          submitBtn.textContent = 'Gửi & Tạo Thẻ Higher Purpose';
+          submitBtn.textContent = 'Gửi & Tạo Thẻ 2 Trạm';
         }
       });
 
       document.getElementById('btnCopySummary').addEventListener('click', async function () {
         if (!lastConfirmedData) return;
         var a = lastConfirmedData.survey_answers;
+        var iam = a.iam || {};
         var lines = [
-          'HIGHER PURPOSE — VĂN LANG UNIVERSITY × DELIVERING HAPPINESS',
+          'THU HOẠCH I•A•M & HIGHER PURPOSE — VĂN LANG UNIVERSITY × DELIVERING HAPPINESS',
           'Họ tên: ' + lastConfirmedData.full_name,
           'Email: ' + lastConfirmedData.email,
           'SĐT: ' + lastConfirmedData.phone,
           '',
+          '[TRẠM 1 — I•A•M]',
+          'I • Interested (Điều hứng thú): ' + (iam.interested || ''),
+          'A • Actionable (Áp dụng ngay): ' + (iam.actionable || ''),
+          'M • Meaningful (Điều ý nghĩa): ' + (iam.meaningful || ''),
+          '',
+          '[TRẠM 2 — HIGHER PURPOSE]',
           '1. ME (Điều quan trọng với tôi):',
           a.me,
           '',
@@ -1195,7 +1302,7 @@
         var copyEl = document.getElementById('copyFeedback');
         try {
           await navigator.clipboard.writeText(lines.join('\n'));
-          setBanner(copyEl, 'Đã sao chép toàn bộ nội dung thẻ vào bộ nhớ tạm.', false);
+          setBanner(copyEl, 'Đã sao chép toàn bộ nội dung thẻ 2 trạm vào bộ nhớ tạm.', false);
         } catch (err) {
           setBanner(copyEl, 'Trình duyệt chưa cấp quyền sao chép tự động; bạn có thể dùng nút In / Lưu PDF.', true);
         }
