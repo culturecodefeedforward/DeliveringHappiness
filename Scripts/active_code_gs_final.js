@@ -259,7 +259,7 @@ function getLaneConfig_(laneKey) {
       publicRegisterUrl: (props.getProperty('DH11_PUBLIC_REGISTER_URL') || DEFAULT_DH11_PUBLIC_REGISTER_URL).trim(),
       titleShort: 'DHM11',
       classLabel: 'Delivering Happiness Masterclass 11 (DHM11)',
-      cityLabel: 'Hà Nội (Offline)',
+      cityLabel: 'Hà Nội (Blended)',
       zaloGroupUrl: (props.getProperty('DH11_ZALO_GROUP_URL') || DEFAULT_DH11_ZALO_GROUP_URL).trim(),
       defaultEventId: 'DHM11_REG_2027_OFFLINE_HN',
       defaultInterestEventId: 'DHM11_INTEREST',
