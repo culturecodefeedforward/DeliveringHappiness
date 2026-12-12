@@ -37,10 +37,12 @@ var DHM8_PRICE = 250000;
 var DHM8_REGISTRATION_CAP = 32;
 var DHM9_REGISTRATION_CAP = 40;
 var DHM10_REGISTRATION_CAP = 35;
+var DHM11_REGISTRATION_CAP = 35;
 var DEFAULT_INTEREST_URL = 'https://delivering-happiness.vercel.app/interest.html';
 var DEFAULT_DH9_INTEREST_URL = 'https://delivering-happiness.vercel.app/interest_dh9.html';
 var DEFAULT_DH10_INTEREST_URL = 'https://delivering-happiness.vercel.app/interest_dh10.html';
-var CALLBACK_REGEX = /^dh(?:m8|9|10)Jsonp_[A-Za-z0-9]{16,40}$/;
+var DEFAULT_DH11_INTEREST_URL = 'https://delivering-happiness.vercel.app/next_dhm.html';
+var CALLBACK_REGEX = /^dh(?:m8|9|10|11)Jsonp_[A-Za-z0-9]{16,40}$/;
 var PROGRAM_INTEREST_CALLBACK_REGEX = /^programInterestJsonp_[A-Za-z0-9]{16,40}$/;
 var NEXT_DHM_INTEREST_CALLBACK_REGEX = /^nextDhmInterestJsonp_[A-Za-z0-9]{16,40}$/;
 var PROGRAM_INTEREST_SHEET_NAME = 'Program Interest';
@@ -67,16 +69,19 @@ var DEFAULT_PAYMENT_HOLDER_DISPLAY = 'Hà Ngọc Hoàn';
 var DEFAULT_PUBLIC_REGISTER_URL = 'https://delivering-happiness.vercel.app/register.html';
 var DEFAULT_DH9_PUBLIC_REGISTER_URL = 'https://delivering-happiness.vercel.app/register_dh9_hanoi.html';
 var DEFAULT_DH10_PUBLIC_REGISTER_URL = 'https://delivering-happiness.vercel.app/register_dhm10.html';
+var DEFAULT_DH11_PUBLIC_REGISTER_URL = 'https://delivering-happiness.vercel.app/register_dhm11.html';
 var DEFAULT_DHL_PUBLIC_REGISTER_URL = 'https://delivering-happiness.vercel.app/leadership_rsvp.html';
 var DEFAULT_DHM8_ZALO_GROUP_URL = 'https://zalo.me/g/hpf7qu45j6qkft6hpghx';
 var DEFAULT_DH9_ZALO_GROUP_URL = 'https://zalo.me/g/3wrsaoygrfcjubr0ie44';
 var DEFAULT_DH10_ZALO_GROUP_URL = 'https://zalo.me/g/ukkgeekvhfxkzfdq7v0y';
+var DEFAULT_DH11_ZALO_GROUP_URL = 'https://zalo.me/g/bpciwxdkqccp8krkof4g';
 var DEFAULT_DHL_ZALO_GROUP_URL = 'https://zalo.me/g/awqtf1ayfblnrwi1y4bq';
 var DHL_REGISTRATION_CAP = 25;
 
 function getLaneKey_(value) {
   var normalized = String(value || '').toLowerCase();
   if (normalized === 'next_dhm' || normalized === 'nextdhm') return 'next_dhm';
+  if (normalized === 'dh11' || normalized === 'dhm11') return 'dh11';
   if (normalized === 'dh10' || normalized === 'dhm10') return 'dh10';
   if (normalized === 'dh9' || normalized === 'dhm9') return 'dh9';
   if (normalized === 'dhl' || normalized === 'leadership') return 'dhl';
@@ -134,7 +139,25 @@ function containsDhm10Token_(value) {
   return tokens.some(function(token) { return isDhm10Token_(token); });
 }
 
+function isDhm11Token_(value) {
+  var normalized = normalizePaymentCodeToken(value || '');
+  return normalized.indexOf('DH11') === 0 || normalized.indexOf('DHM11') === 0;
+}
+
+function containsDhm11Token_(value) {
+  var raw = String(value || '').toUpperCase();
+  var tokens = raw.split(/[^A-Z0-9]+/)
+    .map(function(token) { return normalizePaymentCodeToken(token); })
+    .filter(function(token) { return token !== ''; });
+  var stripped = normalizePaymentCodeToken(raw);
+  if (stripped && tokens.indexOf(stripped) === -1) {
+    tokens.push(stripped);
+  }
+  return tokens.some(function(token) { return isDhm11Token_(token); });
+}
+
 function detectLaneKeyFromPaymentCode_(paymentCode) {
+  if (isDhm11Token_(paymentCode)) return 'dh11';
   if (isDhm10Token_(paymentCode)) return 'dh10';
   if (isDhlToken_(paymentCode)) return 'dhl';
   if (isDhm9Token_(paymentCode)) return 'dh9';
@@ -150,6 +173,7 @@ function detectLaneKeyFromPayload_(data) {
   if (eventId.indexOf('NEXT_DHM') !== -1 || type.indexOf('NEXT_DHM') !== -1 || source.indexOf('NEXT_DHM') !== -1) {
     return 'next_dhm';
   }
+  if (laneCandidate === 'dh11' || laneCandidate === 'dhm11') return 'dh11';
   if (laneCandidate === 'dh10' || laneCandidate === 'dhm10') return 'dh10';
   if (laneCandidate === 'dh9' || laneCandidate === 'dhm9') return 'dh9';
   if (laneCandidate === 'dhl' || laneCandidate === 'leadership') return 'dhl';
@@ -164,6 +188,12 @@ function detectLaneKeyFromPayload_(data) {
     data.paymentCode,
     data.code
   ].join(' ').toUpperCase() : '';
+  if (eventId.indexOf('DH11') !== -1 || eventId.indexOf('DHM11') !== -1 ||
+      type.indexOf('DH11') !== -1 || type.indexOf('DHM11') !== -1 ||
+      source.indexOf('DH11') !== -1 || source.indexOf('DHM11') !== -1 ||
+      containsDhm11Token_(content)) {
+    return 'dh11';
+  }
   if (eventId.indexOf('DH10') !== -1 || eventId.indexOf('DHM10') !== -1 ||
       type.indexOf('DH10') !== -1 || type.indexOf('DHM10') !== -1 ||
       source.indexOf('DH10') !== -1 || source.indexOf('DHM10') !== -1 ||
@@ -211,6 +241,32 @@ function getLaneConfig_(laneKey) {
       defaultLeadSource: 'Web_Next_DHM_Official',
       defaultInterestType: 'NEXT_DHM_INTEREST',
       defaultInterestSource: 'Web_Next_DHM_Interest'
+    };
+  }
+
+  if (resolvedLane === 'dh11') {
+    return {
+      laneKey: 'dh11',
+      paymentPrefix: 'DHM11',
+      paymentPrefixes: ['DHM11', 'DH11'],
+      registrationCap: parseInt(props.getProperty('DH11_REGISTRATION_CAP'), 10) || DHM11_REGISTRATION_CAP,
+      dataSheetName: 'DHM11_Data',
+      paymentsSheetName: 'DHM11_Payments',
+      outboxSheetName: 'DHM11_Email_Outbox',
+      inboxSheetName: 'DHM11_Inbox',
+      interestSheetName: 'DHM11 interest',
+      interestUrl: (props.getProperty('DH11_INTEREST_URL') || DEFAULT_DH11_INTEREST_URL).trim(),
+      publicRegisterUrl: (props.getProperty('DH11_PUBLIC_REGISTER_URL') || DEFAULT_DH11_PUBLIC_REGISTER_URL).trim(),
+      titleShort: 'DHM11',
+      classLabel: 'Delivering Happiness Masterclass 11 (DHM11)',
+      cityLabel: 'Hà Nội (Offline)',
+      zaloGroupUrl: (props.getProperty('DH11_ZALO_GROUP_URL') || DEFAULT_DH11_ZALO_GROUP_URL).trim(),
+      defaultEventId: 'DHM11_REG_2027_OFFLINE_HN',
+      defaultInterestEventId: 'DHM11_INTEREST',
+      defaultLeadType: 'EVENT_LEAD_DHM11',
+      defaultLeadSource: 'Web_DHM11_Official',
+      defaultInterestType: 'DHM11_INTEREST',
+      defaultInterestSource: 'Web_DHM11_Interest'
     };
   }
 
@@ -2112,7 +2168,7 @@ function reprocessDurableInbox() {
   var processed = 0;
   var failed = 0;
 
-  ['dh8', 'dh9', 'dhl', 'dh10'].forEach(function(laneKey) {
+  ['dh8', 'dh9', 'dhl', 'dh10', 'dh11'].forEach(function(laneKey) {
     var lane = getLaneConfig_(laneKey);
     var inbox = ss.getSheetByName(lane.inboxSheetName);
     if (!inbox) return;
@@ -2151,7 +2207,7 @@ function cleanupProcessedInbox(retentionDays) {
   var cutoff = new Date(new Date().getTime() - days * 24 * 60 * 60000);
   var deleted = 0;
 
-  ['dh8', 'dh9', 'dhl', 'dh10'].forEach(function(laneKey) {
+  ['dh8', 'dh9', 'dhl', 'dh10', 'dh11'].forEach(function(laneKey) {
     var inbox = ss.getSheetByName(getLaneConfig_(laneKey).inboxSheetName);
     if (!inbox) return;
     var rows = inbox.getDataRange().getValues();
@@ -2210,6 +2266,7 @@ function processEmailQueue() {
   processEmailQueueForLane_('dh9');
   processEmailQueueForLane_('dhl');
   processEmailQueueForLane_('dh10');
+  processEmailQueueForLane_('dh11');
 }
 
 function processEmailQueueForLane_(laneKey) {

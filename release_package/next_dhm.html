@@ -544,8 +544,8 @@
             <input type="radio" name="preferredLocation" value="Hà Nội - Apollo English - Phố Huế" checked required />
             <div class="location-card-content">
               <span class="location-card-title">Hà Nội</span>
-              <span class="location-card-venue">Apollo English - Phố Huế (Dự kiến DHM11)</span>
-              <span class="location-status-badge badge-pending">Nhận thông tin đợt tới</span>
+              <span class="location-card-venue">Apollo English - Phố Huế (DHM11 — 17/01/2027)</span>
+              <span class="location-status-badge badge-open">🟢 Đang mở đăng ký chính thức</span>
             </div>
           </label>
 
@@ -643,13 +643,13 @@
         registerUrl: "next_dhm.html"
       },
       hn: {
-        isOpen: false,
+        isOpen: true,
         cohortName: "Khóa DHM11 tại Hà Nội",
-        eventDate: "Dự kiến Quý 4/2026",
-        venue: "Apollo English - Phố Huế, Hà Nội",
-        fee: "250.000đ",
+        eventDate: "Chủ Nhật, 17/01/2027 (08:00 – 17:00) • Phiên Online: Xác nhận sau",
+        venue: "Cơ sở Apollo English, Số 181 - 183 - 185 Phố Huế, Phường Phố Huế, Quận Hai Bà Trưng, Hà Nội",
+        fee: "250.000đ (Chi phí hậu cần, tài liệu, ăn trưa & teabreak)",
         cap: 35,
-        registerUrl: "next_dhm.html"
+        registerUrl: "register_dhm11.html"
       }
     };
 
@@ -666,21 +666,34 @@
 
     function openCohortModal(region) {
       const config = ACTIVE_COHORTS_CONFIG[region];
-      if (!config || !config.isOpen) return;
+      if (!config || !config.isOpen) return false;
 
-      modalCohortName.textContent = config.cohortName + " đang mở đăng ký chính thức!";
-      modalEventDate.textContent = config.eventDate;
-      modalVenue.textContent = config.venue;
-      modalCap.textContent = "Giới hạn " + config.cap + " suất học viên (First-Come, First-Served)";
-      modalFee.textContent = config.fee;
-      btnGoRegister.href = config.registerUrl;
+      if (modalCohortName) modalCohortName.textContent = config.cohortName + " đang mở đăng ký chính thức!";
+      if (modalEventDate) modalEventDate.textContent = config.eventDate;
+      if (modalVenue) modalVenue.textContent = config.venue;
+      if (modalCap) modalCap.textContent = "Giới hạn " + config.cap + " suất học viên (First-Come, First-Served)";
+      if (modalFee) modalFee.textContent = config.fee;
+      if (btnGoRegister) {
+        btnGoRegister.href = config.registerUrl;
+        btnGoRegister.textContent = "👉 Đi tới trang Đăng ký " + config.cohortName;
+      }
 
-      modalOverlay.classList.add('active');
+      if (modalOverlay) {
+        modalOverlay.classList.add('active');
+        return true;
+      }
+      return false;
     }
 
     function closeCohortModal() {
-      modalOverlay.classList.remove('active');
+      if (modalOverlay) modalOverlay.classList.remove('active');
     }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modalOverlay && modalOverlay.classList.contains('active')) {
+        closeCohortModal();
+      }
+    });
 
     locationCards.forEach(card => {
       const radio = card.querySelector('input[type="radio"]');
