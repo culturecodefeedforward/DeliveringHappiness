@@ -32,6 +32,7 @@
     { "source": "/api/admin/session", "destination": "/api/arch01?__arch01_route=/api/admin/session" },
     { "source": "/api/admin/logout", "destination": "/api/arch01?__arch01_route=/api/admin/logout" },
     { "source": "/api/admin/roster", "destination": "/api/arch01?__arch01_route=/api/admin/roster" },
+    { "source": "/api/admin/leads", "destination": "/api/arch01?__arch01_route=/api/admin/leads" },
     { "source": "/lms/data/:path*", "destination": "/data/:path*" }
   ]
 }
