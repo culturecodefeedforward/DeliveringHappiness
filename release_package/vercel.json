@@ -33,6 +33,7 @@
     { "source": "/api/admin/logout", "destination": "/api/arch01?__arch01_route=/api/admin/logout" },
     { "source": "/api/admin/roster", "destination": "/api/arch01?__arch01_route=/api/admin/roster" },
     { "source": "/api/admin/leads", "destination": "/api/arch01?__arch01_route=/api/admin/leads" },
+    { "source": "/api/admin/leads/sync-sheets", "destination": "/api/arch01?__arch01_route=/api/admin/leads/sync-sheets" },
     { "source": "/lms/data/:path*", "destination": "/data/:path*" }
   ]
 }
