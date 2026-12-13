@@ -4,7 +4,7 @@
 
 > **Mục tiêu buổi Webinar:**
 > 1. Thiết lập tâm thế học tập chủ động và an toàn tâm lý cho toàn thể học viên.
-> 2. Giới thiệu tổng quan **Hành trình Blended Learning 3 Mini-steps** (Online → Workshop Trực tiếp → 21 Ngày Chuyển hóa) để học viên nắm vững bức tranh tổng thể ngay từ đầu.
+> 2. Giới thiệu tổng quan **Hành trình Blended Learning 3 Mini-steps** (Online → Workshop Trực tiếp → Hành trình Chuyển hóa Mở) để học viên nắm vững bức tranh tổng thể ngay từ đầu.
 > 3. Hướng dẫn học viên cách tiếp cận hệ thống Micro-LMS, hoàn thành bài giảng Chặng 1 và vượt qua bài test sát hạch đầu vào (≥ 70%) để đủ điều kiện lên lớp Offline.
 
 ---
@@ -29,6 +29,6 @@
 > 
 > *2. **Giai đoạn 2 (Workshop trực tiếp - Offline):** Khi chúng ta đã có chung một ngôn ngữ và nền tảng tư duy từ bài giảng online, buổi workshop trực tiếp sẽ không mất thời gian giảng lại lý thuyết. Toàn bộ thời gian sẽ dành cho trải nghiệm thực chiến: thiết lập an toàn tâm lý, rèn luyện 5 thói quen hạnh phúc tự thân và giải quyết các tình huống mâu thuẫn thực tế của đội ngũ.*
 > 
-> *3. **Giai đoạn 3 (Đồng hành chuyển hóa - 21 Ngày):** Sau lớp học, ngọn lửa hạnh phúc sẽ được nuôi dưỡng mỗi ngày qua nhật ký thực hành I•A•M ngắn gọn trên phần mềm, tích lũy từng chiến thắng nhỏ để tạo nên chuyển hóa bền vững.*
+> *3. **Giai đoạn 3 (Đồng hành chuyển hóa — Hành trình mở):** Sau lớp học, ngọn lửa hạnh phúc sẽ được nuôi dưỡng mỗi ngày qua nhật ký thực hành I•A•M ngắn gọn trên phần mềm, tích lũy từng chiến thắng nhỏ để tạo nên chuyển hóa bền vững.*
 > 
 > *Chính vì vậy, khi mở LMS lên, các anh chị sẽ thấy giao diện được thiết kế tối giản, tập trung hoàn toàn vào nội dung bài học và bài test, giúp các anh chị học nhanh nhất, không bị xao nhãng."*

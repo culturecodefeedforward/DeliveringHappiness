@@ -26,7 +26,7 @@ const initDhmLmsApp = () => {
                 title: "Chặng 1 • ONLINE – Khởi động với hạnh phúc",
                 subtitle: "Khoa học Hạnh phúc • 3 Cấp độ • Định vị Giá Trị Cốt Lõi Cá Nhân (Me Values)",
                 instructor: "",
-                estimatedMinutes: 30,
+                estimatedMinutes: 90,
                 videoDuration: "7:27",
                 videoUrl: "data/artifacts/the_explainer.mp4",
                 videoTitle: "Video Explainer: Delivering Happiness Movement (Hệ Điều Hành Hạnh Phúc)",
@@ -35,7 +35,7 @@ const initDhmLmsApp = () => {
                     { id: "sub-1-1", title: "Khoa Học Hạnh Phúc & 3 Cấp Độ (Pleasure • Passion • Higher Purpose)", target: "stage1-mod-1-1", tab: "tab-practice" },
                     { id: "sub-1-2", title: "Định Vị Giá Trị Cốt Lõi Cá Nhân (Me Values)", target: "stage1-mod-1-2", tab: "tab-practice" },
                     { id: "sub-1-cp1", title: "Check point 1: Đúc Kết I • A • M", target: "stage1-mod-cp1", tab: "tab-practice" },
-                    { id: "sub-1-quiz", title: "Cổng Sát Hạch Vượt Chặng (10 Câu • Đạt ≥ 80%)", target: "stage1-mod-quiz", tab: "tab-practice" }
+                    { id: "sub-1-quiz", title: "Cổng Sát Hạch Đầu Vào (10 Câu • Đạt ≥ 80%)", target: "stage1-mod-quiz", tab: "tab-practice" }
                 ],
                 audios: [
                     { id: "a1-0", title: "0. Lời dẫn & Giới thiệu tổng quan", file: "data/artifacts/dh4_overview.mp3", duration: "2:45" },
@@ -224,7 +224,7 @@ const initDhmLmsApp = () => {
                     { title: "Slide Bài Giảng: Ai Khiến Hạnh Phúc Bền Lâu? (Cá Nhân • Tập Thể • Cộng Đồng) (Slide 20)", type: "image", url: "data/artifacts/slides/slide_20.png", icon: "📊" },
                     { title: "Slide Bài Giảng: Lộ Trình 3 Mini Step DHM (Slide 04)", type: "image", url: "data/artifacts/slides/slide_04.png", icon: "🗺️" },
                     { title: "Slide Bài Giảng: Triết Lý Văn Hóa Zappos — Tony Hsieh (Slide 09)", type: "image", url: "data/artifacts/slides/slide_09.png", icon: "💡" },
-                    { id: "res-roadmap", title: "Cẩm Nang: Lộ Trình Học Tập & Hướng Dẫn Sử Dụng LMS", type: "markdown", url: "data/artifacts/huong_dan_va_lo_trinh_hoc_dhm.md", icon: "📘", readOnline: true, desc: "Hướng dẫn chi tiết toàn bộ lộ trình 3 Mini-steps, quy chế Cổng Sát Hạch Vượt Chặng (≥80%) và thao tác sử dụng hệ thống học tập LMS." },
+                    { id: "res-roadmap", title: "Cẩm Nang: Lộ Trình Học Tập & Hướng Dẫn Sử Dụng LMS", type: "markdown", url: "data/artifacts/huong_dan_va_lo_trinh_hoc_dhm.md", icon: "📘", readOnline: true, desc: "Hướng dẫn chi tiết toàn bộ lộ trình 3 Mini-steps, quy chế Cổng Sát Hạch Đầu Vào (≥80%) và thao tác sử dụng hệ thống học tập LMS." },
                     { title: "Báo cáo Nghiên cứu: Khoa Học Hạnh Phúc & Dòng Chảy Tổ Chức", type: "markdown", url: "data/artifacts/report_dong_chay.md", icon: "📄", readOnline: true },
                     { title: "Tài liệu Ôn tập: 25 Câu Hỏi Khắc Sâu Văn Hóa", type: "html", url: "data/artifacts/flashcards.html", icon: "📖" }
                 ]
@@ -296,7 +296,7 @@ const initDhmLmsApp = () => {
                 resources: [
                     { title: "Bản Thiết Kế Văn Hóa Tổ Chức (Culture Blueprint)", type: "pdf", url: "data/artifacts/culture_blueprint.pdf", icon: "📑" },
                     { title: "Báo cáo Dòng Chảy & Quản Trị Con Người", type: "markdown", url: "data/artifacts/report_dong_chay.md", icon: "📄" },
-                    { title: "Ngân Hàng 50+ Tình Huống & Công Cụ Thực Chiến ABCDE", type: "tool", url: "../practice-abcde.html", icon: "☀️", desc: "Công cụ luyện tập phản biện niềm tin tiêu cực (Disputation) tương tác trực tiếp." }
+                    { title: "Ngân Hàng 50+ Tình Huống & Công Cụ Thực Hành ABCDE", type: "tool", url: "../practice-abcde.html", icon: "☀️", desc: "Công cụ luyện tập phản biện niềm tin tiêu cực (Disputation) tương tác trực tiếp." }
                 ]
             }
         ]
@@ -2370,7 +2370,7 @@ const initDhmLmsApp = () => {
         } catch (e) {}
     }
 
-    // 5.5 STAGE UNLOCKING & PAYMENT GATE (Cổng Vượt Chặng & Kiểm Tra Thanh Toán Các Khóa DH)
+    // 5.5 STAGE UNLOCKING & PAYMENT GATE (Cổng Sát Hạch & Kiểm Tra Thanh Toán Các Khóa DH)
     const DHM_PAID_GATE_CONFIG = {
         LATEST_COHORTS: ["DHM9", "DHM10"],
         HISTORICAL_PAID_COHORTS: ["DHM3", "DHM4", "DHM5", "DHM6", "DHM7", "DHM8"],
@@ -2725,7 +2725,7 @@ const initDhmLmsApp = () => {
             const isQuizPassed = Boolean(s1Data.passed || (s1Data.percentage >= 80) || (s1Data.score >= 8));
 
             if (!isQuizPassed) {
-                alert("🔒 Chặng 2A đang bị khóa!\n\nBạn cần hoàn thành và đạt tối thiểu 80% ở Cổng Sát Hạch Vượt Chặng (Chặng 1) để mở khóa Chặng 2A.");
+                alert("🔒 Chặng 2A đang bị khóa!\n\nBạn cần hoàn thành và đạt tối thiểu 80% ở Cổng Sát Hạch Đầu Vào (Chặng 1) để mở khóa Chặng 2A.");
                 jumpToStage1Quiz();
                 return;
             }
@@ -3082,7 +3082,7 @@ const initDhmLmsApp = () => {
                     <div class="flex items-center gap-2.5">
                         <span class="w-8 h-8 rounded-lg bg-brand-green/20 text-brand-green flex items-center justify-center font-bold text-sm">✓</span>
                         <div>
-                            <span class="text-[10px] uppercase font-bold text-brand-green tracking-wider">Đã Vượt Chặng 1</span>
+                            <span class="text-[10px] uppercase font-bold text-brand-green tracking-wider">Đã Hoàn Thành Chặng 1</span>
                             <div class="text-xs sm:text-sm font-bold text-white">Bạn đã mở khóa Chặng 2 & Chặng 3 (${s1Data.score || 8}/${s1Data.totalQuestions || 10} câu)</div>
                         </div>
                     </div>
@@ -3112,8 +3112,8 @@ const initDhmLmsApp = () => {
                         </div>
                         <div class="min-w-0">
                             <div class="flex items-center gap-2 flex-wrap">
-                                <span class="px-2 py-0.5 rounded bg-brand-amber text-black font-extrabold text-[10px] uppercase tracking-wider shrink-0">Cổng Sát Hạch Vượt Chặng</span>
-                                <h3 class="text-xs sm:text-sm lg:text-base font-extrabold text-white truncate">BÀI SÁT HẠCH VƯỢT CHẶNG (10 CÂU)</h3>
+                                <span class="px-2 py-0.5 rounded bg-brand-amber text-black font-extrabold text-[10px] uppercase tracking-wider shrink-0">Cổng Sát Hạch Đầu Vào</span>
+                                <h3 class="text-xs sm:text-sm lg:text-base font-extrabold text-white truncate">BÀI SÁT HẠCH ĐẦU VÀO CHẶNG 1 (10 CÂU)</h3>
                                 <span class="text-[11px] sm:text-xs px-2 py-0.5 rounded-full bg-brand-amber/15 text-brand-amber font-mono font-bold border border-brand-amber/30 shrink-0">
                                     Đạt ≥ 80%
                                 </span>
@@ -3297,7 +3297,7 @@ const initDhmLmsApp = () => {
                 lessonInstructorBadge.classList.add("hidden");
             }
         }
-        lessonDurationBadge.textContent = `⏱ ${stage.estimatedMinutes || 30} phút`;
+        lessonDurationBadge.textContent = stage.id && stage.id.startsWith("stage-3") ? "⏱ Lộ trình mở · Tự điều tốc" : `⏱ ${stage.estimatedMinutes || 90} phút`;
         lessonMainTitle.textContent = stage.title;
         lessonSubtitle.textContent = stage.subtitle;
 
@@ -3942,7 +3942,7 @@ const initDhmLmsApp = () => {
     function renderStage1View(stage) {
         const sData = learnerProgress.stageData["stage-1"] || {};
 
-        // 9.1 Render Quiz (Cổng Vượt Chặng 1 - 10 Câu - Đạt ≥80% - Tối đa 3 lần thử)
+        // 9.1 Render Quiz (Cổng Sát Hạch Đầu Vào - 10 Câu - Đạt ≥80% - Tối đa 3 lần thử)
         quizItemsContainer.innerHTML = "";
         const mod1 = (stage.modules && stage.modules[0]) ? stage.modules[0] : null;
         const quizzes = (mod1 && mod1.quizzes) ? mod1.quizzes : [];
@@ -4139,8 +4139,8 @@ const initDhmLmsApp = () => {
                         <div class="flex items-center gap-3">
                             <span class="text-2xl">🎉</span>
                             <div>
-                                <h4 class="text-sm font-extrabold text-brand-green">CHÚC MỪNG BẠN ĐÃ VƯỢT CHẶNG 1 THÀNH CÔNG!</h4>
-                                <p class="text-xs text-slate-300 mt-0.5">Kết quả bài kiểm tra vượt chặng: <strong class="text-white">${correct}/${quizzes.length} câu đúng (${percent}%)</strong> — Đạt chuẩn ≥80% sau lần thử ${attempts}/${maxAttempts}, ${isStageUnlocked("stage-2a") ? ", đã mở khóa Chặng 2A (hoàn thành các bài IAM sẽ mở tiếp Chặng 3A)." : ", bạn cần là học viên chính thức để mở Chặng 2A."}</p>
+                                <h4 class="text-sm font-extrabold text-brand-green">CHÚC MỪNG BẠN ĐÃ HOÀN THÀNH CHẶNG 1!</h4>
+                                <p class="text-xs text-slate-300 mt-0.5">Kết quả bài sát hạch Chặng 1: <strong class="text-white">${correct}/${quizzes.length} câu đúng (${percent}%)</strong> — Đạt chuẩn ≥80% sau lần thử ${attempts}/${maxAttempts}, ${isStageUnlocked("stage-2a") ? ", đã mở khóa Chặng 2A (hoàn thành các bài IAM sẽ mở tiếp Chặng 3A)." : ", bạn cần là học viên chính thức để mở Chặng 2A."}</p>
                             </div>
                         </div>
                     `;
@@ -4149,7 +4149,7 @@ const initDhmLmsApp = () => {
                     quizSummaryContainer.innerHTML = `
                         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                             <div class="space-y-1">
-                                <h4 class="text-sm font-extrabold text-brand-amber">CHƯA ĐẠT CHUẨN VƯỢT CHẶNG (≥80%)</h4>
+                                <h4 class="text-sm font-extrabold text-brand-amber">CHƯA ĐẠT CHUẨN CHẶNG 1 (≥80%)</h4>
                                 <p class="text-xs text-slate-300">Bạn đạt <strong>${correct}/${quizzes.length} câu (${percent}%)</strong>. Tiêu chuẩn để mở khóa Chặng 2 là tối thiểu <strong>${Math.ceil(quizzes.length * 0.8)}/${quizzes.length} câu (≥80%)</strong>.</p>
                                 <p class="text-xs text-slate-400">Bạn còn <strong class="text-white">${maxAttempts - attempts} lần thử lại</strong>. Hãy xem lại các đáp án tô đỏ ở trên trước khi bấm thử lại.</p>
                             </div>
@@ -4597,7 +4597,7 @@ const initDhmLmsApp = () => {
             btnSyncWorkshop.onclick = () => {
                 syncLegacyStageData(learnerProgress);
                 saveLearnerProgress();
-                alert("✓ Toàn bộ bài tập 3 Thói quen Nền Tảng & Capstone 2A đã được lưu an toàn tại trình duyệt và đồng bộ lên Google Sheets!");
+                alert("✓ Toàn bộ bài tập 3 Thói quen Nền Tảng & Capstone 2A đã được lưu an toàn tại trình duyệt và đồng bộ lên hệ thống!");
             };
         }
     }
@@ -4667,7 +4667,7 @@ const initDhmLmsApp = () => {
             btnSync2B.onclick = () => {
                 syncLegacyStageData(learnerProgress);
                 saveLearnerProgress();
-                alert("✓ Toàn bộ bài tập 2 Thói quen Bứt Phá & Capstone 2B đã được lưu an toàn tại trình duyệt và đồng bộ lên Google Sheets!");
+                alert("✓ Toàn bộ bài tập 2 Thói quen Bứt Phá & Capstone 2B đã được lưu an toàn tại trình duyệt và đồng bộ lên hệ thống!");
             };
         }
     }
@@ -4797,7 +4797,7 @@ const initDhmLmsApp = () => {
         } else {
             // Đã đạt mốc 21 ngày
             if (elNextLabel) elNextLabel.textContent = `🎉 Hoàn Thành Xuất Sắc Chuỗi Thói Quen!`;
-            if (elProgressText) elProgressText.textContent = `21/21 ngày (100%)`;
+            if (elProgressText) elProgressText.textContent = `${streakStats.totalCompletedDays} ngày hoàn thành`;
             if (elProgressBar) elProgressBar.style.width = `100%`;
             if (elCountdownText) {
                 elCountdownText.innerHTML = `🏆 <strong class="text-emerald-400">Trọn vẹn hành trình chuyển hóa! Bạn là Đại Sứ Hạnh Phúc!</strong>`;
@@ -5007,7 +5007,7 @@ const initDhmLmsApp = () => {
                 B: "Kỹ năng của mình đã lỗi thời, mình già rồi không thể cạnh tranh với lứa trẻ, sớm muộn gì cũng bị đào thải ra đường.",
                 C: "Mất ngủ, hoang mang, đi làm trong tâm trạng ủ rũ lo sợ, giảm sút 50% năng suất làm việc mỗi ngày.",
                 hintD: "AI và tái cấu trúc là xu thế khách quan của toàn cầu, không phải bản án nhắm riêng vào mình. Kinh nghiệm ngành sâu sắc của mình kết hợp với công cụ AI mới chính là đòn bẩy vô giá.",
-                hintE: "Đăng ký ngay khóa học ứng dụng AI thực chiến, chủ động đề xuất trưởng bộ phận thử nghiệm công cụ mới vào tối ưu quy trình của chính mình trong 30 ngày."
+                hintE: "Đăng ký ngay khóa học ứng dụng AI vào công việc, chủ động đề xuất trưởng bộ phận thử nghiệm công cụ mới vào tối ưu quy trình của chính mình trong 30 ngày."
             },
             {
                 id: "scenario-5",
@@ -5736,7 +5736,7 @@ const initDhmLmsApp = () => {
                 actionBtnHtml = `
                     <div class="pt-1 border-t border-brand-border/40">
                         <a href="${r.url}" target="_blank" class="w-full py-1.5 px-2.5 rounded-lg bg-brand-amber/15 hover:bg-brand-amber/25 text-brand-amber text-xs font-bold border border-brand-amber/30 transition-colors flex items-center justify-center gap-1.5">
-                            <span>⚡ Mở Công Cụ Thực Chiến ↗</span>
+                            <span>⚡ Mở Công Cụ Thực Hành ↗</span>
                         </a>
                     </div>
                 `;
@@ -6485,7 +6485,7 @@ const initDhmLmsApp = () => {
                 const s1Quizzes = (curStage.modules && curStage.modules[0] && curStage.modules[0].quizzes) ? curStage.modules[0].quizzes : [];
                 const passCount = s1Quizzes.length > 0 ? Math.ceil(s1Quizzes.length * 0.8) : 8;
                 const totalQ = s1Quizzes.length || 10;
-                alert(`⚠️ Bạn cần hoàn thành và đạt tối thiểu 80% (${passCount}/${totalQ} câu) ở Bài Kiểm Tra Vượt Chặng để đủ điều kiện (qualify) hoàn thành Chặng 1 và bước vào Lớp Offline Chặng 2!`);
+                alert(`⚠️ Bạn cần hoàn thành và đạt tối thiểu 80% (${passCount}/${totalQ} câu) ở Bài Sát Hạch Đầu Vào để đủ điều kiện (qualify) hoàn thành Chặng 1 và bước vào Lớp Offline Chặng 2!`);
                 const practiceTabBtn = document.querySelector('[data-tab="tab-practice"]');
                 if (practiceTabBtn) practiceTabBtn.click();
                 openAccordionModule("stage1-mod-quiz");
@@ -6902,7 +6902,7 @@ const initDhmLmsApp = () => {
                     : error === "ACTIVE_LEARNER_ENROLLMENT_REQUIRED"
                         ? "Tài khoản chưa có ghi danh học viên đang hoạt động."
                         : error === "ROLE_REQUIRES_ADMIN_ALLOWLIST"
-                            ? "Tài khoản chưa được cấp quyền truy cập phù hợp."
+                            ? "Tài khoản chưa được cấp quyền truy cập cho phân hệ này."
                             : "Máy chủ chưa xác nhận quyền học viên. Hãy thử lại hoặc liên hệ Ban Giảng Huấn.";
                 authErrorBanner.classList.remove("hidden");
                 return false;
@@ -7604,7 +7604,7 @@ const initDhmLmsApp = () => {
             const btnCopy = card.querySelector(".btn-card-copy");
             btnCopy.onclick = () => {
                 const copyText = `Bộ I•A•M #${idx + 1} (${cpType === 'cp1' ? 'Trạm 1: Nhận Thức & La Bàn Giá Trị' : 'Trạm 2: Đòn Bẩy & Small Wins'}):\n` +
-                    `- I (Insight): ${set.I || ''}\n` +
+                    `- I (Interested): ${set.I || ''}\n` +
                     `- A (Actionable): ${set.A || ''}\n` +
                     `- M (Meaningful): ${set.M || ''}`;
                 navigator.clipboard.writeText(copyText).then(() => {
@@ -7877,9 +7877,9 @@ const initDhmLmsApp = () => {
                             <button type="button" class="btn-vault-copy-item text-[10px] px-2 py-0.5 rounded bg-brand-card hover:bg-brand-border text-slate-300 cursor-pointer" data-copy="${escapeHtml(copyText)}">📋 Copy</button>
                         </div>
                         <div class="space-y-1">
-                            <div><strong class="text-emerald-400">I (Insight):</strong> <span class="text-slate-200 whitespace-pre-wrap">${escapeHtml(s.I || "—")}</span></div>
-                            <div><strong class="text-sky-400">A (Action):</strong> <span class="text-slate-200 whitespace-pre-wrap">${escapeHtml(s.A || "—")}</span></div>
-                            <div><strong class="text-purple-400">M (Meaning):</strong> <span class="text-slate-200 whitespace-pre-wrap">${escapeHtml(s.M || "—")}</span></div>
+                            <div><strong class="text-emerald-400">I (Interested):</strong> <span class="text-slate-200 whitespace-pre-wrap">${escapeHtml(s.I || "—")}</span></div>
+                            <div><strong class="text-sky-400">A (Actionable):</strong> <span class="text-slate-200 whitespace-pre-wrap">${escapeHtml(s.A || "—")}</span></div>
+                            <div><strong class="text-purple-400">M (Meaningful):</strong> <span class="text-slate-200 whitespace-pre-wrap">${escapeHtml(s.M || "—")}</span></div>
                         </div>
                     </div>
                 `;
@@ -7911,9 +7911,9 @@ const initDhmLmsApp = () => {
                             <button type="button" class="btn-vault-copy-item text-[10px] px-2 py-0.5 rounded bg-brand-card hover:bg-brand-border text-slate-300 cursor-pointer" data-copy="${escapeHtml(copyText)}">📋 Copy</button>
                         </div>
                         <div class="space-y-1">
-                            <div><strong class="text-emerald-400">I (Insight):</strong> <span class="text-slate-200 whitespace-pre-wrap">${escapeHtml(h.iam.I || "—")}</span></div>
-                            <div><strong class="text-sky-400">A (Action):</strong> <span class="text-slate-200 whitespace-pre-wrap">${escapeHtml(h.iam.A || "—")}</span></div>
-                            <div><strong class="text-purple-400">M (Meaning):</strong> <span class="text-slate-200 whitespace-pre-wrap">${escapeHtml(h.iam.M || "—")}</span></div>
+                            <div><strong class="text-emerald-400">I (Interested):</strong> <span class="text-slate-200 whitespace-pre-wrap">${escapeHtml(h.iam.I || "—")}</span></div>
+                            <div><strong class="text-sky-400">A (Actionable):</strong> <span class="text-slate-200 whitespace-pre-wrap">${escapeHtml(h.iam.A || "—")}</span></div>
+                            <div><strong class="text-purple-400">M (Meaningful):</strong> <span class="text-slate-200 whitespace-pre-wrap">${escapeHtml(h.iam.M || "—")}</span></div>
                         </div>
                     </div>
                 `;
@@ -7942,9 +7942,9 @@ const initDhmLmsApp = () => {
                             <button type="button" class="btn-vault-copy-item text-[10px] px-2 py-0.5 rounded bg-brand-card hover:bg-brand-border text-slate-300 cursor-pointer" data-copy="${escapeHtml(copyText)}">📋 Copy</button>
                         </div>
                         <div class="space-y-1">
-                            <div><strong class="text-emerald-400">I (Insight):</strong> <span class="text-slate-200 whitespace-pre-wrap">${escapeHtml(s.I || "—")}</span></div>
-                            <div><strong class="text-sky-400">A (Action):</strong> <span class="text-slate-200 whitespace-pre-wrap">${escapeHtml(s.A || "—")}</span></div>
-                            <div><strong class="text-purple-400">M (Meaning):</strong> <span class="text-slate-200 whitespace-pre-wrap">${escapeHtml(s.M || "—")}</span></div>
+                            <div><strong class="text-emerald-400">I (Interested):</strong> <span class="text-slate-200 whitespace-pre-wrap">${escapeHtml(s.I || "—")}</span></div>
+                            <div><strong class="text-sky-400">A (Actionable):</strong> <span class="text-slate-200 whitespace-pre-wrap">${escapeHtml(s.A || "—")}</span></div>
+                            <div><strong class="text-purple-400">M (Meaningful):</strong> <span class="text-slate-200 whitespace-pre-wrap">${escapeHtml(s.M || "—")}</span></div>
                         </div>
                     </div>
                 `;
@@ -7973,9 +7973,9 @@ const initDhmLmsApp = () => {
                             <button type="button" class="btn-vault-copy-item text-[10px] px-2 py-0.5 rounded bg-brand-card hover:bg-brand-border text-slate-300 cursor-pointer" data-copy="${escapeHtml(copyText)}">📋 Copy</button>
                         </div>
                         <div class="space-y-1">
-                            <div><strong class="text-emerald-400">I (Insight):</strong> <span class="text-slate-200 whitespace-pre-wrap">${escapeHtml(s.I || "—")}</span></div>
-                            <div><strong class="text-sky-400">A (Action):</strong> <span class="text-slate-200 whitespace-pre-wrap">${escapeHtml(s.A || "—")}</span></div>
-                            <div><strong class="text-purple-400">M (Meaning):</strong> <span class="text-slate-200 whitespace-pre-wrap">${escapeHtml(s.M || "—")}</span></div>
+                            <div><strong class="text-emerald-400">I (Interested):</strong> <span class="text-slate-200 whitespace-pre-wrap">${escapeHtml(s.I || "—")}</span></div>
+                            <div><strong class="text-sky-400">A (Actionable):</strong> <span class="text-slate-200 whitespace-pre-wrap">${escapeHtml(s.A || "—")}</span></div>
+                            <div><strong class="text-purple-400">M (Meaningful):</strong> <span class="text-slate-200 whitespace-pre-wrap">${escapeHtml(s.M || "—")}</span></div>
                         </div>
                     </div>
                 `;
@@ -8091,7 +8091,7 @@ const initDhmLmsApp = () => {
                         <div class="flex items-center gap-2.5">
                             <span class="text-2xl">${passed ? '🏅' : '⏳'}</span>
                             <div>
-                                <div class="font-bold text-white text-xs">${passed ? 'ĐÃ VƯỢT QUA CỔNG SÁT HẠCH' : 'CHƯA ĐẠT CHUẨN ĐẦU RA'}</div>
+                                <div class="font-bold text-white text-xs">${passed ? 'ĐÃ ĐẠT CHUẨN CỔNG SÁT HẠCH' : 'CHƯA ĐẠT CHUẨN ĐẦU RA'}</div>
                                 <div class="text-[11px] text-slate-400">Yêu cầu tối thiểu: 80% (8/${totalQ} câu đúng)</div>
                             </div>
                         </div>
@@ -8134,7 +8134,7 @@ const initDhmLmsApp = () => {
             <div class="p-3.5 rounded-xl bg-gradient-to-r from-emerald-500/15 via-brand-dark/60 to-brand-amber/15 border border-emerald-500/30 flex items-center justify-between">
                 <div>
                     <h4 class="font-extrabold text-white text-xs flex items-center gap-1.5">
-                        <span>🎯</span> Thói Quen 21 Ngày & Bộ Huy Hiệu
+                        <span>🎯</span> Hành Trình Thói Quen & Bộ Huy Hiệu
                     </h4>
                     <p class="text-[11px] text-slate-400 mt-0.5">Theo dõi chuỗi kiên trì luyện tập và các cột mốc danh dự.</p>
                 </div>
@@ -8155,7 +8155,7 @@ const initDhmLmsApp = () => {
                 </div>
                 <div class="p-2.5 rounded-xl bg-brand-dark/60 border border-brand-border/70">
                     <div class="text-[10px] text-slate-400">Tổng ngày đạt</div>
-                    <div class="text-base font-black text-emerald-400 font-mono mt-0.5">✓ ${streakInfo.totalCompletedDays}/21</div>
+                    <div class="text-base font-black text-emerald-400 font-mono mt-0.5">${streakInfo.totalCompletedDays} ngày</div>
                 </div>
             </div>
 
@@ -8163,7 +8163,7 @@ const initDhmLmsApp = () => {
             <div class="space-y-2.5">
                 <div class="flex items-center justify-between pb-1 border-b border-brand-border/60">
                     <h5 class="font-bold text-emerald-400 flex items-center gap-1.5 text-xs">
-                        <span>📅</span> Bản Đồ Nhiệt 21 Ngày (Mini-Heatmap)
+                        <span>📅</span> Nhật Ký Rèn Luyện Gần Nhất (Mini-Heatmap)
                     </h5>
                     <div class="flex items-center gap-1 text-[9px] text-slate-400">
                         <span>Ít</span>
@@ -8242,7 +8242,7 @@ const initDhmLmsApp = () => {
                     <div class="p-3 rounded-xl ${(streakInfo.longestStreak >= 7 || streakInfo.totalCompletedDays >= 14) ? 'bg-purple-500/15 border-purple-500/40 text-purple-300' : 'bg-brand-dark/40 border-brand-border/50 text-slate-500 opacity-60'} border flex items-center gap-2.5">
                         <span class="text-2xl">${(streakInfo.longestStreak >= 7 || streakInfo.totalCompletedDays >= 14) ? '🛡️' : '🔒'}</span>
                         <div>
-                            <div class="font-bold text-xs text-white">Chiến Binh Kiên Trì</div>
+                            <div class="font-bold text-xs text-white">Người Giữ Nhịp Bền Bỉ</div>
                             <div class="text-[10px] text-slate-400">Chuỗi >= 7 ngày</div>
                         </div>
                     </div>
@@ -8430,28 +8430,28 @@ const initDhmLmsApp = () => {
             md += `*(Chưa có bộ lưu)*\n\n`;
         } else {
             cp1Sets.forEach((s, i) => {
-                md += `#### Bộ #${i + 1}:\n- **I (Insight):** ${s.I || '—'}\n- **A (Action):** ${s.A || '—'}\n- **M (Meaning):** ${s.M || '—'}\n\n`;
+                md += `#### Bộ #${i + 1}:\n- **I (Interested):** ${s.I || '—'}\n- **A (Actionable):** ${s.A || '—'}\n- **M (Meaningful):** ${s.M || '—'}\n\n`;
             });
         }
 
         if (habitEntries.length > 0) {
             md += `### Phản Tư Chặng 2 (Thỏa Thuận Văn Hóa, 3 Đòn Bẩy & Các Thói Quen)\n`;
             habitEntries.forEach((h, i) => {
-                md += `#### ${h.title} (${h.stage}):\n- **I (Insight):** ${h.iam.I || '—'}\n- **A (Action):** ${h.iam.A || '—'}\n- **M (Meaning):** ${h.iam.M || '—'}\n\n`;
+                md += `#### ${h.title} (${h.stage}):\n- **I (Interested):** ${h.iam.I || '—'}\n- **A (Actionable):** ${h.iam.A || '—'}\n- **M (Meaningful):** ${h.iam.M || '—'}\n\n`;
             });
         }
 
         if (cp2Sets.length > 0) {
             md += `### Trạm 2: Đòn Bẩy Hạnh Phúc & Small Wins (Lưu trữ)\n`;
             cp2Sets.forEach((s, i) => {
-                md += `#### Bộ #${i + 1}:\n- **I (Insight):** ${s.I || '—'}\n- **A (Action):** ${s.A || '—'}\n- **M (Meaning):** ${s.M || '—'}\n\n`;
+                md += `#### Bộ #${i + 1}:\n- **I (Interested):** ${s.I || '—'}\n- **A (Actionable):** ${s.A || '—'}\n- **M (Meaningful):** ${s.M || '—'}\n\n`;
             });
         }
 
         if (capstoneSets.length > 0) {
             md += `### Chặng 2: Capstone Hành Động Văn Hóa\n`;
             capstoneSets.forEach((s, i) => {
-                md += `#### Bộ #${i + 1}:\n- **I (Insight):** ${s.I || '—'}\n- **A (Action):** ${s.A || '—'}\n- **M (Meaning):** ${s.M || '—'}\n\n`;
+                md += `#### Bộ #${i + 1}:\n- **I (Interested):** ${s.I || '—'}\n- **A (Actionable):** ${s.A || '—'}\n- **M (Meaningful):** ${s.M || '—'}\n\n`;
             });
         }
 
@@ -8486,7 +8486,7 @@ const initDhmLmsApp = () => {
         md += `- [${completedStages.includes('stage-1') ? 'x' : ' '}] 🧭 Người Định Hướng (Hoàn thành Chặng 1)\n`;
         md += `- [${completedStages.includes('stage-2') ? 'x' : ' '}] 🔥 Người Thắp Lửa (Hoàn thành Chặng 2)\n`;
         md += `- [${completedStages.includes('stage-3') ? 'x' : ' '}] 🌟 Đại Sứ Hạnh Phúc (Hoàn thành Chặng 3)\n`;
-        md += `- [${(streakInfo.longestStreak >= 7 || streakInfo.totalCompletedDays >= 14) ? 'x' : ' '}] 🛡️ Chiến Binh Kiên Trì (Chuỗi >= 7 ngày)\n\n`;
+        md += `- [${(streakInfo.longestStreak >= 7 || streakInfo.totalCompletedDays >= 14) ? 'x' : ' '}] 🛡️ Người Giữ Nhịp Bền Bỉ (Chuỗi >= 7 ngày)\n\n`;
 
         return md;
     }

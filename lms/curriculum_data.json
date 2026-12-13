@@ -11,7 +11,7 @@
       "title": "Chặng 1 · Khởi động với hạnh phúc",
       "subtitle": "Khoa học Hạnh phúc • 3 Cấp độ • Định vị Giá Trị Cốt Lõi Cá Nhân (Me Values)",
       "instructor": "",
-      "estimatedMinutes": 30,
+      "estimatedMinutes": 90,
       "videoUrl": "data/artifacts/the_explainer.mp4",
       "videoTitle": "Video: Delivering Happiness Movement (Hệ Điều Hành Hạnh Phúc)",
       "videoDuration": "7 phút 27 giây",
@@ -37,7 +37,7 @@
         },
         {
           "id": "sub-1-quiz",
-          "title": "Cổng Sát Hạch Vượt Chặng (Qualifying Gate)",
+          "title": "Cổng Sát Hạch Đầu Vào (Qualifying Gate)",
           "target": "stage1-mod-quiz",
           "tab": "tab-practice"
         }
@@ -299,7 +299,7 @@
           "url": "data/artifacts/huong_dan_va_lo_trinh_hoc_dhm.md",
           "icon": "📘",
           "readOnline": true,
-          "desc": "Hướng dẫn chi tiết toàn bộ lộ trình 3 Mini-steps, quy chế Cổng Sát Hạch Vượt Chặng (≥80%) và thao tác sử dụng hệ thống học tập LMS."
+          "desc": "Hướng dẫn chi tiết toàn bộ lộ trình 3 Mini-steps, quy chế Cổng Sát Hạch Đầu Vào (≥80%) và thao tác sử dụng hệ thống học tập LMS."
         },
         {
           "title": "Báo cáo Nghiên cứu: Khoa Học Hạnh Phúc & Dòng Chảy Tổ Chức",
@@ -1053,7 +1053,7 @@
           "url": "data/artifacts/huong_dan_va_lo_trinh_hoc_dhm.md",
           "icon": "📘",
           "readOnline": true,
-          "desc": "Hướng dẫn chi tiết toàn bộ lộ trình 3 Mini-steps, quy chế Cổng Sát Hạch Vượt Chặng (≥80%) và thao tác sử dụng hệ thống học tập LMS."
+          "desc": "Hướng dẫn chi tiết toàn bộ lộ trình 3 Mini-steps, quy chế Cổng Sát Hạch Đầu Vào (≥80%) và thao tác sử dụng hệ thống học tập LMS."
         },
         {
           "id": "rep-1",
@@ -1102,7 +1102,7 @@
         },
         {
           "id": "rep-abcde",
-          "title": "Công Cụ & Ngân Hàng 50+ Tình Huống Thực Chiến ABCDE",
+          "title": "Công Cụ & Ngân Hàng 50+ Tình Huống Thực Hành ABCDE",
           "type": "tool",
           "url": "../practice-abcde.html",
           "icon": "☀️",
@@ -1467,7 +1467,7 @@
           "A": "Công ty thực hiện tái cấu trúc, bạn bị chuyển sang một team mới với công việc không hoàn toàn đúng chuyên môn, và phải làm việc dưới quyền một người trẻ hơn bạn 5 tuổi.",
           "B": "Mình đang bị giáng chức ngầm và bị cho ra rìa. Một người trẻ tuổi như thế biết cái gì mà quản lý mình? Sự nghiệp coi như chấm dứt.",
           "C": "Bất mãn, lo âu, làm việc đối phó, chống đối ngầm với quản lý mới và lan truyền năng lượng tiêu cực cho đồng nghiệp xung quanh.",
-          "hintD": "Bác bỏ bẫy Vĩnh viễn: Tái cấu trúc là quy luật sống còn của doanh nghiệp. Quản lý trẻ có thế mạnh công nghệ và tốc độ, còn mình có kinh nghiệm thực chiến và tư duy bao quát để làm người đồng hành (Ally) nâng đỡ team.",
+          "hintD": "Bác bỏ bẫy Vĩnh viễn: Tái cấu trúc là quy luật sống còn của doanh nghiệp. Quản lý trẻ có thế mạnh công nghệ và tốc độ, còn mình có kinh nghiệm thực tế và tư duy bao quát để làm người đồng hành (Ally) nâng đỡ team.",
           "hintE": "Chủ động hẹn gặp người quản lý mới, chia sẻ rõ thế mạnh kinh nghiệm của mình và thỏa thuận cơ chế phối hợp nhịp nhàng để cùng đưa team phát triển."
         },
         {
@@ -1501,7 +1501,7 @@
           "url": "data/artifacts/huong_dan_va_lo_trinh_hoc_dhm.md",
           "icon": "📘",
           "readOnline": true,
-          "desc": "Hướng dẫn chi tiết toàn bộ lộ trình 3 Mini-steps, quy chế Cổng Sát Hạch Vượt Chặng (≥80%) và thao tác sử dụng hệ thống học tập LMS."
+          "desc": "Hướng dẫn chi tiết toàn bộ lộ trình 3 Mini-steps, quy chế Cổng Sát Hạch Đầu Vào (≥80%) và thao tác sử dụng hệ thống học tập LMS."
         },
         {
           "id": "rep-1",
@@ -1550,7 +1550,7 @@
         },
         {
           "id": "rep-abcde",
-          "title": "Công Cụ & Ngân Hàng 50+ Tình Huống Thực Chiến ABCDE",
+          "title": "Công Cụ & Ngân Hàng 50+ Tình Huống Thực Hành ABCDE",
           "type": "tool",
           "url": "../practice-abcde.html",
           "icon": "☀️",

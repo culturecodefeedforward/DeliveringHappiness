@@ -22,11 +22,11 @@ Trong kỷ nguyên quản trị hiện đại, hạnh phúc không còn là mộ
 
 ---
 
-## 2. Cấu trúc DNA Văn hóa: Từ Niềm tin đến Hành vi (Culture Pact)
+## 2. Cấu trúc Cấu trúc Cốt lõi Văn hóa: Từ Niềm tin đến Hành vi (Culture Pact)
 
 Một tổ chức không thể xây dựng văn hóa dựa trên những khẩu hiệu (slogan) bóng bẩy trên tường hay những cuốn "Sổ tay văn hóa" (Culture Handbook) được sao chép máy móc. Tôi cực lực phản đối tư duy "copy-paste" sổ tay văn hóa, bởi văn hóa thực thụ phải là một **"Thỏa thuận Văn hóa" (Culture Pact)** – sự đồng thuận về hành vi giữa các thành viên.
 
-Quy trình chuyển hóa DNA văn hóa tuân theo sơ đồ: 
+Quy trình chuyển hóa cấu trúc cốt lõi văn hóa tuân theo sơ đồ: 
 **Niềm tin (Beliefs) $\rightarrow$ Giá trị (Values) $\rightarrow$ Hành vi (Behaviors)**
 
 Trong đó, **Hành vi là đơn vị đo lường duy nhất của văn hóa**. Một giá trị cốt lõi chỉ thực sự tồn tại khi nó đáp ứng 5 tiêu chuẩn: **Động lực** (Thúc đẩy sự tốt đẹp), **Hành động** (Cụ thể hóa được), **Tầm quan trọng** (Ưu tiên hàng đầu), **Chỉ dẫn** (Tạo sự an toàn), và **Đạo đức** (Phù hợp luân thường đạo lý). Để đảm bảo hiệu quả, tổ chức chỉ nên tập trung vào **03 hành vi then chốt** để tạo sự tập trung tuyệt đối.

@@ -737,7 +737,7 @@
                     </div>
 
                     <div class="text-[11px] text-slate-500 text-center italic">
-                        Ngưỡng sát hạch vượt chặng chuẩn: &gt;80%
+                        Ngưỡng sát hạch Chặng 1 chuẩn: &gt;80%
                     </div>
                 </div>
             </div>
@@ -818,7 +818,7 @@
                 <!-- EMPTY STATE -->
                 <div id="test-table-empty" class="p-12 text-center text-slate-500 space-y-2 hidden">
                     <div class="text-3xl">📭</div>
-                    <div class="text-sm font-semibold">Không tìm thấy dữ liệu học viên phù hợp</div>
+                    <div class="text-sm font-semibold">Không tìm thấy dữ liệu học viên theo bộ lọc</div>
                     <div class="text-xs">Thử điều chỉnh lại bộ lọc hoặc từ khóa tìm kiếm.</div>
                 </div>
 
@@ -900,7 +900,7 @@
                     <h3 class="text-sm font-bold text-white flex items-center gap-2">
                         <span id="iam-heatmap-title">📊 Tỷ Lệ Hoàn Thành Theo 6 Trạm Workshop Team Happiness</span>
                     </h3>
-                    <div id="iam-heatmap-sub" class="text-xs text-slate-400">Dữ liệu tổng hợp thời gian thực từ Google Sheets</div>
+                    <div id="iam-heatmap-sub" class="text-xs text-slate-400">Dữ liệu tổng hợp thời gian thực từ hệ thống dữ liệu tập trung</div>
                 </div>
                 <div id="iam-station-heatmap" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
                     <!-- Populated via JavaScript -->
@@ -1010,7 +1010,7 @@
 
                     <div id="iam-table-empty" class="p-12 text-center text-slate-500 space-y-2 hidden">
                         <div class="text-3xl">📭</div>
-                        <div class="text-sm font-semibold">Không tìm thấy dữ liệu Workshop phù hợp</div>
+                        <div class="text-sm font-semibold">Không tìm thấy dữ liệu Workshop theo bộ lọc</div>
                         <div class="text-xs">Học viên chưa nộp bài thu hoạch 6 trạm hoặc bộ lọc không khớp.</div>
                     </div>
 
@@ -1075,7 +1075,7 @@
                         <span id="blended-kpi-quiz-rate" class="text-2xl lg:text-3xl font-extrabold text-brand-amber">0%</span>
                         <span id="blended-kpi-quiz-count" class="text-xs text-slate-500 font-mono">(0 HV)</span>
                     </div>
-                    <div class="text-[11px] text-brand-amber/80">Vượt qua bài sát hạch vượt chặng</div>
+                    <div class="text-[11px] text-brand-amber/80">Đạt chuẩn Cổng Sát Hạch Đầu Vào</div>
                 </div>
 
                 <div class="p-5 rounded-2xl bg-brand-surface border border-brand-border space-y-1.5 shadow-lg relative overflow-hidden">
@@ -1154,7 +1154,7 @@
 
                 <div id="blended-table-empty" class="p-12 text-center text-slate-500 space-y-2 hidden">
                     <div class="text-3xl">📭</div>
-                    <div class="text-sm font-semibold">Không tìm thấy dữ liệu học viên 360° phù hợp</div>
+                    <div class="text-sm font-semibold">Không tìm thấy dữ liệu học viên 360° theo bộ lọc</div>
                     <div class="text-xs">Thử điều chỉnh lại bộ lọc hoặc từ khóa tìm kiếm.</div>
                 </div>
 
@@ -2004,7 +2004,7 @@
                 <div class="w-10 h-10 rounded-2xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-xl font-bold">✓</div>
                 <div>
                     <h3 class="text-lg font-extrabold text-white">Đã Kích Hoạt Thành Công!</h3>
-                    <p class="text-xs text-slate-400">Thông tin đăng nhập đã được ghi nhận trên Google Sheets</p>
+                    <p class="text-xs text-slate-400">Thông tin đăng nhập đã được ghi nhận trên hệ thống</p>
                 </div>
             </div>
 
@@ -3288,7 +3288,7 @@
                         learner.data.stageData["stage-1"].score = Math.max(score, learner.data.stageData["stage-1"].score || 0);
 
                         const bestAttPct = Math.max(...learner.testAttempts.map(a => a.percent));
-                        learner.coachNotes = learner.coachNotes || `Kết quả thi thật đồng bộ từ Google Sheets (${bestAttPct}%).`;
+                        learner.coachNotes = learner.coachNotes || `Kết quả thi đồng bộ từ hệ thống dữ liệu tập trung (${bestAttPct}%).`;
                         mergedCount++;
                     }
 
@@ -3450,7 +3450,7 @@
                 activeLiveFetchLoadSessionId = loadSessionId;
                 isFetchingLiveData = true;
                 if (webhookFetchStatus) {
-                    webhookFetchStatus.textContent = "⏳ Đang kết nối Google Sheets...";
+                    webhookFetchStatus.textContent = "⏳ Đang kết nối hệ thống dữ liệu...";
                     webhookFetchStatus.className = "text-xs text-amber-400 font-mono animate-pulse";
                 }
 
@@ -3480,7 +3480,7 @@
                     }
 
                     if (showAlert) {
-                        alert(`Đồng bộ thành công từ Google Sheets!\n- ${parsedLmsCheckpoints.length} bài Quiz LMS\n- ${parsedApolloSummary.length} bản ghi tổng hợp 6 Trạm\n- ${parsedApolloLogs.length} nhật ký từng trạm\n- Đã cập nhật ${mergedCount} học viên vào Dashboard.`);
+                        alert(`Đồng bộ thành công từ hệ thống dữ liệu!\n- ${parsedLmsCheckpoints.length} bài Quiz LMS\n- ${parsedApolloSummary.length} bản ghi tổng hợp 6 Trạm\n- ${parsedApolloLogs.length} nhật ký từng trạm\n- Đã cập nhật ${mergedCount} học viên vào Dashboard.`);
                     }
                     return mergedCount;
                 } catch (err) {
@@ -3522,10 +3522,10 @@
                             return;
                         }
                         if (webhookFetchStatus) {
-                            webhookFetchStatus.textContent = "❌ Lỗi kết nối Google Sheets (Timeout)";
+                            webhookFetchStatus.textContent = "❌ Lỗi kết nối hệ thống dữ liệu (Timeout)";
                             webhookFetchStatus.className = "text-xs text-rose-400 font-mono";
                         }
-                        if (showAlert) alert("Không thể kết nối đến Google Sheets Webhook (Hết thời gian chờ).");
+                        if (showAlert) alert("Không thể kết nối đến máy chủ đồng bộ dữ liệu (Hết thời gian chờ).");
                         resolve(0);
                     }, 15000);
 
@@ -3560,15 +3560,15 @@
                                 webhookFetchStatus.className = "text-xs text-emerald-400 font-mono";
                             }
                             if (showAlert) {
-                                alert(`Đồng bộ thành công qua JSONP!\n- Đã nạp ${count} kết quả thi thực tế từ Google Sheets.`);
+                                alert(`Đồng bộ thành công qua JSONP!\n- Đã nạp ${count} kết quả thi thực tế từ hệ thống dữ liệu.`);
                             }
                             resolve(count);
                         } else {
                             if (webhookFetchStatus) {
-                                webhookFetchStatus.textContent = "❌ Lỗi đọc dữ liệu Google Sheets";
+                                webhookFetchStatus.textContent = "❌ Lỗi đọc dữ liệu từ hệ thống";
                                 webhookFetchStatus.className = "text-xs text-rose-400 font-mono";
                             }
-                            if (showAlert) alert("Google Sheets trả về lỗi: " + (data?.error || "Unknown"));
+                            if (showAlert) alert("Máy chủ dữ liệu trả về lỗi: " + (data?.error || "Unknown"));
                             resolve(0);
                         }
                     };
@@ -3585,7 +3585,7 @@
                             webhookFetchStatus.textContent = "❌ Lỗi tải Webhook Script";
                             webhookFetchStatus.className = "text-xs text-rose-400 font-mono";
                         }
-                        if (showAlert) alert("Lỗi mạng khi tải script từ Google Sheets.");
+                        if (showAlert) alert("Lỗi mạng khi tải dữ liệu từ máy chủ.");
                         resolve(0);
                     };
 
@@ -4812,7 +4812,7 @@
                 if (c4Title) c4Title.textContent = "Trạm Cần Hỗ Trợ Nhiều Nhất";
                 if (c4Sub) c4Sub.textContent = "Trạm có ít lượt hoàn thành nhất";
                 if (hmTitle) hmTitle.textContent = "📊 Tỷ Lệ Hoàn Thành Theo 6 Trạm Workshop Team Happiness";
-                if (hmSub) hmSub.textContent = "Dữ liệu tổng hợp thời gian thực từ Google Sheets (6 Trạm × 3 mục I•A•M)";
+                if (hmSub) hmSub.textContent = "Dữ liệu tổng hợp thời gian thực từ hệ thống dữ liệu tập trung (6 Trạm × 3 mục I•A•M)";
                 if (centerWrap) centerWrap.classList.remove("hidden");
                 if (deptWrap) deptWrap.classList.remove("hidden");
                 if (exportBtnLabel) exportBtnLabel.textContent = "📥 Xuất CSV 6 Trạm";
@@ -7619,7 +7619,7 @@ ${locationDate}`;
                             alert("Lỗi từ máy chủ: " + (result.message || result.error));
                         }
                     } catch (err) {
-                        alert("Không thể kết nối máy chủ Google Sheets: " + err.message);
+                        alert("Không thể kết nối máy chủ dữ liệu: " + err.message);
                     } finally {
                         submitBtn.disabled = false;
                         submitBtn.textContent = "💾 Lưu & Đẩy Lên Sheet";
