@@ -5,18 +5,19 @@
 // ============================================================
 // CONFIG
 // ============================================================
-const DHM11_WEBAPP_URL = window.CUSTOM_WEBAPP_URL || "https://script.google.com/macros/s/AKfycbw0vTBMod1rp4f_906BcjwXbPhlb9ltiDiwVPdaOg4fOWZZOlpmy7jp2fOSrETQQe9PZQ/exec";
-const JSONP_MAX_ATTEMPTS = Number(window.DHM11_JSONP_MAX_ATTEMPTS) || 5;
-const JSONP_POLL_DELAY_MS = Number(window.DHM11_JSONP_POLL_DELAY_MS) || 3000;
-const JSONP_TIMEOUT_MS = Number(window.DHM11_JSONP_TIMEOUT_MS) || 5000;
-const PAYMENT_STATUS_MAX_ATTEMPTS = Number(window.DHM11_PAYMENT_STATUS_MAX_ATTEMPTS) || 120;
-const PAYMENT_STATUS_POLL_DELAY_MS = Number(window.DHM11_PAYMENT_STATUS_POLL_DELAY_MS) || 5000;
-const PAYMENT_STATUS_BACKGROUND_DELAY_MS = Number(window.DHM11_PAYMENT_STATUS_BACKGROUND_DELAY_MS) || 30000;
+const _win = typeof window !== 'undefined' ? window : {};
+const DHM11_WEBAPP_URL = _win.CUSTOM_WEBAPP_URL || "https://script.google.com/macros/s/AKfycbw0vTBMod1rp4f_906BcjwXbPhlb9ltiDiwVPdaOg4fOWZZOlpmy7jp2fOSrETQQe9PZQ/exec";
+const JSONP_MAX_ATTEMPTS = Number(_win.DHM11_JSONP_MAX_ATTEMPTS) || 5;
+const JSONP_POLL_DELAY_MS = Number(_win.DHM11_JSONP_POLL_DELAY_MS) || 3000;
+const JSONP_TIMEOUT_MS = Number(_win.DHM11_JSONP_TIMEOUT_MS) || 5000;
+const PAYMENT_STATUS_MAX_ATTEMPTS = Number(_win.DHM11_PAYMENT_STATUS_MAX_ATTEMPTS) || 120;
+const PAYMENT_STATUS_POLL_DELAY_MS = Number(_win.DHM11_PAYMENT_STATUS_POLL_DELAY_MS) || 5000;
+const PAYMENT_STATUS_BACKGROUND_DELAY_MS = Number(_win.DHM11_PAYMENT_STATUS_BACKGROUND_DELAY_MS) || 30000;
 const CALLBACK_PREFIX = 'dh11Jsonp_';
 const CALLBACK_REGEX = /^dh11Jsonp_[A-Za-z0-9]{16,40}$/;
-const DH_FORM_LANE = window.DH_FORM_LANE || 'dh11';
-const DH_INTEREST_URL = window.DH_INTEREST_URL || 'next_dhm.html';
-const DHM11_ZALO_GROUP_URL = window.DHM11_ZALO_GROUP_URL || 'https://zalo.me/g/bpciwxdkqccp8krkof4g';
+const DH_FORM_LANE = _win.DH_FORM_LANE || 'dh11';
+const DH_INTEREST_URL = _win.DH_INTEREST_URL || 'next_dhm.html';
+const DHM11_ZALO_GROUP_URL = _win.DHM11_ZALO_GROUP_URL || 'https://zalo.me/g/bpciwxdkqccp8krkof4g';
 const LAST_REGISTRATION_UUID_KEY = 'DHM11_lastRegistrationUuid';
 const LAST_PAYMENT_STATUS_KEY = 'DHM11_lastPaymentStatus';
 const REGISTRATION_UUID_KEY = 'DHM11_registrationUuid';
@@ -102,7 +103,98 @@ function normalizePhone(phone) {
     var digits = String(phone).replace(/\D/g, '');
     if (digits.indexOf('0084') === 0 && digits.length > 6) return '0' + digits.slice(4);
     if (digits.indexOf('84') === 0 && digits.length > 6) return '0' + digits.slice(2);
+    if (digits.length === 9 && /^[35789]/.test(digits)) return '0' + digits;
     return digits;
+}
+
+function cleanPrefillField(value, maxLen = 160) {
+    if (typeof value !== 'string') return '';
+    return value.trim().slice(0, maxLen);
+}
+
+function decodeInvitePayload(rawToken) {
+    if (typeof rawToken !== 'string') return null;
+    const token = rawToken.trim();
+    if (!token || token.length > 2048 || !/^[A-Za-z0-9\-_=]+$/.test(token)) {
+        return null;
+    }
+
+    let b64 = token.replace(/-/g, '+').replace(/_/g, '/');
+    while (b64.length % 4 !== 0) {
+        b64 += '=';
+    }
+
+    let jsonText = '';
+    try {
+        if (typeof atob === 'function') {
+            const binary = atob(b64);
+            const bytes = new Uint8Array(binary.length);
+            for (let i = 0; i < binary.length; i++) {
+                bytes[i] = binary.charCodeAt(i);
+            }
+            if (typeof TextDecoder === 'function') {
+                jsonText = new TextDecoder('utf-8', { fatal: true }).decode(bytes);
+            } else {
+                jsonText = decodeURIComponent(escape(binary));
+            }
+        } else if (typeof Buffer !== 'undefined') {
+            jsonText = Buffer.from(b64, 'base64').toString('utf8');
+        } else {
+            return null;
+        }
+    } catch (_) {
+        return null;
+    }
+
+    try {
+        const parsed = JSON.parse(jsonText);
+        if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return null;
+        return {
+            name: cleanPrefillField(parsed.name || parsed.fullName || ''),
+            email: cleanPrefillField(parsed.email || ''),
+            phone: normalizePhone(parsed.phone || ''),
+            company: cleanPrefillField(parsed.company || ''),
+            jobTitle: cleanPrefillField(parsed.jobTitle || parsed.title || '')
+        };
+    } catch (_) {
+        return null;
+    }
+}
+
+function extractPrefillDataFromSearch(searchString) {
+    const empty = { hasAny: false, name: '', email: '', phone: '', company: '', jobTitle: '', isComplete: false };
+    if (typeof searchString !== 'string' || !searchString.trim()) return empty;
+
+    let params;
+    try {
+        params = new URLSearchParams(searchString);
+    } catch (_) {
+        return empty;
+    }
+
+    const inviteRaw = params.get('invite');
+    let resolved = inviteRaw ? decodeInvitePayload(inviteRaw) : null;
+
+    if (!resolved) {
+        const name = cleanPrefillField(params.get('name') || params.get('fullname') || params.get('hoten') || '');
+        const email = cleanPrefillField(params.get('email') || params.get('mail') || '');
+        const phone = normalizePhone(params.get('phone') || params.get('sdt') || params.get('tel') || '');
+        const company = cleanPrefillField(params.get('company') || '');
+        const jobTitle = cleanPrefillField(params.get('jobTitle') || params.get('title') || '');
+        resolved = { name, email, phone, company, jobTitle };
+    }
+
+    const hasAny = Boolean(resolved.name || resolved.email || resolved.phone || resolved.company || resolved.jobTitle);
+    const isComplete = Boolean(resolved.name && resolved.email && resolved.phone && resolved.phone.length >= 9);
+    return {
+        hasAny,
+        name: resolved.name,
+        email: resolved.email,
+        phone: resolved.phone,
+        company: resolved.company,
+        jobTitle: resolved.jobTitle,
+        isComplete
+    };
 }
 
 function buildPaymentCodeFromPhone(phone) {
@@ -185,7 +277,7 @@ function rememberPaymentReference(data) {
 }
 
 // Khởi tạo UUID ổn định khi load trang (bền qua reload/retry)
-const registrationUuid = getOrCreateRegistrationUuid();
+const registrationUuid = typeof sessionStorage !== 'undefined' ? getOrCreateRegistrationUuid() : '';
 
 // ============================================================
 // CALLBACK NAME GENERATION (Condition 3: prefix cố định + độ dài giới hạn)
@@ -668,7 +760,7 @@ async function startPolling(uuid, startAttempt) {
 // ============================================================
 // FORM SUBMIT HANDLER
 // ============================================================
-document.addEventListener('DOMContentLoaded', () => {
+if (typeof document !== 'undefined') document.addEventListener('DOMContentLoaded', () => {
     const form = document.getElementById('crmForm');
     if (!form) return;
 
@@ -711,6 +803,8 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         const btn = document.getElementById('submitBtn');
         if (btn) btn.disabled = false;
+        const quickBtn = document.getElementById('btnPrefillQuickSubmit');
+        if (quickBtn) quickBtn.disabled = false;
     }
 
     function showPhoneError(msg) {
@@ -728,6 +822,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const btn = document.getElementById('submitBtn');
         if (btn) btn.disabled = true;
+        const quickBtn = document.getElementById('btnPrefillQuickSubmit');
+        if (quickBtn) quickBtn.disabled = true;
     }
 
     async function validatePhoneRealtime() {
@@ -838,6 +934,50 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     } else {
+        (function applyPrefillFromUrl() {
+            const prefill = extractPrefillDataFromSearch(window.location.search);
+            if (!prefill.hasAny) return;
+
+            const nameEl = form.querySelector('input[name="fullName"]');
+            const emailEl = form.querySelector('input[name="email"]');
+            const companyEl = form.querySelector('input[name="company"]');
+            const jobTitleEl = form.querySelector('input[name="jobTitle"]');
+
+            if (nameEl && prefill.name && !nameEl.value) nameEl.value = prefill.name;
+            if (emailEl && prefill.email && !emailEl.value) emailEl.value = prefill.email;
+            if (phoneInput && prefill.phone && !phoneInput.value) phoneInput.value = prefill.phone;
+            if (companyEl && prefill.company && !companyEl.value) companyEl.value = prefill.company;
+            if (jobTitleEl && prefill.jobTitle && !jobTitleEl.value) jobTitleEl.value = prefill.jobTitle;
+
+            try {
+                if (window.history && typeof window.history.replaceState === 'function') {
+                    window.history.replaceState(null, '', window.location.pathname + window.location.hash);
+                }
+            } catch (_) {}
+
+            if (prefill.isComplete) {
+                const bannerEl = document.getElementById('prefillWelcomeBanner');
+                const welcomeNameEl = document.getElementById('prefillWelcomeName');
+                const quickBtnEl = document.getElementById('btnPrefillQuickSubmit');
+                if (welcomeNameEl) welcomeNameEl.textContent = prefill.name;
+                if (bannerEl) bannerEl.style.display = 'block';
+                if (quickBtnEl) {
+                    quickBtnEl.addEventListener('click', () => {
+                        if (typeof form.requestSubmit === 'function') {
+                            form.requestSubmit();
+                        } else {
+                            const submitBtnEl = document.getElementById('submitBtn');
+                            if (submitBtnEl) submitBtnEl.click();
+                        }
+                    });
+                }
+            }
+
+            if (prefill.phone && prefill.phone.length >= 9) {
+                validatePhoneRealtime();
+            }
+        })();
+
         fetchRegistrationAvailability().then((result) => {
             if (result && result.registrationOpen === false) {
                 showRegistrationClosed(result.interestLink);
@@ -1015,3 +1155,10 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 });
+
+if (typeof window !== 'undefined') {
+    window.__dhm11PrefillHelpers = { decodeInvitePayload, extractPrefillDataFromSearch };
+}
+if (typeof module !== 'undefined' && module.exports) {
+    module.exports = { decodeInvitePayload, extractPrefillDataFromSearch, normalizePhone };
+}

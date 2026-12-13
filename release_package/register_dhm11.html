@@ -106,6 +106,19 @@
         </div>
 
         <form id="crmForm">
+            <!-- Banner 1-Click Pre-fill (ẩn mặc định, chỉ hiện khi mở link mời cá nhân hóa) -->
+            <div id="prefillWelcomeBanner" style="display:none; background:rgba(16,185,129,0.12); border:1px solid rgba(16,185,129,0.45); border-radius:14px; padding:18px 20px; margin-bottom:20px;">
+                <div style="font-size:1.05rem; font-weight:700; color:#6ee7b7; margin-bottom:6px;">
+                    👋 Chào <span id="prefillWelcomeName">bạn</span>! Thông tin của bạn đã được điền sẵn.
+                </div>
+                <p style="font-size:0.9rem; color:rgba(255,255,255,0.88); margin:0 0 14px; line-height:1.5;">
+                    Vui lòng rà nhanh Email &amp; Số điện thoại bên dưới (có thể sửa nếu có thay đổi), rồi bấm 1 nút để xác nhận giữ chỗ và hiện mã QR thanh toán ngay:
+                </p>
+                <button type="button" id="btnPrefillQuickSubmit" class="btn-submit" style="width:100%; background:#0f766e; color:#ffffff; border:none; border-radius:10px; padding:14px 20px; font-weight:700; font-size:1rem; cursor:pointer; margin-top:0;">
+                    👉 Xác nhận thông tin &amp; Lấy mã QR thanh toán ngay
+                </button>
+            </div>
+
             <!-- Thông tin Thanh toán -->
             <div class="payment-info">
                 <h3>💰 Chi phí hậu cần: 250.000đ / học viên</h3>
