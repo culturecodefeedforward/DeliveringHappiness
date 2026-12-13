@@ -617,8 +617,8 @@
       <div class="modal-details">
         <div>🗓️ <strong>Thời gian:</strong> <span id="modalEventDate">Chủ Nhật, 17/01/2027 (08:00 – 17:00) • Phiên Online: Xác nhận sau</span></div>
         <div>📍 <strong>Địa điểm:</strong> <span id="modalVenue">Cơ sở Apollo English, Số 181 - 183 - 185 Phố Huế, Phường Phố Huế, Quận Hai Bà Trưng, Hà Nội</span></div>
-        <div>⚡ <strong>Hạn mức:</strong> <span id="modalCap">Giới hạn 35 suất học viên (First-Come, First-Served)</span></div>
-        <div>💰 <strong>Chi phí hậu cần:</strong> <span id="modalFee">250.000đ</span></div>
+        <div>⚡ <strong>Số lượng tối đa:</strong> <span id="modalCap">35 học viên (ưu tiên người hoàn tất đăng ký trước)</span></div>
+        <div>💰 <strong>Chi phí hậu cần:</strong> <span id="modalFee">250.000đ / học viên</span></div>
       </div>
       <p class="modal-note">
         Bạn có muốn chuyển sang trang Đăng ký & Giữ chỗ ngay bây giờ không?
@@ -638,7 +638,7 @@
         cohortName: "Khóa DHM12 tại TP.HCM",
         eventDate: "Dự kiến Quý 4/2026 (Offline trực tiếp)",
         venue: "Cơ sở Apollo English, 58 Phạm Ngọc Thạch, Phường Võ Thị Sáu, Quận 3, TP.HCM",
-        fee: "250.000đ (Chi phí hậu cần, tài liệu, ăn trưa & teabreak)",
+        fee: "250.000đ / học viên (bao gồm tài liệu, ăn trưa & giải lao)",
         cap: 35,
         registerUrl: "next_dhm.html"
       },
@@ -647,7 +647,7 @@
         cohortName: "Khóa DHM11 tại Hà Nội",
         eventDate: "Chủ Nhật, 17/01/2027 (08:00 – 17:00) • Phiên Online: Xác nhận sau",
         venue: "Cơ sở Apollo English, Số 181 - 183 - 185 Phố Huế, Phường Phố Huế, Quận Hai Bà Trưng, Hà Nội",
-        fee: "250.000đ (Chi phí hậu cần, tài liệu, ăn trưa & teabreak)",
+        fee: "250.000đ / học viên (bao gồm tài liệu, ăn trưa & giải lao)",
         cap: 35,
         registerUrl: "register_dhm11.html"
       }
@@ -671,11 +671,11 @@
       if (modalCohortName) modalCohortName.textContent = config.cohortName + " đang mở đăng ký chính thức!";
       if (modalEventDate) modalEventDate.textContent = config.eventDate;
       if (modalVenue) modalVenue.textContent = config.venue;
-      if (modalCap) modalCap.textContent = "Giới hạn " + config.cap + " suất học viên (First-Come, First-Served)";
+      if (modalCap) modalCap.textContent = config.cap + " học viên (ưu tiên người hoàn tất đăng ký trước)";
       if (modalFee) modalFee.textContent = config.fee;
       if (btnGoRegister) {
         btnGoRegister.href = config.registerUrl;
-        btnGoRegister.textContent = "👉 Đi tới trang Đăng ký " + config.cohortName;
+        btnGoRegister.textContent = "👉 Mở trang đăng ký " + config.cohortName;
       }
 
       if (modalOverlay) {

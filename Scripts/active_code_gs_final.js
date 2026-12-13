@@ -259,7 +259,10 @@ function getLaneConfig_(laneKey) {
       publicRegisterUrl: (props.getProperty('DH11_PUBLIC_REGISTER_URL') || DEFAULT_DH11_PUBLIC_REGISTER_URL).trim(),
       titleShort: 'DHM11',
       classLabel: 'Delivering Happiness Masterclass 11 (DHM11)',
-      cityLabel: 'Hà Nội (Blended)',
+      cityLabel: 'Hà Nội',
+      scheduleLabel: 'Chủ Nhật, 17/01/2027 (08:00 – 17:00, đón tiếp từ 07:30)',
+      onlineSessionLabel: 'Phiên Online khởi động Chặng 1: Diễn ra trước đó (thời gian cụ thể sẽ xác nhận sau)',
+      venueLabel: 'Cơ sở Apollo English, Số 181 - 183 - 185 Phố Huế, Phường Phố Huế, Quận Hai Bà Trưng, Hà Nội',
       zaloGroupUrl: (props.getProperty('DH11_ZALO_GROUP_URL') || DEFAULT_DH11_ZALO_GROUP_URL).trim(),
       defaultEventId: 'DHM11_REG_2027_OFFLINE_HN',
       defaultInterestEventId: 'DHM11_INTEREST',
@@ -1578,7 +1581,7 @@ function sendInterestFacultyNotification_(ss, data, lane, uuid) {
                   String(data.event_id || '').toUpperCase().indexOf('NEXT_DHM') !== -1 ||
                   String(data.source || '').toUpperCase().indexOf('NEXT_DHM') !== -1;
   var programTitle = isNextDhm ? 'Next DHM' : lane.titleShort;
-  var programBadge = isNextDhm ? 'Next DHM (Hà Nội & Đợt tiếp theo)' : (lane.titleShort + ' (Offline TP.HCM)');
+  var programBadge = isNextDhm ? 'Next DHM (Hà Nội & Các khóa tiếp theo)' : (lane.titleShort + (lane.cityLabel ? ' (' + lane.cityLabel + ')' : ''));
 
   var subject = '[CultureCode] Thông báo Ban Giảng Huấn: Đăng ký quan tâm ' + programTitle + ' - ' + (data.fullName || 'Học viên') + ' (' + (data.location || programTitle) + ')';
 
@@ -1597,7 +1600,7 @@ function sendInterestFacultyNotification_(ss, data, lane, uuid) {
     '<div class="event-detail"><strong>Chức danh / Vị trí:</strong> ' + jobTitle + '</div>' +
     (refName ? '<div class="event-detail"><strong>Người giới thiệu:</strong> ' + refName + (refPhone ? ' (' + refPhone + ')' : '') + '</div>' : '') +
     (note ? '<div class="event-detail" style="margin-top:8px; padding-top:8px; border-top:1px dashed #cbd5e1;"><strong>Ghi chú / Kỳ vọng:</strong><br><span style="font-style:italic; white-space:pre-wrap;">' + note + '</span></div>' : '') +
-    '<div class="event-detail" style="margin-top:8px; font-size:12px; color:#64748b;"><strong>Thời gian ghi nhận:</strong> ' + timeStr + ' | <strong>Mã UUID:</strong> ' + escapeHtml_(uuid) + '</div>' +
+    '<div class="event-detail" style="margin-top:8px; font-size:12px; color:#64748b;"><strong>Thời gian ghi nhận:</strong> ' + timeStr + ' | <strong>Mã tham chiếu:</strong> ' + escapeHtml_(uuid) + '</div>' +
     '</div>' +
     '<p class="paragraph" style="font-size:13.5px; color:#64748b; font-style:italic;">Email này được gửi tự động từ hệ thống Delivering Happiness khi có khách hàng để lại thông tin quan tâm chương trình ' + escapeHtml_(programTitle) + '.</p>';
 
@@ -2515,25 +2518,34 @@ function renderEmailBody(ss, emailType, regUuid, laneKey) {
   if (emailType === 'CHECKIN') {
     var checkinUrl = 'https://delivering-happiness.vercel.app/checkin.html?email=' + encodeURIComponent(data.email) + '&name=' + encodeURIComponent(name);
     return renderEmailShell_(
-      lane.titleShort + ' - Check-in & Cập nhật thông tin',
-      'Chuẩn bị cho ' + lane.titleShort,
+      lane.titleShort + ' - Xác nhận thông tin trước buổi học',
+      'Chuẩn bị tham dự ' + lane.titleShort,
       '<div class="greeting">Thân gửi Anh/Chị ' + name + ',</div>' +
-      '<p class="paragraph">Chỉ còn chút thời gian nữa là sự kiện ' + escapeHtml_(lane.titleShort) + ' sẽ chính thức diễn ra. Để quá trình đón tiếp và nhận tài liệu tại Lễ tân được nhanh chóng, Anh/Chị vui lòng dành 1 phút để hoàn tất thông tin Check-in cá nhân hóa tại đường link dưới đây:</p>' +
-      '<p><a class="btn" href="' + checkinUrl + '" target="_blank">Hoàn tất Check-in & Nhận tài liệu</a></p>' +
-      '<div class="event-box" style="margin-top: 25px;"><div class="event-title">📌 Lưu ý:</div><div class="event-detail">Những thông tin này rất quan trọng để CultureCode Team hiểu rõ kỳ vọng của Anh/Chị và chuẩn bị tài liệu học tập phù hợp nhất.</div></div>'
+      '<p class="paragraph">Chương trình ' + escapeHtml_(lane.titleShort) + ' sắp diễn ra. Để việc đón tiếp và chuẩn bị tài liệu tại bàn đón tiếp được chu đáo và nhanh chóng, Anh/Chị vui lòng dành 1 phút hoàn tất thông tin trước buổi học tại liên kết bên dưới:</p>' +
+      '<p><a class="btn" href="' + checkinUrl + '" target="_blank">Xác nhận thông tin tham dự</a></p>' +
+      '<div class="event-box" style="margin-top: 25px;"><div class="event-title">📌 Lưu ý:</div><div class="event-detail">Những thông tin này giúp CultureCode Team hiểu rõ hơn kỳ vọng của Anh/Chị và chuẩn bị tài liệu học tập phù hợp nhất.</div></div>'
     );
   }
 
   if (emailType === 'PENDING') {
+    var pendingScheduleBlock = (lane.scheduleLabel || lane.venueLabel)
+      ? '<div class="event-box">' +
+        '<div class="event-title">Thông tin chương trình</div>' +
+        (lane.scheduleLabel ? '<div class="event-detail"><strong>Thời gian tập trung:</strong> ' + escapeHtml_(lane.scheduleLabel) + '</div>' : '') +
+        (lane.onlineSessionLabel ? '<div class="event-detail"><strong>Phiên khởi động:</strong> ' + escapeHtml_(lane.onlineSessionLabel) + '</div>' : '') +
+        (lane.venueLabel ? '<div class="event-detail"><strong>Địa điểm:</strong> ' + escapeHtml_(lane.venueLabel) + '</div>' : '') +
+        '</div>'
+      : '';
     return renderEmailShell_(
       lane.titleShort + ' - Xác nhận đăng ký',
       'CultureCode Team đã nhận được thông tin đăng ký của Anh/Chị',
       '<div class="greeting">Thân gửi Anh/Chị ' + name + ',</div>' +
-      '<p class="paragraph">CultureCode Team đã nhận được thông tin đăng ký ' + escapeHtml_(lane.classLabel) + ' của Anh/Chị.</p>' +
-      '<div class="event-box" style="background-color: #fffbeb; border-color: #fde68a;"><div class="event-title" style="color: #b45309;">Bước tiếp theo:</div><div class="event-detail">Vui lòng hoàn tất chi phí hậu cần theo thông tin dưới đây.</div></div>' +
+      '<p class="paragraph">CultureCode Team đã nhận được thông tin đăng ký khóa ' + escapeHtml_(lane.classLabel) + ' của Anh/Chị.</p>' +
+      pendingScheduleBlock +
+      '<div class="event-box" style="background-color: #fffbeb; border-color: #fde68a;"><div class="event-title" style="color: #b45309;">Bước tiếp theo:</div><div class="event-detail">Anh/Chị vui lòng hoàn tất chi phí hậu cần theo thông tin dưới đây để giữ chỗ chính thức.</div></div>' +
       '<div class="event-box" style="background-color: #f8fafc; border-color: #e5e7eb;">' +
-      '<div class="event-detail"><strong>Số tiền:</strong> ' + paymentAmountLabel + '</div>' +
-      '<div class="event-detail"><strong>Đích nhận tiền:</strong> ' + paymentAccountLabel + '</div>' +
+      '<div class="event-detail"><strong>Chi phí hậu cần:</strong> ' + paymentAmountLabel + ' / học viên</div>' +
+      '<div class="event-detail"><strong>Tài khoản nhận:</strong> ' + paymentAccountLabel + '</div>' +
       '<div class="event-detail"><strong>Nội dung chuyển khoản:</strong> <span class="code">' + paymentCode + '</span></div>' +
       '</div>' +
       (paymentQrUrl
@@ -2542,19 +2554,28 @@ function renderEmailBody(ss, emailType, regUuid, laneKey) {
           '</div>'
         : '') +
       '<p><a class="btn" href="' + paymentResumeUrl + '" target="_blank">Mở lại trang thanh toán</a></p>' +
-      '<p style="font-size:13px; color:#6b7280; font-style: italic;">Anh/Chị có thể mở link này trên thiết bị khác để xem lại QR và trạng thái thanh toán.</p>' +
-      '<p class="paragraph">Sau khi hệ thống ghi nhận thanh toán, Anh/Chị sẽ nhận email xác nhận giữ chỗ chính thức và link tham gia nhóm Zalo lớp ' + escapeHtml_(lane.titleShort) + ' ' + escapeHtml_(lane.cityLabel) + '.</p>'
+      '<p style="font-size:13px; color:#6b7280; font-style: italic;">Anh/Chị có thể mở liên kết này trên thiết bị khác để xem lại mã QR và theo dõi trạng thái thanh toán.</p>' +
+      '<p class="paragraph">Sau khi hệ thống ghi nhận chuyển khoản thành công, Anh/Chị sẽ nhận được email xác nhận chỗ tham dự chính thức kèm liên kết tham gia nhóm Zalo lớp ' + escapeHtml_(lane.titleShort) + ' ' + escapeHtml_(lane.cityLabel) + '.</p>'
     );
   }
   if (emailType === 'PAID') {
+    var paidScheduleBlock = (lane.scheduleLabel || lane.venueLabel)
+      ? '<div class="event-box">' +
+        '<div class="event-title">Lịch học &amp; Địa điểm</div>' +
+        (lane.scheduleLabel ? '<div class="event-detail"><strong>Thời gian tập trung:</strong> ' + escapeHtml_(lane.scheduleLabel) + '</div>' : '') +
+        (lane.onlineSessionLabel ? '<div class="event-detail"><strong>Phiên khởi động:</strong> ' + escapeHtml_(lane.onlineSessionLabel) + '</div>' : '') +
+        (lane.venueLabel ? '<div class="event-detail"><strong>Địa điểm:</strong> ' + escapeHtml_(lane.venueLabel) + '</div>' : '') +
+        '</div>'
+      : '';
     return renderEmailShell_(
       lane.titleShort + ' - Đã xác nhận thanh toán',
       'Hệ thống đã ghi nhận thanh toán chi phí hậu cần của Anh/Chị',
       '<div class="greeting">Thân gửi Anh/Chị ' + name + ',</div>' +
-      '<div class="box success"><strong>Chúc mừng Anh/Chị!</strong><br>Hệ thống đã ghi nhận thanh toán chi phí hậu cần thành công. Suất tham dự ' + escapeHtml_(lane.titleShort) + ' của Anh/Chị đã được xác nhận chính thức.</div>' +
-      '<p class="paragraph">Anh/Chị vui lòng tham gia nhóm Zalo ' + escapeHtml_(lane.titleShort) + ' ' + escapeHtml_(lane.cityLabel) + ' để nhận thông báo từ CultureCode Team, cập nhật thông tin lớp học và kết nối với cộng đồng học viên:</p>' +
-      '<p><a class="btn" href="' + escapeHtml_(lane.zaloGroupUrl) + '" target="_blank">Vào nhóm Zalo ' + escapeHtml_(lane.titleShort) + ' ' + escapeHtml_(lane.cityLabel) + '</a></p>' +
-      '<div class="box"><strong>Lưu ý nhanh:</strong><br>CultureCode Team sẽ tiếp tục gửi thông tin check-in, địa điểm và chuẩn bị trước sự kiện qua email này và nhóm Zalo.</div>'
+      '<div class="box success"><strong>Chúc mừng Anh/Chị!</strong><br>Hệ thống đã ghi nhận thanh toán chi phí hậu cần thành công. Đăng ký tham dự ' + escapeHtml_(lane.classLabel) + ' của Anh/Chị đã được xác nhận chính thức.</div>' +
+      paidScheduleBlock +
+      '<p class="paragraph">Anh/Chị vui lòng tham gia nhóm Zalo lớp ' + escapeHtml_(lane.titleShort) + ' ' + escapeHtml_(lane.cityLabel) + ' để nhận thông báo từ CultureCode Team, cập nhật tài liệu học tập và kết nối cùng lớp học:</p>' +
+      '<p><a class="btn" href="' + escapeHtml_(lane.zaloGroupUrl) + '" target="_blank">Tham gia nhóm Zalo lớp ' + escapeHtml_(lane.titleShort) + ' ' + escapeHtml_(lane.cityLabel) + '</a></p>' +
+      '<div class="box"><strong>Lưu ý nhanh:</strong><br>CultureCode Team sẽ tiếp tục gửi thông tin hướng dẫn và chuẩn bị trước ngày học qua email này và nhóm Zalo của lớp.</div>'
     );
   }
   if (emailType === 'BTC' || emailType === 'BTC_PAID') {
@@ -2597,14 +2618,18 @@ function renderEmailBody(ss, emailType, regUuid, laneKey) {
 
     return renderEmailShell_(
       lane.titleShort + ' - Thông báo nội bộ BTC',
-      isPaidNotice ? 'Có học viên vừa hoàn tất thanh toán' : 'Có hoạt động mới liên quan đến đăng ký',
-      '<p><strong>UUID:</strong> ' + escapeHtml_(regUuid) + '</p>' +
-      '<p><strong>Họ tên:</strong> ' + name + '</p>' +
-      '<p><strong>SĐT:</strong> ' + escapeHtml_(data.phone) + '</p>' +
-      '<p><strong>Email:</strong> ' + escapeHtml_(data.email) + '</p>' +
-      '<p><strong>Trạng thái thanh toán:</strong> ' + escapeHtml_(data.paymentStatus) + '</p>' +
-      (isPaidNotice ? '<p><strong>Sự kiện:</strong> Học viên đã hoàn tất thanh toán.</p>' : '') +
-      '<p>Tổng số lượng học viên hoàn thành thanh toán của ' + escapeHtml_(lane.titleShort) + ' là ' + paidCount + ' người.</p>'
+      isPaidNotice ? 'Học viên vừa hoàn tất thanh toán' : 'Cập nhật trạng thái đăng ký học viên',
+      '<div class="event-box">' +
+      '<div class="event-title">Thông tin học viên (' + escapeHtml_(lane.titleShort) + ')</div>' +
+      '<div class="event-detail"><strong>Họ và tên:</strong> ' + name + '</div>' +
+      '<div class="event-detail"><strong>Số điện thoại:</strong> ' + escapeHtml_(data.phone) + '</div>' +
+      '<div class="event-detail"><strong>Email:</strong> ' + escapeHtml_(data.email) + '</div>' +
+      (lane.cityLabel ? '<div class="event-detail"><strong>Khu vực:</strong> ' + escapeHtml_(lane.cityLabel) + '</div>' : '') +
+      '<div class="event-detail"><strong>Trạng thái thanh toán:</strong> ' + escapeHtml_(data.paymentStatus) + '</div>' +
+      '</div>' +
+      (isPaidNotice ? '<p class="paragraph"><strong>Cập nhật:</strong> Học viên đã hoàn tất thanh toán chi phí hậu cần.</p>' : '') +
+      '<p class="paragraph">Tổng số học viên đã hoàn tất thanh toán của ' + escapeHtml_(lane.titleShort) + ': <strong>' + paidCount + ' người</strong>.</p>' +
+      '<p style="font-size:12px; color:#6b7280;">Mã tham chiếu: ' + escapeHtml_(regUuid) + '</p>'
     );
   }
   return '<p>Email notification - ' + escapeHtml_(lane.titleShort) + '</p>';
@@ -2880,7 +2905,7 @@ function sendPersonalValuesEmail(recipientEmail, fullName, parsedRanked) {
     return;
   }
   
-  var subject = '[Delivering Happiness] DNA Giá Trị Cốt Lõi Của Bạn';
+  var subject = '[Delivering Happiness] La Bàn Giá Trị Cốt Lõi Của Bạn';
   
   var valuesHtml = parsedRanked.map(function(item, index) {
     var desc = item.details || '';
@@ -2900,19 +2925,19 @@ function sendPersonalValuesEmail(recipientEmail, fullName, parsedRanked) {
   var explanationHtml =
     '<div style="background-color: #ffffff; border: 1px solid #f3f3f3; border-radius: 12px; padding: 20px; margin-top: 25px; text-align: left; font-family: sans-serif; font-size: 14px; line-height: 1.6; color: #333333;">' +
     '<h3 style="color: #ea580c; margin-top: 0; margin-bottom: 15px; font-size: 16px; font-weight: bold;">💡 Ý Nghĩa La Bàn Giá Trị Của Bạn</h3>' +
-    '<p style="margin-bottom: 15px;">Chúc mừng bạn đã hoàn thành cuộc đối thoại nội tâm sâu sắc. La bàn giá trị này định hình cuộc sống của bạn dựa trên các nguyên lý cốt lõi của Delivering Happiness:</p>' +
+    '<p style="margin-bottom: 15px;">Chúc mừng Anh/Chị đã hoàn thành bài khảo sát La Bàn Giá Trị. Kết quả dưới đây phản ánh các giá trị ưu tiên của Anh/Chị theo mô hình Delivering Happiness:</p>' +
     '<ul style="padding-left: 20px; margin: 0;">' +
-    '<li style="margin-bottom: 10px;"><strong>Con người thật vs. Giá trị tuyên bố:</strong> Bài test đối kháng bắt buộc bạn phải đưa ra lựa chọn thực tế thay vì những &ldquo;giá trị tuyên bố&rdquo; lý thuyết. Hãy nhớ công thức: <em>La bàn (Định hướng) + Đồng hồ (Thời gian) = Giá trị thực tế của bạn</em>. Thừa nhận giá trị thật giúp bạn cởi bỏ áp lực phải gồng mình diễn vai hoàn hảo.</li>' +
-    '<li style="margin-bottom: 10px;"><strong>Thời khắc quyết định (Critical Decision Moments):</strong> 21 trận đối kháng bạn vừa vượt qua chính là mô phỏng những tình huống giằng xé trong cuộc sống. Bản chất thực sự của chúng ta không bộc lộ qua lời nói lúc bình yên, mà phát lộ rõ ràng nhất khi ta buộc phải hy sinh điều này để giữ lại điều quan trọng hơn.</li>' +
-    '<li style="margin-bottom: 10px;"><strong>Sự đồng bộ (Alignment) &amp; Cảm giác thuộc về chân thật:</strong> Thấu hiểu giá trị bản thân giúp bạn dễ dàng tìm kiếm điểm giao thoa (alignment) với giá trị của gia đình, tổ chức hay cộng đồng để làm việc an vui và đạt được cảm giác thuộc về chân thật (True Belonging).</li>' +
+    '<li style="margin-bottom: 10px;"><strong>Giá trị thực tế vs. Giá trị tuyên bố:</strong> Bài đối kháng giúp Anh/Chị nhìn rõ lựa chọn ưu tiên thực tế thay vì những giá trị trên lý thuyết. Hãy nhớ công thức: <em>La bàn (Định hướng) + Đồng hồ (Thời gian) = Giá trị thực tế</em>. Nhìn thẳng vào giá trị thật giúp ta bớt áp lực phải gồng mình theo kỳ vọng bên ngoài.</li>' +
+    '<li style="margin-bottom: 10px;"><strong>Những khoảnh khắc quyết định:</strong> 21 lần so sánh vừa qua mô phỏng các tình huống phải chọn lựa trong đời sống. Điều gì thực sự quan trọng với mỗi người thường bộc lộ rõ nhất khi ta buộc phải đặt hai điều tốt lên bàn cân.</li>' +
+    '<li style="margin-bottom: 10px;"><strong>Sự đồng bộ &amp; Cảm giác thuộc về:</strong> Khi hiểu rõ giá trị cốt lõi của mình, Anh/Chị dễ tìm thấy điểm chung với gia đình, đội ngũ và tổ chức để làm việc an vui, gắn kết hơn.</li>' +
     '</ul>' +
     '</div>';
 
   var htmlBody = 
     '<div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; border: 1px solid rgba(0,0,0,0.06); border-radius: 16px; background-color: #ffffff; color: #1c1917;">' +
     '<div style="text-align: center; margin-bottom: 20px;">' +
-    '<h2 style="color: #ea580c; margin-bottom: 5px; font-weight: bold;">DNA GIÁ TRỊ CỐT LÕI CỦA BẠN</h2>' +
-    '<p style="color: #78716c; font-size: 0.95rem; margin-top: 0;">Chào <strong>' + fullName + '</strong>, dưới đây là kết quả phân tích La bàn Giá trị của riêng bạn.</p>' +
+    '<h2 style="color: #ea580c; margin-bottom: 5px; font-weight: bold;">LA BÀN GIÁ TRỊ CỐT LÕI CỦA BẠN</h2>' +
+    '<p style="color: #78716c; font-size: 0.95rem; margin-top: 0;">Thân gửi Anh/Chị <strong>' + fullName + '</strong>, dưới đây là kết quả phân tích La Bàn Giá Trị của Anh/Chị.</p>' +
     '</div>' +
     
     explanationHtml +
@@ -2933,9 +2958,9 @@ function sendPersonalValuesEmail(recipientEmail, fullName, parsedRanked) {
     '</table>' +
     
     '<div style="margin-top: 30px; padding: 15px; background-color: #fdf2f8; border-radius: 12px; text-align: center;">' +
-    '<h3 style="color: #db2777; margin-top: 0; margin-bottom: 5px;">🎯 Kêu Gọi Hành Động (Call to Action):</h3>' +
-    '<p style="color: #44403c; font-size: 0.9rem; margin-bottom: 15px; line-height: 1.5;">Hãy cùng tham gia cộng đồng Delivering Happiness để cùng nhau thực hành đồng điệu hóa (alignment) và phát triển các giá trị cốt lõi này trong cuộc sống.</p>' +
-    '<a href="https://zalo.me/g/3wrsaoygrfcjubr0ie44" style="background-color: #ea580c; color: white; text-decoration: none; padding: 10px 20px; border-radius: 999px; font-weight: bold; display: inline-block; box-shadow: 0 4px 10px rgba(234, 88, 12, 0.2);">Tham gia nhóm Zalo DHM9 ngay</a>' +
+    '<h3 style="color: #db2777; margin-top: 0; margin-bottom: 5px;">🎯 Cùng Kết Nối &amp; Thực Hành</h3>' +
+    '<p style="color: #44403c; font-size: 0.9rem; margin-bottom: 15px; line-height: 1.5;">Mời Anh/Chị tham gia cộng đồng Delivering Happiness để cùng trao đổi, chia sẻ kinh nghiệm thực hành và nuôi dưỡng các giá trị cốt lõi trong công việc lẫn đời sống.</p>' +
+    '<a href="https://zalo.me/g/xdqgta913" style="background-color: #ea580c; color: white; text-decoration: none; padding: 10px 20px; border-radius: 999px; font-weight: bold; display: inline-block; box-shadow: 0 4px 10px rgba(234, 88, 12, 0.2);">Tham gia nhóm Zalo cộng đồng</a>' +
     '</div>' +
     
     '<div style="text-align: center; margin-top: 30px; font-size: 0.8rem; color: #78716c; border-top: 1px solid rgba(0,0,0,0.06); padding-top: 15px;">' +
@@ -3698,7 +3723,7 @@ function sendAbcdeEmailReport_(email, fullName, data, chatVersion, history) {
     dialogueHtml +=
       '<div style="margin-top: 25px; border-top: 2px dashed #cbd5e1; padding-top: 20px;">' +
       '<h3 style="color: #334155; font-size: 1.15rem; margin-bottom: 12px; text-align: center;">📜 Nhật Ký Đối Thoại Socratic (Martin Seligman)</h3>' +
-      '<p style="font-size: 0.85rem; color: #64748b; text-align: center; margin-top: 0; margin-bottom: 16px;">Toàn bộ tiến trình đối thoại giữa bạn và Trợ lý Socratic để bẻ gãy niềm tin tiêu cực</p>';
+      '<p style="font-size: 0.85rem; color: #64748b; text-align: center; margin-top: 0; margin-bottom: 16px;">Toàn bộ tiến trình đối thoại giúp Anh/Chị nhận diện và chuyển hóa các niềm tin giới hạn</p>';
 
     for (var i = 0; i < history.length; i++) {
       var item = history[i] || {};
@@ -3724,8 +3749,8 @@ function sendAbcdeEmailReport_(email, fullName, data, chatVersion, history) {
   var htmlBody =
     '<div style="font-family: \'Segoe UI\', Tahoma, Geneva, Verdana, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; border: 1px solid #e0e0e0; border-radius: 10px; background-color: #fcfbf7; color: #2c2520;">' +
     '<h2 style="color: #c97d54; text-align: center; border-bottom: 2px solid #c97d54; padding-bottom: 10px; margin-top: 0;">☀️ Báo cáo Thực hành Lạc quan ABCDE</h2>' +
-    '<p>Xin chào <strong>' + safeFullNameHtml + '</strong>,</p>' +
-    '<p>Chúc mừng bạn đã hoàn thành xuất sắc quy trình Socratic ABCDE của Martin Seligman để tự điều chỉnh cảm xúc và tư duy. Dưới đây là bản tổng hợp kết quả thực hành của bạn:</p>' +
+    '<p>Thân gửi Anh/Chị <strong>' + safeFullNameHtml + '</strong>,</p>' +
+    '<p>Anh/Chị vừa hoàn thành quy trình thực hành ABCDE của Martin Seligman để tự điều chỉnh cảm xúc và góc nhìn. Dưới đây là bản tổng hợp kết quả thực hành của Anh/Chị:</p>' +
     '<p style="font-size: 0.9rem; color: #64748b; margin-bottom: 20px;"><strong>Phiên bản thực hành:</strong> ' + versionText + '</p>' +
 
     '<div style="margin-top: 20px;">' +
@@ -3758,7 +3783,7 @@ function sendAbcdeEmailReport_(email, fullName, data, chatVersion, history) {
     dialogueHtml +
 
     '<p style="margin-top: 25px; font-size: 0.9rem; color: #7f756d; text-align: center; border-top: 1px solid #e0e0e0; padding-top: 15px;">' +
-    'Được phát triển bởi CultureCode Community &amp; Deliver Happiness Masterclass © 2026.' +
+    'Được phát triển bởi CultureCode Community &amp; Delivering Happiness Masterclass © 2026.' +
     '</p>' +
     '</div>';
 
@@ -4259,16 +4284,16 @@ function sendAuthGateActivationEmail_(opts) {
       : 'Xác Thực Danh Tính Học Viên';
 
     var greetingIntro = isLmsTrial
-      ? 'Anh/chị vừa yêu cầu mở khóa tài khoản học thử Chặng 1 chương trình Delivering Happiness.'
-      : ('Anh/chị vừa yêu cầu thực hiện bài khảo sát <strong>' + escapeHtml_(surveyName) + '</strong> trong khuôn khổ chương trình <em>Delivering Happiness</em>.');
+      ? 'Anh/Chị vừa yêu cầu mở khóa tài khoản học thử Chặng 1 chương trình Delivering Happiness.'
+      : ('Anh/Chị vừa yêu cầu thực hiện bài khảo sát <strong>' + escapeHtml_(surveyName) + '</strong> trong khuôn khổ chương trình <em>Delivering Happiness</em>.');
 
     var callToActionText = isLmsTrial
       ? 'KÍCH HOẠT TÀI KHOẢN VÀ HỌC THỬ NGAY'
       : 'BẮT ĐẦU LÀM BÀI KHẢO SÁT NGAY';
 
     var ctaInstruction = isLmsTrial
-      ? 'Vui lòng nhấp vào nút bên dưới để mở khóa học phần tự học Chặng 1 (Pre-Class 90 phút) hoàn toàn miễn phí:'
-      : 'Vui lòng nhấp vào nút bên dưới để mở khóa bài làm của anh/chị:';
+      ? 'Anh/Chị vui lòng nhấp vào nút bên dưới để mở khóa học phần tự học Chặng 1 (Pre-Class 90 phút) miễn phí:'
+      : 'Anh/Chị vui lòng nhấp vào nút bên dưới để mở khóa bài làm của mình:';
 
     var htmlBody = '<!DOCTYPE html><html><head><meta charset="utf-8">' +
       '<style>' +
@@ -4285,25 +4310,25 @@ function sendAuthGateActivationEmail_(opts) {
       '</style></head><body><div class="container">' +
       '<div class="header"><div class="brand">DELIVERING HAPPINESS &bull; CULTURECODE</div><h1 class="title">' + headerTitle + '</h1></div>' +
       '<div class="body">' +
-      '<p>Kính gửi anh/chị <strong>' + escapeHtml_(fullName) + '</strong>,</p>' +
+      '<p>Thân gửi Anh/Chị <strong>' + escapeHtml_(fullName) + '</strong>,</p>' +
       '<p>' + greetingIntro + '</p>' +
       '<p>' + ctaInstruction + '</p>' +
       '<div class="btn-wrap"><a class="btn" href="' + activationUrl + '" target="_blank">' + callToActionText + '</a></div>' +
-      '<div class="meta"><strong>Lưu ý bảo mật:</strong> Liên kết có hiệu lực trong <strong>1 giờ</strong> và chỉ sử dụng được <strong>một lần duy nhất</strong>. Thiết bị của anh/chị sẽ tự động được nhận diện trong 30 ngày.</div>' +
-      '<p style="font-size:12px;color:#6B7280;word-break:break-all;margin-top:20px;">Hoặc copy đường dẫn:<br><a href="' + activationUrl + '" style="color:#D97706;">' + activationUrl + '</a></p>' +
+      '<div class="meta"><strong>Lưu ý bảo mật:</strong> Liên kết có hiệu lực trong <strong>1 giờ</strong> và chỉ sử dụng được <strong>một lần duy nhất</strong>. Thiết bị của Anh/Chị sẽ tự động được nhận diện trong 30 ngày.</div>' +
+      '<p style="font-size:12px;color:#6B7280;word-break:break-all;margin-top:20px;">Hoặc sao chép liên kết sau:<br><a href="' + activationUrl + '" style="color:#D97706;">' + activationUrl + '</a></p>' +
       '</div>' +
       '<div class="footer">Thư gửi tự động từ Cổng Khảo Sát & Đo Lường Delivering Happiness Model.</div>' +
       '</div></body></html>';
 
     var plainIntro = isLmsTrial
-      ? 'Anh/chị vừa yêu cầu mở khóa tài khoản học thử Chặng 1 chương trình Delivering Happiness.'
-      : ('Anh/chị vừa yêu cầu thực hiện bài khảo sát: ' + surveyName + '.');
+      ? 'Anh/Chị vừa yêu cầu mở khóa tài khoản học thử Chặng 1 chương trình Delivering Happiness.'
+      : ('Anh/Chị vừa yêu cầu thực hiện bài khảo sát: ' + surveyName + '.');
 
-    var plainBody = 'Kính gửi ' + fullName + ',\n\n' +
+    var plainBody = 'Thân gửi Anh/Chị ' + fullName + ',\n\n' +
       plainIntro + '\n' +
-      'Vui lòng truy cập liên kết sau (hiệu lực 1 giờ):\n' +
+      'Anh/Chị vui lòng truy cập liên kết sau (hiệu lực trong 1 giờ):\n' +
       activationUrl + '\n\n' +
-      'Trân trọng,\nDelivering Happiness Model';
+      'Trân trọng,\nCultureCode Team';
 
     var props = getScriptProperties_();
     var testMode = props.getProperty('TEST_MODE') === 'true';
@@ -5597,11 +5622,19 @@ function handleAdminAddLearner(data) {
       activationLink = "https://delivering-happiness.vercel.app/lms/?action=activate_account&token=" + token + "&email=" + encodeURIComponent(email) + "&compound_key=" + encodeURIComponent(compoundKey);
       
       try {
+        var activationHtml = renderEmailShell_(
+          'Kích hoạt tài khoản học tập — Khóa ' + cohort,
+          'Liên kết kích hoạt tài khoản trên hệ thống Delivering Happiness LMS',
+          '<div class="greeting">Thân gửi Anh/Chị ' + escapeHtml_(fullName) + ',</div>' +
+          '<p class="paragraph">CultureCode Team trân trọng gửi Anh/Chị liên kết kích hoạt tài khoản học tập trên hệ thống Delivering Happiness LMS cho khóa <strong>' + escapeHtml_(cohort) + '</strong>:</p>' +
+          '<p><a class="btn" href="' + escapeHtml_(activationLink) + '" target="_blank">Kích hoạt tài khoản học tập</a></p>' +
+          '<p style="font-size:13px; color:#6b7280;">Liên kết có hiệu lực trong vòng 72 giờ. Hoặc sao chép liên kết sau:<br>' + escapeHtml_(activationLink) + '</p>'
+        );
         GmailApp.sendEmail(
           email,
           "[Delivering Happiness] Kích hoạt tài khoản học tập - Khóa " + cohort,
-          "Chào " + fullName + ",\n\nBan Giảng Huấn trân trọng gửi bạn liên kết kích hoạt tài khoản học tập trên hệ thống Delivering Happiness LMS:\n" + activationLink + "\n\nLiên kết có hiệu lực trong vòng 72 giờ.\n\nTrân trọng,\nBan Huấn Luyện Culture Code",
-          { name: "Delivering Happiness Academy" }
+          "Thân gửi Anh/Chị " + fullName + ",\n\nCultureCode Team trân trọng gửi Anh/Chị liên kết kích hoạt tài khoản học tập trên hệ thống Delivering Happiness LMS:\n" + activationLink + "\n\nLiên kết có hiệu lực trong vòng 72 giờ.\n\nTrân trọng,\nCultureCode Team",
+          { name: "Delivering Happiness", htmlBody: activationHtml }
         );
       } catch (mailErr) {
         console.warn("Lỗi gửi mail kích hoạt:", mailErr);
