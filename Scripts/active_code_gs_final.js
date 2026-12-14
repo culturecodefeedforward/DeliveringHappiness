@@ -2113,7 +2113,7 @@ function handleSePayWebhook(body, laneKey) {
       paymentRecipients.push('thanh.pham@smarttrain.edu.vn');
     }
     var btcSubject = lane.laneKey === 'dhl'
-      ? '[CultureCode] Thông báo BTC: Học viên hoàn tất nộp phí catering - Leadership Workshop (20/09)'
+      ? '[CultureCode] Thông báo BTC: Học viên hoàn tất chi phí hậu cần (catering) - Leadership Workshop (20/09)'
       : ('Thanh toán xác nhận - ' + lane.titleShort);
     enqueueEmail(ss, m.uuid, PAYMENT_BTC_EMAIL_TYPE, paymentRecipients.join(','), btcSubject, lane.laneKey);
     kickEmailQueueSafely_(ss, 'payment:' + txId);
@@ -2491,7 +2491,7 @@ function renderEmailShell_(title, preheader, bodyHtml) {
             '<p class="closing" style="margin: 0; color: #4b5563; font-size: 14px;">Trân trọng,</p>' +
             '<p class="team-name" style="margin: 4px 0 8px 0; font-size: 15px; font-weight: bold; color: #1a1a1a;">CultureCode Team</p>' +
             '<p style="margin: 0; font-size: 13px; line-height: 1.6; color: #6b7280;">' +
-              '🌐 Website: <a href="https://delivering-happiness.vercel.app" target="_blank" style="color: #0f766e; text-decoration: none; font-weight: 500;">delivering-happiness.vercel.app</a><br>' +
+              '🌐 Website: <a href="https://culturecode-feedforward.vercel.app/" target="_blank" style="color: #0f766e; text-decoration: none; font-weight: 500;">culturecode-feedforward.vercel.app</a><br>' +
               '🔗 LinkedIn: <a href="https://www.linkedin.com/company/culturecodecommunity" target="_blank" style="color: #0f766e; text-decoration: none; font-weight: 500;">CultureCode Community</a>' +
             '</p>' +
           '</td>' +
@@ -2521,7 +2521,7 @@ function renderEmailBody(ss, emailType, regUuid, laneKey) {
       lane.titleShort + ' - Xác nhận thông tin trước buổi học',
       'Chuẩn bị tham dự ' + lane.titleShort,
       '<div class="greeting">Thân gửi Anh/Chị ' + name + ',</div>' +
-      '<p class="paragraph">Chương trình ' + escapeHtml_(lane.titleShort) + ' sắp diễn ra. Để việc đón tiếp và chuẩn bị tài liệu tại bàn đón tiếp được chu đáo và nhanh chóng, Anh/Chị vui lòng dành 1 phút hoàn tất thông tin trước buổi học tại liên kết bên dưới:</p>' +
+      '<p class="paragraph">Chương trình ' + escapeHtml_(lane.titleShort) + ' sắp diễn ra. Để việc đón tiếp và chuẩn bị tài liệu tại bàn đón tiếp được chu đáo và nhanh chóng, Anh/Chị vui lòng hoàn tất thông tin trước buổi học tại liên kết bên dưới:</p>' +
       '<p><a class="btn" href="' + checkinUrl + '" target="_blank">Xác nhận thông tin tham dự</a></p>' +
       '<div class="event-box" style="margin-top: 25px;"><div class="event-title">📌 Lưu ý:</div><div class="event-detail">Những thông tin này giúp CultureCode Team hiểu rõ hơn kỳ vọng của Anh/Chị và chuẩn bị tài liệu học tập phù hợp nhất.</div></div>'
     );
@@ -2585,16 +2585,16 @@ function renderEmailBody(ss, emailType, regUuid, laneKey) {
 
     if (lane.laneKey === 'dhl') {
       var dhlTitle = isPaidNotice
-        ? 'Leadership Workshop - Thông báo nộp phí catering'
+        ? 'Leadership Workshop - Thông báo hoàn tất chi phí hậu cần (catering)'
         : 'Leadership Workshop - Thông báo đăng ký mới';
       var dhlPreheader = isPaidNotice
-        ? 'Học viên ' + name + ' đã hoàn tất nộp phí catering'
+        ? 'Học viên ' + name + ' đã hoàn tất chi phí hậu cần (catering)'
         : 'Có học viên vừa xác nhận thông tin tham dự';
 
       var dhlBody =
         '<div class="greeting">Kính gửi Ban Tổ Chức,</div>' +
         '<div class="badge-congrats" style="display:inline-block; background-color:' + (isPaidNotice ? '#dcfce7' : '#fef3c7') + '; color:' + (isPaidNotice ? '#166534' : '#92400e') + '; border:1px solid ' + (isPaidNotice ? '#bbf7d0' : '#fde68a') + '; padding:6px 12px; border-radius:6px; font-size:13px; font-weight:700; margin-bottom:18px; text-transform:uppercase;">' +
-        (isPaidNotice ? '✓ Học viên đã hoàn tất nộp phí catering Leadership' : '📌 Học viên đã xác nhận tham dự (Chờ thanh toán)') +
+        (isPaidNotice ? '✓ Học viên đã hoàn tất chi phí hậu cần (catering) Leadership' : '📌 Học viên đã xác nhận tham dự (Chờ thanh toán)') +
         '</div>' +
         '<div class="event-box" style="background-color:#eff6ff; border:1px solid #bfdbfe; border-radius:8px; padding:20px; margin:20px 0;">' +
         '<div class="event-title" style="font-size:16px; font-weight:bold; color:#1d4ed8; margin-bottom:10px;">📋 Chi tiết thông tin học viên:</div>' +
@@ -2602,13 +2602,13 @@ function renderEmailBody(ss, emailType, regUuid, laneKey) {
         '<div class="event-detail"><strong>Số điện thoại:</strong> ' + escapeHtml_(data.phone) + '</div>' +
         '<div class="event-detail"><strong>Email:</strong> ' + escapeHtml_(data.email) + '</div>' +
         (data.company ? '<div class="event-detail"><strong>Đơn vị / Công ty:</strong> ' + escapeHtml_(data.company) + '</div>' : '') +
-        '<div class="event-detail"><strong>Khoản thu:</strong> Phí in ấn tài liệu & catering: <strong>250,000 VNĐ</strong></div>' +
+        '<div class="event-detail"><strong>Khoản thu:</strong> Chi phí hậu cần &amp; in ấn tài liệu (catering): <strong>250,000 VNĐ</strong></div>' +
         '<div class="event-detail"><strong>Mã chuyển khoản:</strong> <span style="font-family:monospace; font-weight:bold; color:#0f766e; background:#f0fdf4; padding:2px 6px; border-radius:4px;">' + paymentCode + '</span></div>' +
         '<div class="event-detail"><strong>Trạng thái:</strong> ' + (isPaidNotice ? '<span style="color:#16a34a; font-weight:bold;">PAID (Đã khớp lệnh SePay)</span>' : '<span style="color:#d97706; font-weight:bold;">PENDING (Đang chờ thanh toán)</span>') + '</div>' +
         '</div>' +
         '<div class="event-box" style="background-color:#fefce8; border:1px solid #fef08a; border-radius:8px; padding:15px 20px; margin:15px 0;">' +
         '<div style="font-size:14px; color:#854d0e;">' +
-        '📊 <strong>Tiến độ nộp phí catering:</strong> Đã có <strong>' + paidCount + ' / 22</strong> học viên chính thức hoàn thành nộp phí cho khóa <strong>Leadership (20/09/2026)</strong>.' +
+        '📊 <strong>Tiến độ hoàn tất chi phí hậu cần (catering):</strong> Đã có <strong>' + paidCount + ' / 22</strong> học viên chính thức hoàn thành chi phí hậu cần cho khóa <strong>Leadership (20/09/2026)</strong>.' +
         '</div>' +
         '</div>' +
         '<p class="paragraph" style="font-size:13.5px; color:#6b7280; font-style:italic; margin-top:15px;">Email này được gửi tự động từ hệ thống Delivering Happiness khi có cập nhật trạng thái từ học viên.</p>';
@@ -4292,7 +4292,7 @@ function sendAuthGateActivationEmail_(opts) {
       : 'BẮT ĐẦU LÀM BÀI KHẢO SÁT NGAY';
 
     var ctaInstruction = isLmsTrial
-      ? 'Anh/Chị vui lòng nhấp vào nút bên dưới để mở khóa học phần tự học Chặng 1 (Pre-Class 90 phút) miễn phí:'
+      ? 'Anh/Chị vui lòng nhấp vào nút bên dưới để mở khóa học phần chuẩn bị trước lớp (Pre-Class) miễn phí:'
       : 'Anh/Chị vui lòng nhấp vào nút bên dưới để mở khóa bài làm của mình:';
 
     var htmlBody = '<!DOCTYPE html><html><head><meta charset="utf-8">' +

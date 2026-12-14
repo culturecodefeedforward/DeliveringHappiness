@@ -304,7 +304,7 @@ if (backBtn) {
       step2.classList.remove('active');
       step1.classList.add('active');
     } else {
-      window.location.href = 'index.html';
+      window.location.href = 'https://culturecode-feedforward.vercel.app/';
     }
   };
 }
