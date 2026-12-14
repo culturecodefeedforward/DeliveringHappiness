@@ -719,7 +719,7 @@ const initDhmLmsApp = () => {
         if (loginPasswordInput) {
             loginPasswordInput.removeAttribute("required");
             loginPasswordInput.value = "";
-            loginPasswordInput.placeholder = "Nhập 4 số cuối Số điện thoại của bạn";
+            loginPasswordInput.placeholder = "Nhập mật khẩu (tối thiểu 6 ký tự)";
         }
         if (loginIdentityLabel) loginIdentityLabel.textContent = "Email học viên đã đăng ký";
         if (phoneOnboardingGroup) phoneOnboardingGroup.classList.add("hidden");
@@ -7011,7 +7011,7 @@ const initDhmLmsApp = () => {
         if (passwordGroup) passwordGroup.classList.remove("hidden");
         if (submitAuthWrapper) submitAuthWrapper.classList.remove("hidden");
         if (loginPasswordInput) {
-            loginPasswordInput.placeholder = "Nhập mật khẩu truy cập của bạn";
+            loginPasswordInput.placeholder = "Nhập mật khẩu (tối thiểu 6 ký tự)";
             loginPasswordInput.removeAttribute("required");
         }
         if (btnSubmitText) btnSubmitText.textContent = "Vào Học Ngay";
