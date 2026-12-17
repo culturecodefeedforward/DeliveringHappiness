@@ -47,7 +47,7 @@ function requiredEnv(env, name) {
     return value.trim();
 }
 
-function createGasOnlineKickoffEmailAdapter(gasUrl, timeoutMs = 6000, fetchImpl = fetch) {
+function createGasOnlineKickoffEmailAdapter(gasUrl, timeoutMs = 12000, fetchImpl = fetch) {
     let parsedUrl;
     try {
         parsedUrl = new URL(String(gasUrl || '').trim());
@@ -122,7 +122,7 @@ function createProductionServer(env = process.env) {
     let onlineKickoffEmailAdapter = null;
     if (onlineKickoffGasUrl) {
         try {
-            onlineKickoffEmailAdapter = createGasOnlineKickoffEmailAdapter(onlineKickoffGasUrl, 6000);
+            onlineKickoffEmailAdapter = createGasOnlineKickoffEmailAdapter(onlineKickoffGasUrl, 12000);
         } catch {
             onlineKickoffEmailAdapter = null;
         }
