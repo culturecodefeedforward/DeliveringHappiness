@@ -22,6 +22,7 @@ const {
     handleAuthPasswordUpdate,
     handleAuthLogout,
     handleTrialAuthRequest,
+    handleOnlineKickoffRegister,
     handleTrialAuthActivation,
     handleTrialAuthSession,
     handleTrialAuthRefresh,
@@ -100,6 +101,13 @@ function createServer(db, customConfig = null) {
             if (pathname === '/api/leads' && method === 'POST') {
                 const body = await parseBody(req);
                 const result = await handleLeadSubmission(db, body, req.headers);
+                return sendJson(res, result.code || (result.success ? 200 : 400), result);
+            }
+
+            // 2B. Đăng ký Phiên Trực Tuyến: Khởi động với hạnh phúc (/register_DHM_online)
+            if (pathname === '/api/online-kickoff/register' && method === 'POST') {
+                const body = await parseBody(req);
+                const result = await handleOnlineKickoffRegister(db, body, config);
                 return sendJson(res, result.code || (result.success ? 200 : 400), result);
             }
 

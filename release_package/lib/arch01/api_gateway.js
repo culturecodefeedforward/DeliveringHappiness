@@ -69,7 +69,7 @@ function findExactPaymentCodeMatches(content, registrations) {
     });
 }
 
-const ALLOWED_LEAD_LANES = new Set(['next_dhm', 'vlu_higher_purpose', 'vlu_inhouse_2027']);
+const ALLOWED_LEAD_LANES = new Set(['next_dhm', 'vlu_higher_purpose', 'vlu_inhouse_2027', 'online_kickoff']);
 const VLU_ALLOWED_ANSWER_KEYS = new Set(['me', 'we', 'community', 'actionable', 'consent_accepted', 'model', 'iam']);
 const VLU_IAM_ALLOWED_KEYS = new Set(['interested', 'actionable', 'meaningful']);
 
@@ -149,6 +149,9 @@ async function handleLeadSubmission(db, payload, headers = {}) {
         : String(lane).trim();
     if (!ALLOWED_LEAD_LANES.has(requestedLane)) {
         return { success: false, error: 'INVALID_LEAD_LANE', code: 400 };
+    }
+    if (requestedLane === 'online_kickoff') {
+        return { success: false, error: 'USE_ONLINE_KICKOFF_ENDPOINT', code: 400 };
     }
 
     let cleanName = full_name ? String(full_name).trim() : null;
@@ -1206,6 +1209,365 @@ async function checkAuthSessionActive(db, token) {
 
 function validTrialEmail(email) {
     return typeof email === 'string' && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+}
+
+function normalizeVnPhone(rawPhone) {
+    let digits = String(rawPhone || '').replace(/\D/g, '');
+    if (digits.startsWith('0084') && digits.length > 6) digits = `0${digits.slice(4)}`;
+    else if (digits.startsWith('84') && digits.length > 6) digits = `0${digits.slice(2)}`;
+    if (digits.length === 9 && /^[35789]/.test(digits)) digits = `0${digits}`;
+    return digits;
+}
+
+function maskEmailAddress(email) {
+    const clean = String(email || '').trim().toLowerCase();
+    const parts = clean.split('@');
+    if (parts.length !== 2) return '***';
+    const local = parts[0];
+    const domain = parts[1];
+    const prefix = local.length <= 1 ? local : local.slice(0, 2);
+    return `${prefix}***@${domain}`;
+}
+
+function isValidRedirectUrl(rawUrl) {
+    let redirectUrl;
+    try {
+        redirectUrl = new URL(String(rawUrl || '').trim());
+    } catch {
+        return null;
+    }
+    if (redirectUrl.protocol === 'https:') return redirectUrl;
+    if (redirectUrl.protocol === 'http:' && ['localhost', '127.0.0.1', '::1'].includes(redirectUrl.hostname)) {
+        return redirectUrl;
+    }
+    return null;
+}
+
+function isValidClientUuid(rawUuid) {
+    return /^(?:[a-f0-9]{32}|[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12})$/.test(String(rawUuid || ''));
+}
+
+async function findOnlineKickoffLeadByUuid(db, interestUuid) {
+    if (db.from) {
+        const { data, error } = await db.from('leads')
+            .select('id,interest_uuid,lane,email,person_id,survey_answers,created_at')
+            .eq('interest_uuid', interestUuid)
+            .maybeSingle();
+        if (error) throw new Error(`DATABASE_ERROR: ${JSON.stringify(error)}`);
+        return data || null;
+    }
+    if (db.leads && typeof db.leads.findOne === 'function') {
+        return (await db.leads.findOne({ interest_uuid: interestUuid })) || null;
+    }
+    return null;
+}
+
+async function findLatestSentOnlineKickoffByEmail(db, email) {
+    if (db.from) {
+        const { data, error } = await db.from('leads')
+            .select('interest_uuid,survey_answers,created_at')
+            .eq('lane', 'online_kickoff')
+            .eq('email', email)
+            .order('created_at', { ascending: false })
+            .limit(5);
+        if (error) throw new Error(`DATABASE_ERROR: ${JSON.stringify(error)}`);
+        return (data || []).find(row => row && row.survey_answers && row.survey_answers.email_status === 'SENT') || null;
+    }
+    if (db.leads && typeof db.leads.findLatestByEmailLane === 'function') {
+        return await db.leads.findLatestByEmailLane(email, 'online_kickoff');
+    }
+    if (Array.isArray(db.leads_data)) {
+        const matches = db.leads_data
+            .filter(row => row && row.lane === 'online_kickoff' && row.email === email && row.survey_answers && row.survey_answers.email_status === 'SENT')
+            .sort((a, b) => Date.parse(b.created_at || '') - Date.parse(a.created_at || ''));
+        return matches[0] || null;
+    }
+    return null;
+}
+
+async function updateOnlineKickoffLeadSurvey(db, interestUuid, surveyPatch) {
+    try {
+        if (db.from) {
+            const { data: current } = await db.from('leads').select('survey_answers').eq('interest_uuid', interestUuid).maybeSingle();
+            const merged = { ...((current && current.survey_answers) || {}), ...surveyPatch };
+            await db.from('leads').update({ survey_answers: merged }).eq('interest_uuid', interestUuid);
+        } else if (db.leads && typeof db.leads.updateByUuid === 'function') {
+            await db.leads.updateByUuid(interestUuid, { survey_answers: surveyPatch });
+        } else if (Array.isArray(db.leads_data)) {
+            const target = db.leads_data.find(row => row && row.interest_uuid === interestUuid);
+            if (target) target.survey_answers = { ...(target.survey_answers || {}), ...surveyPatch };
+        }
+    } catch {
+        // Best-effort status sync after email delivery attempt
+    }
+}
+
+async function handleOnlineKickoffRegister(db, payload, config) {
+    if (!db || (!db.leads && !db.from)) {
+        throw new Error('DATABASE_UNAVAILABLE: Kết nối cơ sở dữ liệu chưa sẵn sàng');
+    }
+
+    const allowedFields = new Set([
+        'full_name', 'email', 'phone', 'company', 'job_title', 'consent', 'interest_uuid', 'source'
+    ]);
+    if (!payload || typeof payload !== 'object' || Array.isArray(payload) ||
+        Object.keys(payload).some(key => !allowedFields.has(key))) {
+        return { success: false, error: 'INVALID_ONLINE_KICKOFF_PAYLOAD', code: 400, message: 'Dữ liệu đăng ký không hợp lệ' };
+    }
+    if (payload.consent !== true) {
+        return { success: false, error: 'CONSENT_REQUIRED', code: 400, message: 'Vui lòng xác nhận đồng ý cung cấp thông tin trước khi đăng ký' };
+    }
+
+    const cleanName = String(payload.full_name || '').normalize('NFKC').replace(/\s+/g, ' ').trim();
+    if (!cleanName || cleanName.length > 160) {
+        return { success: false, error: 'MISSING_FULL_NAME', code: 400, message: 'Vui lòng nhập Họ và tên hợp lệ (tối đa 160 ký tự)' };
+    }
+
+    const cleanEmail = String(payload.email || '').trim().toLowerCase();
+    if (!validTrialEmail(cleanEmail) || cleanEmail.length > 160) {
+        return { success: false, error: 'INVALID_EMAIL', code: 400, message: 'Vui lòng nhập địa chỉ Email hợp lệ' };
+    }
+
+    const cleanPhone = normalizeVnPhone(payload.phone);
+    if (!/^0\d{9}$/.test(cleanPhone)) {
+        return { success: false, error: 'INVALID_PHONE', code: 400, message: 'Vui lòng nhập đúng 10 số điện thoại liên hệ (VD: 0912345678)' };
+    }
+
+    if (payload.company !== undefined && payload.company !== null && typeof payload.company !== 'string') {
+        return { success: false, error: 'INVALID_COMPANY', code: 400, message: 'Đơn vị / Công ty không hợp lệ' };
+    }
+    const cleanCompany = String(payload.company || '').normalize('NFKC').replace(/\s+/g, ' ').trim();
+    if (cleanCompany.length > 160) {
+        return { success: false, error: 'INVALID_COMPANY', code: 400, message: 'Tên Công ty / Tổ chức tối đa 160 ký tự' };
+    }
+
+    if (payload.job_title !== undefined && payload.job_title !== null && typeof payload.job_title !== 'string') {
+        return { success: false, error: 'INVALID_JOB_TITLE', code: 400, message: 'Chức danh không hợp lệ' };
+    }
+    const cleanJobTitle = String(payload.job_title || '').normalize('NFKC').replace(/\s+/g, ' ').trim();
+    if (cleanJobTitle.length > 160) {
+        return { success: false, error: 'INVALID_JOB_TITLE', code: 400, message: 'Chức danh tối đa 160 ký tự' };
+    }
+
+    const rawInterestUuid = payload.interest_uuid === undefined || payload.interest_uuid === null
+        ? ''
+        : String(payload.interest_uuid).trim().toLowerCase();
+    if (rawInterestUuid && !isValidClientUuid(rawInterestUuid)) {
+        return { success: false, error: 'INVALID_INTEREST_UUID', code: 400, message: 'Mã định danh yêu cầu không hợp lệ' };
+    }
+    const interestUuid = rawInterestUuid || crypto.randomUUID();
+    const normalizedSource = (payload.source ? String(payload.source).trim().slice(0, 80) : '') || 'register_DHM_online';
+
+    const emailAdapter = config && config.onlineKickoffEmailAdapter;
+    if (!emailAdapter || typeof emailAdapter.sendActivationEmail !== 'function') {
+        return { success: false, error: 'EMAIL_DELIVERY_NOT_CONFIGURED', code: 503, message: 'Kênh gửi email kích hoạt chưa được cấu hình' };
+    }
+
+    const redirectUrl = isValidRedirectUrl(
+        (config && (config.onlineKickoffRedirectTo || config.trialAuthRedirectTo)) ||
+        'https://delivering-happiness.vercel.app/lms'
+    );
+    if (!redirectUrl) {
+        return { success: false, error: 'ONLINE_KICKOFF_REDIRECT_NOT_ALLOWED', code: 503, message: 'Đường dẫn kích hoạt LMS chưa hợp lệ' };
+    }
+
+    const existingLead = rawInterestUuid ? await findOnlineKickoffLeadByUuid(db, interestUuid) : null;
+    if (existingLead) {
+        if (existingLead.lane && existingLead.lane !== 'online_kickoff') {
+            return { success: false, error: 'LEAD_UUID_CONFLICT', code: 409 };
+        }
+        const existingEmailStatus = existingLead.survey_answers && existingLead.survey_answers.email_status;
+        if (existingEmailStatus === 'SENT') {
+            return {
+                success: true,
+                duplicate: true,
+                interest_uuid: interestUuid,
+                lane: 'online_kickoff',
+                lms_cohort: 'DHM_TRIAL_STAGE1',
+                lms_provisioned: true,
+                email_status: 'SENT',
+                email_masked: maskEmailAddress(cleanEmail),
+                message: 'Đăng ký của bạn đã được tiếp nhận và email kích hoạt đã được gửi trước đó.'
+            };
+        }
+    }
+
+    const recentSent = await findLatestSentOnlineKickoffByEmail(db, cleanEmail);
+    if (recentSent && recentSent.interest_uuid !== interestUuid) {
+        const sentAtMs = Date.parse(String(
+            (recentSent.survey_answers && recentSent.survey_answers.email_sent_at) || recentSent.created_at || ''
+        ));
+        if (!Number.isNaN(sentAtMs)) {
+            const elapsedMs = Date.now() - sentAtMs;
+            if (elapsedMs >= 0 && elapsedMs < 60000) {
+                const retryAfter = Math.max(1, Math.ceil((60000 - elapsedMs) / 1000));
+                return {
+                    success: false,
+                    error: 'RATE_LIMIT_EXCEEDED',
+                    code: 429,
+                    retry_after_seconds: retryAfter,
+                    message: `Vui lòng chờ ${retryAfter} giây trước khi gửi lại email kích hoạt.`
+                };
+            }
+        }
+    }
+
+    if (!db.auth || !db.auth.admin || typeof db.auth.admin.generateLink !== 'function' || typeof db.rpc !== 'function') {
+        return { success: false, error: 'LMS_PROVISIONING_UNAVAILABLE', code: 503, message: 'Dịch vụ tạo tài khoản LMS chưa sẵn sàng' };
+    }
+
+    const userMetadata = {
+        full_name: cleanName,
+        phone: cleanPhone,
+        ...(cleanCompany ? { company: cleanCompany } : {}),
+        ...(cleanJobTitle ? { job_title: cleanJobTitle } : {}),
+        trial_request_consent: true,
+        source: normalizedSource
+    };
+
+    const linkResult = await db.auth.admin.generateLink({
+        type: 'magiclink',
+        email: cleanEmail,
+        redirectTo: redirectUrl.toString(),
+        data: userMetadata
+    });
+    const authUser = linkResult && linkResult.data && linkResult.data.user;
+    const actionLink = linkResult && linkResult.data && linkResult.data.action_link;
+    if (!linkResult || linkResult.error || !authUser || !authUser.id || !actionLink) {
+        return { success: false, error: 'LMS_LINK_GENERATION_FAILED', code: 502, message: 'Chưa khởi tạo được liên kết kích hoạt LMS' };
+    }
+
+    if (typeof db.auth.admin.updateUserById === 'function') {
+        try {
+            await db.auth.admin.updateUserById(authUser.id, {
+                email_confirm: true,
+                user_metadata: { ...(authUser.user_metadata || {}), ...userMetadata }
+            });
+        } catch {
+            // Non-fatal metadata refresh for pre-existing auth user
+        }
+    }
+
+    let provisioned;
+    try {
+        provisioned = await db.rpc('activate_trial_enrollment', {
+            p_auth_user_id: authUser.id,
+            p_email: cleanEmail,
+            p_full_name: cleanName,
+            p_phone: cleanPhone
+        });
+    } catch {
+        return { success: false, error: 'LMS_PROVISIONING_UNAVAILABLE', code: 503, message: 'Không thể khởi tạo hồ sơ LMS cơ bản' };
+    }
+    if (!provisioned || provisioned.error || !provisioned.data) {
+        return { success: false, error: 'LMS_PROVISIONING_FAILED', code: 503, message: 'Không thể cấp quyền Chặng 1 trên LMS' };
+    }
+
+    const personId = provisioned.data.person_id || null;
+    if (personId && (cleanCompany || cleanJobTitle) && db.from) {
+        try {
+            const { data: personRow } = await db.from('people')
+                .select('id,organization,title')
+                .eq('id', personId)
+                .maybeSingle();
+            if (personRow) {
+                const peoplePatch = {};
+                if (cleanCompany && !personRow.organization) peoplePatch.organization = cleanCompany;
+                if (cleanJobTitle && !personRow.title) peoplePatch.title = cleanJobTitle;
+                if (Object.keys(peoplePatch).length > 0) {
+                    peoplePatch.updated_at = new Date().toISOString();
+                    await db.from('people').update(peoplePatch).eq('id', personId);
+                }
+            }
+        } catch {
+            // Optional organization/title enrichment
+        }
+    }
+
+    const baseSurveyAnswers = {
+        model: 'online_kickoff_v1',
+        consent_accepted: true,
+        company: cleanCompany,
+        job_title: cleanJobTitle,
+        lms_cohort: 'DHM_TRIAL_STAGE1',
+        email_status: 'PENDING'
+    };
+
+    if (!existingLead) {
+        const leadRecord = {
+            id: crypto.randomUUID(),
+            interest_uuid: interestUuid,
+            ...(personId ? { person_id: personId } : {}),
+            full_name: cleanName,
+            email: cleanEmail,
+            phone: cleanPhone,
+            lane: 'online_kickoff',
+            expected_cohort: 'DHM_TRIAL_STAGE1',
+            survey_answers: baseSurveyAnswers,
+            source: normalizedSource,
+            created_at: new Date().toISOString()
+        };
+        if (db.from) {
+            const { error } = await db.from('leads').insert(leadRecord);
+            if (error && !(rawInterestUuid && error.code === '23505')) {
+                throw new Error(`DATABASE_ERROR: ${JSON.stringify(error)}`);
+            }
+        } else {
+            await db.leads.insert(leadRecord);
+        }
+    }
+
+    let emailResult;
+    try {
+        emailResult = await emailAdapter.sendActivationEmail({
+            interestUuid,
+            fullName: cleanName,
+            email: cleanEmail,
+            phone: cleanPhone,
+            company: cleanCompany,
+            jobTitle: cleanJobTitle,
+            activationUrl: actionLink,
+            lmsCohort: 'DHM_TRIAL_STAGE1',
+            sessionTitle: 'Phiên Trực Tuyến: Khởi động với hạnh phúc'
+        });
+    } catch {
+        emailResult = { success: false, error: 'ACTIVATION_EMAIL_REQUEST_FAILED' };
+    }
+
+    if (!emailResult || emailResult.success !== true) {
+        await updateOnlineKickoffLeadSurvey(db, interestUuid, {
+            ...baseSurveyAnswers,
+            email_status: 'FAILED',
+            email_error: String((emailResult && emailResult.error) || 'ACTIVATION_EMAIL_FAILED').slice(0, 120)
+        });
+        return {
+            success: false,
+            error: 'ACTIVATION_EMAIL_FAILED',
+            code: 502,
+            interest_uuid: interestUuid,
+            lms_provisioned: true,
+            email_status: 'FAILED',
+            message: 'Tài khoản LMS đã được tạo nhưng chưa gửi được email kích hoạt. Vui lòng bấm gửi lại.'
+        };
+    }
+
+    await updateOnlineKickoffLeadSurvey(db, interestUuid, {
+        ...baseSurveyAnswers,
+        email_status: 'SENT',
+        email_sent_at: new Date().toISOString()
+    });
+
+    return {
+        success: true,
+        interest_uuid: interestUuid,
+        lane: 'online_kickoff',
+        lms_cohort: 'DHM_TRIAL_STAGE1',
+        lms_provisioned: true,
+        email_status: 'SENT',
+        email_masked: maskEmailAddress(cleanEmail),
+        duplicate: false,
+        message: 'Đăng ký thành công! Tài khoản LMS cơ bản (Chặng 1) đã sẵn sàng và email kích hoạt đã được gửi.'
+    };
 }
 
 /** Gửi yêu cầu liên kết Trial qua Supabase Auth; mặc định luôn tắt để tránh gửi email ngoài ý muốn. */
@@ -2430,6 +2792,7 @@ module.exports = {
     handleAuthPasswordUpdate,
     handleAuthLogout,
     handleTrialAuthRequest,
+    handleOnlineKickoffRegister,
     handleTrialAuthActivation,
     handleTrialAuthSession,
     handleTrialAuthRefresh,

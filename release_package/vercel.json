@@ -13,6 +13,7 @@
   ],
   "rewrites": [
     { "source": "/api/leads", "destination": "/api/arch01?__arch01_route=/api/leads" },
+    { "source": "/api/online-kickoff/register", "destination": "/api/arch01?__arch01_route=/api/online-kickoff/register" },
     { "source": "/api/assessment/attempts", "destination": "/api/arch01?__arch01_route=/api/assessment/attempts" },
     { "source": "/api/assessment/personal-values", "destination": "/api/arch01?__arch01_route=/api/assessment/personal-values" },
     { "source": "/api/hub/survey-completion", "destination": "/api/arch01?__arch01_route=/api/hub/survey-completion" },

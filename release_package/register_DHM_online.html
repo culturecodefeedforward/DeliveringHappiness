@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Đăng ký Phiên Trực Tuyến: Khởi động với hạnh phúc — CultureCode</title>
+  <meta name="description"
+    content="Đăng ký tham gia Phiên Trực Tuyến: Khởi động với hạnh phúc (Chặng 1 — Delivering Happiness Movement). Hệ thống tự động tạo tài khoản LMS cơ bản và gửi email kích hoạt sẵn sàng cho buổi học." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      min-height: 100vh;
+      max-width: 100%;
+      overflow-x: hidden;
+      background: linear-gradient(135deg, #111827 0%, #1f2937 50%, #0f172a 100%);
+      color: #ffffff;
+      font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    .top-nav {
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: rgba(17, 24, 39, 0.78);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .nav-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .nav-logo-img {
+      height: 42px;
+      width: auto;
+      border-radius: 6px;
+    }
+
+    .nav-lms-link {
+      color: #fcd34d;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      background: rgba(245, 158, 11, 0.12);
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .nav-lms-link:hover {
+      background: rgba(245, 158, 11, 0.22);
+      color: #ffffff;
+    }
+
+    .reg-shell {
+      width: min(760px, calc(100% - 32px));
+      margin: 36px auto 60px;
+      padding: 36px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.06);
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.35);
+      backdrop-filter: blur(12px);
+    }
+
+    .badge-session {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(245, 158, 11, 0.18);
+      border: 1px solid rgba(245, 158, 11, 0.42);
+      color: #fcd34d;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      margin-bottom: 16px;
+    }
+
+    .reg-shell h1 {
+      margin: 0 0 12px;
+      color: var(--warm-yellow, #f59e0b);
+      font-size: 2rem;
+      line-height: 1.25;
+      font-weight: 800;
+    }
+
+    .intro-desc {
+      color: rgba(255, 255, 255, 0.86);
+      line-height: 1.65;
+      font-size: 1rem;
+      margin: 0 0 22px;
+    }
+
+    .info-card-box {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 26px;
+    }
+
+    .info-card-box ul {
+      margin: 10px 0 0;
+      padding-left: 20px;
+      color: rgba(255, 255, 255, 0.84);
+      line-height: 1.65;
+      font-size: 0.94rem;
+    }
+
+    .info-card-box li {
+      margin-bottom: 8px;
+    }
+
+    .info-card-box li:last-child {
+      margin-bottom: 0;
+    }
+
+    .reg-form {
+      display: grid;
+      gap: 18px;
+    }
+
+    .field-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .reg-form label.field-label {
+      display: grid;
+      gap: 8px;
+      color: rgba(255, 255, 255, 0.92);
+      font-weight: 700;
+      font-size: 0.94rem;
+    }
+
+    .reg-form label.field-label span.req {
+      color: #f87171;
+    }
+
+    .reg-form input[type="text"],
+    .reg-form input[type="email"],
+    .reg-form input[type="tel"] {
+      width: 100%;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      font: inherit;
+      padding: 12px 14px;
+      outline: none;
+      transition: all 0.2s ease;
+    }
+
+    .reg-form input::placeholder {
+      color: rgba(255, 255, 255, 0.48);
+    }
+
+    .reg-form input:focus {
+      border-color: var(--warm-yellow, #f59e0b);
+      background: rgba(255, 255, 255, 0.12);
+      box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.22);
+    }
+
+    .consent-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 14px 16px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      cursor: pointer;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .consent-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      min-width: 18px;
+      margin-top: 2px;
+      accent-color: #f59e0b;
+      cursor: pointer;
+    }
+
+    .reg-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+      margin-top: 6px;
+    }
+
+    .reg-submit {
+      padding: 14px 26px;
+      font-size: 1rem;
+      font-weight: 800;
+      border: 0;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+      color: #111827;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .reg-submit:hover:not(:disabled) {
+      background: linear-gradient(135deg, #fbbf24 0%, #b45309 100%);
+      box-shadow: 0 4px 18px rgba(245, 158, 11, 0.35);
+      transform: translateY(-1px);
+    }
+
+    .reg-submit:disabled {
+      cursor: not-allowed;
+      opacity: 0.65;
+    }
+
+    .back-link {
+      color: rgba(255, 255, 255, 0.74);
+      text-decoration: none;
+      font-size: 0.93rem;
+      transition: color 0.2s ease;
+    }
+
+    .back-link:hover {
+      color: #ffffff;
+      text-decoration: underline;
+    }
+
+    .status-box {
+      display: none;
+      margin-top: 20px;
+      padding: 18px 20px;
+      border-radius: 12px;
+      line-height: 1.65;
+      font-size: 0.95rem;
+    }
+
+    .status-box.visible {
+      display: block;
+    }
+
+    .status-box.error {
+      background: rgba(239, 68, 68, 0.16);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      color: #fee2e2;
+    }
+
+    .status-box.success {
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #d1fae5;
+    }
+
+    .status-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      margin: 0 0 8px;
+      color: #ffffff;
+    }
+
+    .status-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .btn-secondary {
+      padding: 10px 16px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    @media (max-width: 640px) {
+      .top-nav {
+        padding: 12px 16px;
+      }
+
+      .reg-shell {
+        margin-top: 20px;
+        padding: 22px 16px;
+      }
+
+      .reg-shell h1 {
+        font-size: 1.52rem;
+      }
+
+      .field-grid-2 {
+        grid-template-columns: 1fr;
+      }
+
+      .reg-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .reg-submit {
+        width: 100%;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <nav class="top-nav">
+    <a href="https://www.linkedin.com/company/culturecodecommunity/" target="_blank" rel="noopener" class="nav-brand">
+      <img src="assets/culturecode-logo-dark.jpg" alt="CultureCode Logo" class="nav-logo-img" />
+    </a>
+    <a href="/lms" class="nav-lms-link">Cổng học tập LMS →</a>
+  </nav>
+
+  <main class="reg-shell">
+    <div class="badge-session">
+      <span>✨ CHẶNG 1 • ONLINE – KHỞI ĐỘNG VỚI HẠNH PHÚC</span>
+    </div>
+
+    <h1>Đăng ký Phiên Trực Tuyến: Khởi động với hạnh phúc</h1>
+
+    <p class="intro-desc">
+      Bước đầu tiên trong hành trình <strong>Delivering Happiness Movement (DHM)</strong> từ CultureCode Community — giúp bạn làm quen với nền tảng Khoa học Hạnh phúc và định vị <strong>Giá Trị Cốt Lõi Cá Nhân (Me Values)</strong> trước khi bước vào các hoạt động thực hành tiếp theo.
+    </p>
+
+    <div class="info-card-box">
+      <strong style="color: var(--warm-yellow, #f59e0b); font-size: 0.98rem;">📌 Thông tin phiên học &amp; Kích hoạt LMS:</strong>
+      <ul>
+        <li><strong>Hình thức &amp; Lịch tham dự:</strong> Phiên trực tuyến qua <strong>Zoom</strong>. Thời gian chi tiết và đường dẫn phòng học Zoom sẽ được CultureCode Team gửi tới bạn qua Email / Zalo trước khi chương trình diễn ra.</li>
+        <li><strong>Tài khoản LMS cơ bản (Chặng 1):</strong> Ngay sau khi gửi biểu mẫu, hệ thống sẽ khởi tạo tài khoản LMS cơ bản mở khóa <strong>Chặng 1 — Khởi động với hạnh phúc</strong> và gửi <strong>email kích hoạt 1-chạm</strong> về hộp thư của bạn.</li>
+        <li><strong>Chuẩn bị trước phiên:</strong> Bạn có thể đăng nhập LMS qua email kích hoạt để xem video mở đầu và hoàn tất bài định vị Giá Trị Cốt Lõi Cá Nhân trước giờ G.</li>
+      </ul>
+    </div>
+
+    <form id="onlineKickoffForm" class="reg-form" novalidate>
+      <label class="field-label" for="fullNameInput">
+        <span>Họ và tên <span class="req">*</span></span>
+        <input type="text" id="fullNameInput" name="fullName" autocomplete="name" maxlength="160" required placeholder="Ví dụ: Nguyễn Văn An" />
+      </label>
+
+      <div class="field-grid-2">
+        <label class="field-label" for="emailInput">
+          <span>Email (nhận link kích hoạt LMS) <span class="req">*</span></span>
+          <input type="email" id="emailInput" name="email" autocomplete="email" inputmode="email" maxlength="160" required placeholder="name@company.com" />
+        </label>
+
+        <label class="field-label" for="phoneInput">
+          <span>Số điện thoại / Zalo <span class="req">*</span></span>
+          <input type="tel" id="phoneInput" name="phone" autocomplete="tel" inputmode="tel" maxlength="20" required placeholder="Ví dụ: 0912345678" />
+        </label>
+      </div>
+
+      <div class="field-grid-2">
+        <label class="field-label" for="companyInput">
+          <span>Công ty / Tổ chức (tùy chọn)</span>
+          <input type="text" id="companyInput" name="company" autocomplete="organization" maxlength="160" placeholder="Tên doanh nghiệp hoặc tổ chức..." />
+        </label>
+
+        <label class="field-label" for="jobTitleInput">
+          <span>Chức danh / Vị trí (tùy chọn)</span>
+          <input type="text" id="jobTitleInput" name="jobTitle" autocomplete="organization-title" maxlength="160" placeholder="Ví dụ: Quản lý, Chuyên viên..." />
+        </label>
+      </div>
+
+      <label class="consent-row" for="consentInput">
+        <input type="checkbox" id="consentInput" name="consent" required />
+        <span>
+          Tôi đồng ý cung cấp thông tin trên để CultureCode khởi tạo tài khoản LMS cơ bản (Chặng 1) và gửi email kích hoạt cùng thông báo lịch Zoom theo quy định bảo vệ dữ liệu cá nhân (Nghị định 13/2023/NĐ-CP). <strong style="color:#f87171;">*</strong>
+        </span>
+      </label>
+
+      <div class="reg-actions">
+        <button type="submit" id="submitBtn" class="reg-submit">Đăng ký &amp; Nhận email kích hoạt LMS</button>
+        <a href="/" class="back-link">← Quay về trang chủ Delivering Happiness</a>
+      </div>
+    </form>
+
+    <div id="onlineError" class="status-box error" role="alert" aria-live="polite"></div>
+    <div id="onlineStatus" class="status-box success" role="status" aria-live="polite"></div>
+  </main>
+
+  <script>
+    (function () {
+      const form = document.getElementById('onlineKickoffForm');
+      const fullNameInput = document.getElementById('fullNameInput');
+      const emailInput = document.getElementById('emailInput');
+      const phoneInput = document.getElementById('phoneInput');
+      const companyInput = document.getElementById('companyInput');
+      const jobTitleInput = document.getElementById('jobTitleInput');
+      const consentInput = document.getElementById('consentInput');
+      const submitBtn = document.getElementById('submitBtn');
+      const errorBox = document.getElementById('onlineError');
+      const statusBox = document.getElementById('onlineStatus');
+
+      const DEFAULT_BTN_TEXT = 'Đăng ký & Nhận email kích hoạt LMS';
+      let currentInterestUuid = '';
+      let lastKeySignature = '';
+      let cooldownTimer = null;
+
+      function generateUuid() {
+        if (window.crypto && typeof window.crypto.randomUUID === 'function') {
+          return window.crypto.randomUUID();
+        }
+        if (window.crypto && typeof window.crypto.getRandomValues === 'function') {
+          const arr = new Uint8Array(16);
+          window.crypto.getRandomValues(arr);
+          arr[6] = (arr[6] & 0x0f) | 0x40;
+          arr[8] = (arr[8] & 0x3f) | 0x80;
+          const hex = Array.from(arr).map(b => b.toString(16).padStart(2, '0')).join('');
+          return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
+        }
+        return '';
+      }
+
+      function normalizePhone(raw) {
+        let digits = String(raw || '').replace(/\D/g, '');
+        if (digits.startsWith('0084') && digits.length > 6) digits = '0' + digits.slice(4);
+        else if (digits.startsWith('84') && digits.length > 6) digits = '0' + digits.slice(2);
+        if (digits.length === 9 && /^[35789]/.test(digits)) digits = '0' + digits;
+        return digits;
+      }
+
+      function escapeHtml(text) {
+        const div = document.createElement('div');
+        div.textContent = String(text || '');
+        return div.innerHTML;
+      }
+
+      function showError(msg) {
+        if (statusBox) {
+          statusBox.classList.remove('visible');
+          statusBox.innerHTML = '';
+        }
+        if (errorBox) {
+          errorBox.innerHTML = `<strong>⚠️ Chưa hoàn tất đăng ký:</strong> ${escapeHtml(msg)}`;
+          errorBox.classList.add('visible');
+        }
+      }
+
+      function clearFeedback() {
+        if (errorBox) {
+          errorBox.classList.remove('visible');
+          errorBox.innerHTML = '';
+        }
+        if (statusBox) {
+          statusBox.classList.remove('visible');
+          statusBox.innerHTML = '';
+        }
+      }
+
+      function startCooldown(seconds) {
+        if (cooldownTimer) clearInterval(cooldownTimer);
+        let remaining = Math.max(1, Number(seconds) || 60);
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = `Đã gửi email kích hoạt (${remaining}s)`;
+        }
+        cooldownTimer = setInterval(() => {
+          remaining -= 1;
+          if (remaining <= 0) {
+            clearInterval(cooldownTimer);
+            cooldownTimer = null;
+            if (submitBtn) {
+              submitBtn.disabled = false;
+              submitBtn.textContent = DEFAULT_BTN_TEXT;
+            }
+          } else if (submitBtn) {
+            submitBtn.textContent = `Đã gửi email kích hoạt (${remaining}s)`;
+          }
+        }, 1000);
+      }
+
+      function renderSuccess(data, rawEmail) {
+        if (errorBox) {
+          errorBox.classList.remove('visible');
+          errorBox.innerHTML = '';
+        }
+        const masked = (data && data.email_masked) || rawEmail;
+        if (statusBox) {
+          statusBox.innerHTML = `
+            <div class="status-title">🎉 Đăng ký thành công! Tài khoản LMS cơ bản đã sẵn sàng</div>
+            <div>• Hệ thống đã khởi tạo quyền học tập <strong>Chặng 1 — Khởi động với hạnh phúc</strong> cho email <strong>${escapeHtml(masked)}</strong>.</div>
+            <div>• Email chứa nút kích hoạt 1-chạm đã được gửi đi. Vui lòng kiểm tra hộp thư (kể cả mục <strong>Spam / Quảng cáo</strong>) và bấm nút kích hoạt để vào học ngay.</div>
+            <div>• <strong>Lịch &amp; Link Zoom:</strong> Thời gian cụ thể và đường dẫn phòng học Zoom sẽ được gửi trước khi chương trình diễn ra.</div>
+            <div class="status-actions">
+              <a href="/lms" class="btn-secondary">Mở Cổng học tập LMS →</a>
+              <button type="button" id="btnResetOnlineForm" class="btn-secondary">Đăng ký học viên khác</button>
+            </div>
+          `;
+          statusBox.classList.add('visible');
+          const resetBtn = document.getElementById('btnResetOnlineForm');
+          if (resetBtn) {
+            resetBtn.addEventListener('click', () => {
+              if (cooldownTimer) {
+                clearInterval(cooldownTimer);
+                cooldownTimer = null;
+              }
+              if (form) form.reset();
+              currentInterestUuid = '';
+              lastKeySignature = '';
+              clearFeedback();
+              if (submitBtn) {
+                submitBtn.disabled = false;
+                submitBtn.textContent = DEFAULT_BTN_TEXT;
+              }
+              if (fullNameInput) fullNameInput.focus();
+            });
+          }
+        }
+      }
+
+      if (form) {
+        form.addEventListener('submit', async (event) => {
+          event.preventDefault();
+          clearFeedback();
+
+          const fullName = String(fullNameInput ? fullNameInput.value : '').trim();
+          const email = String(emailInput ? emailInput.value : '').trim().toLowerCase();
+          const phone = normalizePhone(phoneInput ? phoneInput.value : '');
+          const company = String(companyInput ? companyInput.value : '').trim();
+          const jobTitle = String(jobTitleInput ? jobTitleInput.value : '').trim();
+          const consent = Boolean(consentInput && consentInput.checked);
+
+          if (!fullName) {
+            showError('Vui lòng nhập Họ và tên của bạn.');
+            if (fullNameInput) fullNameInput.focus();
+            return;
+          }
+          if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            showError('Vui lòng nhập địa chỉ Email hợp lệ để nhận liên kết kích hoạt.');
+            if (emailInput) emailInput.focus();
+            return;
+          }
+          if (!/^0\d{9}$/.test(phone)) {
+            showError('Vui lòng nhập đúng 10 số điện thoại liên hệ (ví dụ: 0912345678).');
+            if (phoneInput) phoneInput.focus();
+            return;
+          }
+          if (!consent) {
+            showError('Vui lòng đánh dấu đồng ý cung cấp thông tin trước khi gửi.');
+            if (consentInput) consentInput.focus();
+            return;
+          }
+
+          const signature = `${email}|${fullName}|${phone}`;
+          if (!currentInterestUuid || lastKeySignature !== signature) {
+            currentInterestUuid = generateUuid();
+            lastKeySignature = signature;
+          }
+
+          if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.textContent = '⏳ Đang tạo tài khoản LMS & gửi email...';
+          }
+
+          try {
+            const resp = await fetch('/api/online-kickoff/register', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                full_name: fullName,
+                email,
+                phone,
+                company,
+                job_title: jobTitle,
+                consent: true,
+                ...(currentInterestUuid ? { interest_uuid: currentInterestUuid } : {}),
+                source: 'register_DHM_online'
+              })
+            });
+
+            let data = null;
+            try {
+              data = await resp.json();
+            } catch {
+              data = null;
+            }
+
+            if (resp.ok && data && data.success === true) {
+              renderSuccess(data, email);
+              startCooldown(60);
+              return;
+            }
+
+            if (resp.status === 429 && data && data.retry_after_seconds) {
+              showError(data.message || `Vui lòng chờ ${data.retry_after_seconds} giây trước khi gửi lại.`);
+              startCooldown(data.retry_after_seconds);
+              return;
+            }
+
+            showError((data && data.message) || 'Máy chủ chưa xác nhận được đăng ký. Vui lòng thử lại sau giây lát.');
+            if (submitBtn) {
+              submitBtn.disabled = false;
+              submitBtn.textContent = DEFAULT_BTN_TEXT;
+            }
+          } catch {
+            showError('Kết nối mạng bị gián đoạn. Thông tin của bạn vẫn được giữ nguyên — vui lòng bấm gửi lại.');
+            if (submitBtn) {
+              submitBtn.disabled = false;
+              submitBtn.textContent = DEFAULT_BTN_TEXT;
+            }
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+
+</html>

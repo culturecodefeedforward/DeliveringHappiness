@@ -4,6 +4,7 @@ const { createClient } = require('./supabase_client');
 
 const ROUTE_METHODS = Object.freeze({
     '/api/leads': 'POST',
+    '/api/online-kickoff/register': 'POST',
     '/api/assessment/attempts': 'POST',
     '/api/assessment/personal-values': 'POST',
     '/api/hub/survey-completion': 'POST',
@@ -46,6 +47,50 @@ function requiredEnv(env, name) {
     return value.trim();
 }
 
+function createGasOnlineKickoffEmailAdapter(gasUrl, timeoutMs = 6000, fetchImpl = fetch) {
+    let parsedUrl;
+    try {
+        parsedUrl = new URL(String(gasUrl || '').trim());
+    } catch {
+        throw new Error('INVALID_ONLINE_KICKOFF_GAS_URL');
+    }
+    if (parsedUrl.protocol !== 'https:') {
+        throw new Error('INVALID_ONLINE_KICKOFF_GAS_URL');
+    }
+    return {
+        async sendActivationEmail(payload) {
+            const controller = new AbortController();
+            const timer = setTimeout(() => controller.abort(), timeoutMs);
+            try {
+                const response = await fetchImpl(parsedUrl.toString(), {
+                    method: 'POST',
+                    redirect: 'follow',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        action: 'online_kickoff_activation',
+                        ...(payload || {})
+                    }),
+                    signal: controller.signal
+                });
+                const text = await response.text();
+                let data = null;
+                if (text) {
+                    try { data = JSON.parse(text); } catch { data = null; }
+                }
+                if (response.ok && data && data.success === true) {
+                    return { success: true, duplicate: Boolean(data.duplicate), email_sent: data.email_sent !== false };
+                }
+                return { success: false, error: (data && data.error) || `GAS_EMAIL_HTTP_${response.status}` };
+            } finally {
+                clearTimeout(timer);
+            }
+        }
+    };
+}
+
 function createProductionServer(env = process.env) {
     const supabaseUrl = requiredEnv(env, 'SUPABASE_URL');
     let parsedSupabaseUrl;
@@ -72,6 +117,17 @@ function createProductionServer(env = process.env) {
         throw new Error('API_CONFIGURATION_UNAVAILABLE');
     }
 
+    const onlineKickoffGasUrl = String(env.ONLINE_KICKOFF_GAS_URL || env.LEADS_SHEETS_MIRROR_URL || env.DHM8_APPS_SCRIPT_URL || '').trim();
+    const onlineKickoffRedirectTo = String(env.ONLINE_KICKOFF_REDIRECT_TO || trialAuthRedirectTo || 'https://delivering-happiness.vercel.app/lms').trim();
+    let onlineKickoffEmailAdapter = null;
+    if (onlineKickoffGasUrl) {
+        try {
+            onlineKickoffEmailAdapter = createGasOnlineKickoffEmailAdapter(onlineKickoffGasUrl, 6000);
+        } catch {
+            onlineKickoffEmailAdapter = null;
+        }
+    }
+
     const db = createClient(supabaseUrl, anonKey, { serviceRoleKey });
     const config = {
         SEPAY_WEBHOOK_TOKEN: '',
@@ -81,6 +137,8 @@ function createProductionServer(env = process.env) {
         enableQuizAnalytics: false,
         enableTrialAuth,
         trialAuthRedirectTo,
+        onlineKickoffRedirectTo,
+        onlineKickoffEmailAdapter,
         adminEmailAllowlist: String(env.ADMIN_EMAIL_ALLOWLIST || '')
             .split(',').map(email => email.trim().toLowerCase()).filter(Boolean)
     };
@@ -240,6 +298,7 @@ function createVercelHandler(expectedPath, options = {}) {
 
 module.exports = {
     ROUTE_METHODS,
+    createGasOnlineKickoffEmailAdapter,
     createProductionServer,
     createVercelHandler
 };

@@ -910,6 +910,9 @@ function doPost(e) {
     if (body.action === 'blooming_funnel_optin' || String(body.type || '').toUpperCase() === 'BLOOMING_ON_INTEREST') {
       return handleBloomingFunnelOptin_(body);
     }
+    if (body.action === 'online_kickoff_activation') {
+      return handleOnlineKickoffActivation_(body);
+    }
 
     if (String(body.type || '').toUpperCase().indexOf('INTEREST') !== -1) {
       return handleInterestLead_(body, detectLaneKeyFromPayload_(body));
@@ -6140,6 +6143,157 @@ function handleBloomingFunnelOptin_(body) {
     return jsonOut({ success: false, error: 'BLOOMING_FUNNEL_ERROR', message: err.toString() });
   } finally {
     if (hasLock) { try { lock.releaseLock(); } catch (e2) {} }
+  }
+}
+
+function ensureOnlineKickoffSheet_(ss) {
+  var sheetName = 'DHM_Online_Kickoff';
+  var sheet = ss.getSheetByName(sheetName);
+  if (!sheet) {
+    sheet = ss.insertSheet(sheetName);
+    sheet.appendRow([
+      'Thời gian (GMT+7)',
+      'Interest UUID',
+      'Họ và tên',
+      'Email',
+      'Số điện thoại',
+      'Công ty / Tổ chức',
+      'Chức danh',
+      'Quyền LMS',
+      'Trạng thái Email'
+    ]);
+    sheet.setFrozenRows(1);
+    sheet.getRange(1, 1, 1, 9).setFontWeight('bold').setBackground('#1f2937').setFontColor('#ffffff');
+  }
+  return sheet;
+}
+
+function handleOnlineKickoffActivation_(body) {
+  var payload = body || {};
+  var interestUuid = String(payload.interestUuid || '').trim();
+  var fullName = String(payload.fullName || 'Học viên').trim();
+  var email = String(payload.email || '').trim().toLowerCase();
+  var phone = String(payload.phone || '').trim();
+  var company = String(payload.company || '').trim();
+  var jobTitle = String(payload.jobTitle || '').trim();
+  var activationUrl = String(payload.activationUrl || '').trim();
+  var lmsCohort = String(payload.lmsCohort || 'DHM_TRIAL_STAGE1').trim();
+
+  if (!email || email.indexOf('@') === -1) {
+    return jsonOut({ success: false, error: 'INVALID_EMAIL' });
+  }
+  if (!activationUrl || !/^https?:\/\//i.test(activationUrl)) {
+    return jsonOut({ success: false, error: 'INVALID_ACTIVATION_URL' });
+  }
+
+  var props = getScriptProperties_();
+  var testMode = props.getProperty('TEST_MODE') === 'true';
+  var allowlistStr = props.getProperty('RECIPIENT_ALLOWLIST') || '';
+  var allowlist = allowlistStr.split(',').map(function(e) { return e.trim(); }).filter(Boolean);
+  var toAddress = testMode ? allowlist.join(',') : email;
+
+  if (!toAddress) {
+    return jsonOut({ success: false, error: 'TEST_MODE_EMPTY_ALLOWLIST' });
+  }
+  if (typeof getRemainingQuota === 'function' && getRemainingQuota() < 5) {
+    return jsonOut({ success: false, error: 'MAIL_QUOTA_LOW' });
+  }
+
+  var ss = getSpreadsheet();
+  var lock = LockService.getScriptLock();
+  var hasLock = false;
+  var targetRow = -1;
+  var isDuplicate = false;
+  var nowStr = Utilities.formatDate(new Date(), 'Asia/Ho_Chi_Minh', 'yyyy-MM-dd HH:mm:ss');
+
+  try {
+    hasLock = lock.tryLock(10000);
+    var sheet = ensureOnlineKickoffSheet_(ss);
+    var lastRow = sheet.getLastRow();
+    if (interestUuid && lastRow > 1) {
+      var uuids = sheet.getRange(2, 2, lastRow - 1, 2).getValues();
+      var statuses = sheet.getRange(2, 9, lastRow - 1, 1).getValues();
+      for (var i = 0; i < uuids.length; i++) {
+        if (String(uuids[i][0] || '').trim() === interestUuid) {
+          targetRow = i + 2;
+          if (String(statuses[i][0] || '').trim() === 'SENT') {
+            isDuplicate = true;
+          }
+          break;
+        }
+      }
+    }
+
+    if (isDuplicate) {
+      return jsonOut({ success: true, duplicate: true, email_sent: true });
+    }
+
+    if (targetRow === -1) {
+      sheet.appendRow([
+        nowStr,
+        interestUuid || ('OK_' + new Date().getTime()),
+        fullName,
+        email,
+        phone,
+        company,
+        jobTitle,
+        lmsCohort,
+        'SENDING'
+      ]);
+      targetRow = sheet.getLastRow();
+    }
+  } finally {
+    if (hasLock) { try { lock.releaseLock(); } catch (eLock) {} }
+  }
+
+  try {
+    var safeName = escapeHtml_(fullName);
+    var safeUrl = escapeHtml_(activationUrl);
+    var bodyHtml = '' +
+      '<div class="greeting">Thân gửi Anh/Chị ' + safeName + ',</div>' +
+      '<p class="paragraph">Cảm ơn Anh/Chị đã đăng ký tham gia <strong>Phiên Trực Tuyến: Khởi động với hạnh phúc</strong> (Chặng 1 — Delivering Happiness Movement cùng CultureCode).</p>' +
+      '<div class="event-box">' +
+        '<span class="event-badge">Chặng 1 • ONLINE – Khởi động với hạnh phúc</span>' +
+        '<div class="event-title">Tài khoản LMS cơ bản của Anh/Chị đã sẵn sàng</div>' +
+        '<div class="event-detail"><strong>Phạm vi truy cập:</strong> Chặng 1 — Khởi động với hạnh phúc (Hệ thống học tập trực tuyến LMS).</div>' +
+        '<div class="event-detail"><strong>Hình thức &amp; Link Zoom:</strong> Thời gian chi tiết và đường dẫn phòng học Zoom sẽ được CultureCode Team gửi tới Anh/Chị qua email / Zalo trước khi chương trình diễn ra.</div>' +
+      '</div>' +
+      '<p class="paragraph">Để sẵn sàng cho phiên trực tuyến sắp tới, mời Anh/Chị nhấp vào nút bên dưới để kích hoạt tài khoản và trải nghiệm trước phần nội dung mở đầu của Chặng 1 (bao gồm định vị <strong>Giá Trị Cốt Lõi Cá Nhân (Me Values)</strong>):</p>' +
+      '<p style="text-align:center; margin: 26px 0;">' +
+        '<a class="btn" href="' + safeUrl + '" target="_blank" style="background:#d97706; color:#ffffff!important;">KÍCH HOẠT TÀI KHOẢN &amp; VÀO HỌC CHẶNG 1</a>' +
+      '</p>' +
+      '<div class="box warning">' +
+        '<strong>Lưu ý khi mở liên kết:</strong><br>' +
+        '1. Liên kết kích hoạt chỉ sử dụng một lần để đăng nhập nhanh vào LMS.<br>' +
+        '2. Nếu chưa thấy email này ở Hộp thư đến, Anh/Chị vui lòng kiểm tra mục <em>Spam / Quảng cáo</em> hoặc phản hồi lại email để CultureCode Team hỗ trợ.' +
+      '</div>';
+
+    var htmlBody = renderEmailShell_(
+      'Khởi động với hạnh phúc',
+      'Kích hoạt tài khoản LMS Chặng 1 & chuẩn bị cho phiên Online',
+      bodyHtml
+    );
+
+    MailApp.sendEmail({
+      to: toAddress,
+      subject: '[Delivering Happiness] Kích hoạt tài khoản LMS — Phiên Online: Khởi động với hạnh phúc',
+      htmlBody: htmlBody,
+      name: 'CultureCode Team'
+    });
+
+    var sheetAfter = ss.getSheetByName('DHM_Online_Kickoff');
+    if (sheetAfter && targetRow > 1) {
+      sheetAfter.getRange(targetRow, 9).setValue(testMode ? 'SENT_TEST_MODE' : 'SENT');
+    }
+    writeSystemLog(ss, 'INFO', 'Online kickoff activation email sent', interestUuid || email);
+    return jsonOut({ success: true, duplicate: false, email_sent: true });
+  } catch (mailErr) {
+    var sheetErr = ss.getSheetByName('DHM_Online_Kickoff');
+    if (sheetErr && targetRow > 1) {
+      sheetErr.getRange(targetRow, 9).setValue('FAILED: ' + String(mailErr.message || mailErr).slice(0, 100));
+    }
+    writeSystemLog(ss, 'ERROR', 'Online kickoff email failed: ' + (mailErr.message || mailErr), interestUuid || email);
+    return jsonOut({ success: false, error: 'GAS_MAIL_FAILED', message: String(mailErr.message || mailErr) });
   }
 }
 

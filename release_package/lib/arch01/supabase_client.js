@@ -275,6 +275,62 @@ class SupabaseClient {
                         return { data: null, error: data };
                     }
                     return { data: { user: data }, error: null };
+                },
+                generateLink: async ({ type = 'magiclink', email, redirectTo, data: userData = {} }) => {
+                    if (!this.serviceRoleKey) {
+                        throw new Error('CRITICAL_SECURITY_ERROR: Admin Auth API yêu cầu serviceRoleKey. Fail-closed.');
+                    }
+                    const url = `${this.supabaseUrl}/auth/v1/admin/generate_link`;
+                    const payload = {
+                        type,
+                        email
+                    };
+                    if (redirectTo) payload.redirect_to = redirectTo;
+                    if (userData && Object.keys(userData).length > 0) payload.data = userData;
+                    const res = await fetch(url, {
+                        method: 'POST',
+                        headers: {
+                            'apikey': this.serviceRoleKey,
+                            'Authorization': `Bearer ${this.serviceRoleKey}`,
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify(payload)
+                    });
+                    const responseText = await res.text();
+                    let parsed = null;
+                    if (responseText) {
+                        try { parsed = JSON.parse(responseText); } catch { parsed = { message: responseText }; }
+                    }
+                    if (!res.ok) {
+                        return { data: null, error: parsed || { message: 'ADMIN_GENERATE_LINK_FAILED' } };
+                    }
+                    const user = parsed && (parsed.user || (parsed.id ? parsed : null));
+                    const actionLink = parsed && (parsed.action_link || (parsed.properties && parsed.properties.action_link)) || '';
+                    return { data: { user, action_link: actionLink, raw: parsed }, error: null };
+                },
+                updateUserById: async (userId, updates = {}) => {
+                    if (!this.serviceRoleKey) {
+                        throw new Error('CRITICAL_SECURITY_ERROR: Admin Auth API yêu cầu serviceRoleKey. Fail-closed.');
+                    }
+                    const url = `${this.supabaseUrl}/auth/v1/admin/users/${encodeURIComponent(String(userId || ''))}`;
+                    const res = await fetch(url, {
+                        method: 'PUT',
+                        headers: {
+                            'apikey': this.serviceRoleKey,
+                            'Authorization': `Bearer ${this.serviceRoleKey}`,
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify(updates || {})
+                    });
+                    const responseText = await res.text();
+                    let parsed = null;
+                    if (responseText) {
+                        try { parsed = JSON.parse(responseText); } catch { parsed = { message: responseText }; }
+                    }
+                    if (!res.ok) {
+                        return { data: null, error: parsed || { message: 'ADMIN_UPDATE_USER_FAILED' } };
+                    }
+                    return { data: { user: parsed }, error: null };
                 }
             }
         };
