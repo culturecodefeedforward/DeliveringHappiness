@@ -38,6 +38,7 @@ var DHM8_REGISTRATION_CAP = 32;
 var DHM9_REGISTRATION_CAP = 40;
 var DHM10_REGISTRATION_CAP = 35;
 var DHM11_REGISTRATION_CAP = 35;
+var DHM11_FORCE_CLOSED = true;
 var DEFAULT_INTEREST_URL = 'https://delivering-happiness.vercel.app/interest.html';
 var DEFAULT_DH9_INTEREST_URL = 'https://delivering-happiness.vercel.app/interest_dh9.html';
 var DEFAULT_DH10_INTEREST_URL = 'https://delivering-happiness.vercel.app/interest_dh10.html';
@@ -229,7 +230,7 @@ function getLaneConfig_(laneKey) {
       outboxSheetName: '',
       inboxSheetName: '',
       interestSheetName: 'Next DHM Interest',
-      interestUrl: (props.getProperty('NEXT_DHM_INTEREST_URL') || 'https://delivering-happiness.vercel.app/next_dhm.html').trim(),
+      interestUrl: (props.getProperty('NEXT_DHM_INTEREST_URL') || 'https://culturecode-feedforward.vercel.app/next_dhm.html').trim(),
       publicRegisterUrl: '',
       titleShort: 'Next DHM',
       classLabel: 'Delivering Happiness Masterclass (Next DHM)',
@@ -245,11 +246,15 @@ function getLaneConfig_(laneKey) {
   }
 
   if (resolvedLane === 'dh11') {
+    var dh11CapRaw = parseInt(props.getProperty('DH11_REGISTRATION_CAP'), 10);
+    var dh11ForceClosedProp = String(props.getProperty('DH11_REGISTRATION_CLOSED') || '').trim().toLowerCase();
+    var dh11ForceClosed = dh11ForceClosedProp === 'false' ? false : DHM11_FORCE_CLOSED;
     return {
       laneKey: 'dh11',
       paymentPrefix: 'DHM11',
       paymentPrefixes: ['DHM11', 'DH11'],
-      registrationCap: parseInt(props.getProperty('DH11_REGISTRATION_CAP'), 10) || DHM11_REGISTRATION_CAP,
+      registrationCap: isNaN(dh11CapRaw) ? DHM11_REGISTRATION_CAP : dh11CapRaw,
+      forceClosed: dh11ForceClosed,
       dataSheetName: 'DHM11_Data',
       paymentsSheetName: 'DHM11_Payments',
       outboxSheetName: 'DHM11_Email_Outbox',
@@ -262,7 +267,7 @@ function getLaneConfig_(laneKey) {
       cityLabel: 'Hà Nội',
       scheduleLabel: 'Chủ Nhật, 17/01/2027 (08:00 – 17:00, đón tiếp từ 07:30)',
       onlineSessionLabel: 'Phiên Online khởi động Chặng 1: Diễn ra trước đó (thời gian cụ thể sẽ xác nhận sau)',
-      venueLabel: 'Cơ sở Apollo English, Số 181 - 183 - 185 Phố Huế, Phường Phố Huế, Quận Hai Bà Trưng, Hà Nội',
+      venueLabel: 'Cơ sở Apollo English, Số 181 - 183 - 185 Phố Huế, Phường Hai Bà Trưng, TP. Hà Nội (địa chỉ cũ: Phường Phố Huế, Quận Hai Bà Trưng, Hà Nội)',
       zaloGroupUrl: (props.getProperty('DH11_ZALO_GROUP_URL') || DEFAULT_DH11_ZALO_GROUP_URL).trim(),
       defaultEventId: 'DHM11_REG_2027_OFFLINE_HN',
       defaultInterestEventId: 'DHM11_INTEREST',
@@ -1205,7 +1210,7 @@ function getRegistrationAvailability_(laneKey) {
   var sheet = ss.getSheetByName(lane.dataSheetName);
   var dataRowCount = getDhm8RegistrationDataRowCount_(sheet);
   var paidCount = getRegistrationPaidCount_(sheet);
-  var isOpen = paidCount < lane.registrationCap;
+  var isOpen = !lane.forceClosed && paidCount < lane.registrationCap;
   return {
     success: true,
     state: isOpen ? 'OPEN' : 'REGISTRATION_CLOSED',
@@ -1455,7 +1460,7 @@ function handleRegistration(data, laneKey) {
 
       var dataRowCount = getDhm8RegistrationDataRowCount_(sheet);
       var paidCount = getRegistrationPaidCount_(sheet);
-      if (paidCount >= lane.registrationCap) {
+      if (lane.forceClosed || paidCount >= lane.registrationCap) {
         return jsonOut(buildRegistrationClosedPayload_(paidCount, lane.laneKey, dataRowCount));
       }
       sheet.appendRow([
@@ -2483,7 +2488,7 @@ function renderEmailShell_(title, preheader, bodyHtml) {
     '</style></head><body>' +
     '<div class="container">' +
       '<div class="header">' +
-        '<img src="https://delivering-happiness.vercel.app/assets/culturecode-logo-dark.jpg" alt="CultureCode Logo" width="120" style="width: 120px !important; max-width: 120px !important; height: auto !important; display: block; margin: 0 auto; border-radius: 8px;" />' +
+        '<img src="https://culturecode-feedforward.vercel.app/assets/culturecode-logo-dark.jpg" alt="CultureCode Logo" width="120" style="width: 120px !important; max-width: 120px !important; height: auto !important; display: block; margin: 0 auto; border-radius: 8px;" />' +
         '<h1>' + escapeHtml_(title) + '</h1>' +
         '<p>' + escapeHtml_(preheader) + '</p>' +
       '</div>' +
@@ -2499,7 +2504,7 @@ function renderEmailShell_(title, preheader, bodyHtml) {
             '</p>' +
           '</td>' +
           '<td class="footer-right" style="text-align: right; vertical-align: top; width: 100px;">' +
-            '<img src="https://delivering-happiness.vercel.app/assets/culturecode-logo-light.jpg" alt="CultureCode Logo" width="90" style="width: 90px !important; max-width: 90px !important; height: auto !important; display: block; margin-left: auto; border-radius: 4px;" class="footer-logo" />' +
+            '<img src="https://culturecode-feedforward.vercel.app/assets/culturecode-logo-light.jpg" alt="CultureCode Logo" width="90" style="width: 90px !important; max-width: 90px !important; height: auto !important; display: block; margin-left: auto; border-radius: 4px;" class="footer-logo" />' +
           '</td>' +
         '</tr></table>' +
       '</div>' +
@@ -3843,17 +3848,17 @@ var AUTH_GATE_CONFIG = {
     "GTCL": {
       id: "GTCL",
       name: "La bàn Giá trị Cốt lõi Cá nhân (Core Values Compass)",
-      url: "https://delivering-happiness.vercel.app/personal-value.html"
+      url: "https://culturecode-feedforward.vercel.app/personal-value.html"
     },
     "LMS_TRIAL": {
       id: "LMS_TRIAL",
       name: "Trải nghiệm Học thử Chặng 1 - Delivering Happiness LMS",
-      url: "https://delivering-happiness.vercel.app/lms/"
+      url: "https://culturecode-feedforward.vercel.app/lms/"
     },
     "ABCDE": {
       id: "ABCDE",
       name: "Thực hành Lạc quan Thông thái (Socratic ABCDE)",
-      url: "https://delivering-happiness.vercel.app/practice-abcde.html"
+      url: "https://culturecode-feedforward.vercel.app/practice-abcde.html"
     }
   }
 };
@@ -5622,7 +5627,7 @@ function handleAdminAddLearner(data) {
           cohort
         ]);
       }
-      activationLink = "https://delivering-happiness.vercel.app/lms/?action=activate_account&token=" + token + "&email=" + encodeURIComponent(email) + "&compound_key=" + encodeURIComponent(compoundKey);
+      activationLink = "https://culturecode-feedforward.vercel.app/lms/?action=activate_account&token=" + token + "&email=" + encodeURIComponent(email) + "&compound_key=" + encodeURIComponent(compoundKey);
       
       try {
         var activationHtml = renderEmailShell_(
@@ -6168,6 +6173,71 @@ function ensureOnlineKickoffSheet_(ss) {
   return sheet;
 }
 
+function sendOnlineKickoffFacultyNotification_(ss, data, interestUuid) {
+  var props = getScriptProperties_();
+  var facultyStr = props.getProperty('FACULTY_EMAILS') || '';
+  var facultyList = facultyStr ? facultyStr.split(',').map(function(e) { return e.trim(); }).filter(Boolean) : [].concat(BTC_EMAILS);
+  if (!facultyList || !facultyList.length) {
+    facultyList = [].concat(BTC_EMAILS);
+  }
+
+  var name = escapeHtml_(data.fullName || '(Chưa nhập tên)');
+  var email = escapeHtml_(data.email || 'Chưa cung cấp');
+  var phone = escapeHtml_(data.phone || 'Chưa cung cấp');
+  var company = escapeHtml_(data.company || 'Chưa cung cấp');
+  var jobTitle = escapeHtml_(data.jobTitle || 'Chưa cung cấp');
+  var lmsCohort = escapeHtml_(data.lmsCohort || 'DHM_TRIAL_STAGE1');
+  var timeStr = Utilities.formatDate(new Date(), 'Asia/Ho_Chi_Minh', 'HH:mm:ss dd/MM/yyyy');
+
+  var subject = '[CultureCode] Thông báo Ban Giảng Huấn: Đăng ký Phiên Online Khởi động với hạnh phúc - ' + (data.fullName || 'Học viên');
+
+  var body =
+    '<div class="greeting">Kính gửi Ban Giảng Huấn &amp; CultureCode Team,</div>' +
+    '<div class="badge-congrats" style="display:inline-block; background-color:#eff6ff; color:#1e40af; border:1px solid #bfdbfe; padding:6px 14px; border-radius:6px; font-size:13px; font-weight:700; margin-bottom:18px; text-transform:uppercase;">' +
+    '✨ Có học viên mới đăng ký Phiên Online: Khởi động với hạnh phúc' +
+    '</div>' +
+    '<div class="event-box" style="background-color:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:20px; margin:20px 0;">' +
+    '<div class="event-title" style="font-size:16px; font-weight:bold; color:#0f766e; margin-bottom:12px;">📋 Thông tin học viên đăng ký:</div>' +
+    '<div class="event-detail"><strong>Họ và tên:</strong> ' + name + '</div>' +
+    '<div class="event-detail"><strong>Email:</strong> ' + email + '</div>' +
+    '<div class="event-detail"><strong>Số điện thoại / Zalo:</strong> ' + phone + '</div>' +
+    '<div class="event-detail"><strong>Công ty / Tổ chức:</strong> ' + company + '</div>' +
+    '<div class="event-detail"><strong>Chức danh:</strong> ' + jobTitle + '</div>' +
+    '<div class="event-detail"><strong>Quyền LMS đã cấp:</strong> ' + lmsCohort + ' (Chặng 1 — Khởi động với hạnh phúc)</div>' +
+    '<div class="event-detail" style="margin-top:8px; font-size:12px; color:#64748b;"><strong>Thời gian ghi nhận:</strong> ' + timeStr + ' | <strong>Mã tham chiếu:</strong> ' + escapeHtml_(interestUuid || '') + '</div>' +
+    '</div>' +
+    '<p class="paragraph" style="font-size:13.5px; color:#64748b; font-style:italic;">Hệ thống đã tự động tạo tài khoản LMS cơ bản (Chặng 1) và gửi email kích hoạt cho học viên. Thông tin cũng đã được lưu tại tab DHM_Online_Kickoff.</p>';
+
+  var fullHtml = renderEmailShell_(
+    'Phiên Online: Khởi động với hạnh phúc — Thông báo Ban Giảng Huấn',
+    'Đăng ký mới: ' + name,
+    body
+  );
+
+  var testMode = props.getProperty('TEST_MODE') === 'true';
+  var allowlistStr = props.getProperty('RECIPIENT_ALLOWLIST') || '';
+  var allowlist = allowlistStr.split(',').map(function(e) { return e.trim(); }).filter(Boolean);
+  var targetTo = facultyList.join(',');
+  var finalSubject = subject;
+  if (testMode) {
+    if (!allowlist.length) {
+      writeSystemLog(ss, 'WARN', 'Skipping Online Kickoff faculty email: TEST_MODE active but RECIPIENT_ALLOWLIST empty');
+      return;
+    }
+    targetTo = allowlist.join(',');
+    finalSubject = '[TEST -> ' + facultyList.join(',') + '] ' + subject;
+  }
+
+  MailApp.sendEmail({
+    to: targetTo,
+    subject: finalSubject,
+    htmlBody: fullHtml,
+    name: 'CultureCode Team'
+  });
+
+  writeSystemLog(ss, 'INFO', 'Online kickoff faculty notification sent', (interestUuid || email) + ' to ' + targetTo);
+}
+
 function handleOnlineKickoffActivation_(body) {
   var payload = body || {};
   var interestUuid = String(payload.interestUuid || '').trim();
@@ -6286,6 +6356,18 @@ function handleOnlineKickoffActivation_(body) {
       sheetAfter.getRange(targetRow, 9).setValue(testMode ? 'SENT_TEST_MODE' : 'SENT');
     }
     writeSystemLog(ss, 'INFO', 'Online kickoff activation email sent', interestUuid || email);
+    try {
+      sendOnlineKickoffFacultyNotification_(ss, {
+        fullName: fullName,
+        email: email,
+        phone: phone,
+        company: company,
+        jobTitle: jobTitle,
+        lmsCohort: lmsCohort
+      }, interestUuid);
+    } catch (facErr) {
+      writeSystemLog(ss, 'WARN', 'Online kickoff faculty email failed: ' + (facErr.message || facErr), interestUuid || email);
+    }
     return jsonOut({ success: true, duplicate: false, email_sent: true });
   } catch (mailErr) {
     var sheetErr = ss.getSheetByName('DHM_Online_Kickoff');

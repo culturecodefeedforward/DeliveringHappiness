@@ -70,6 +70,7 @@ function findExactPaymentCodeMatches(content, registrations) {
 }
 
 const ALLOWED_LEAD_LANES = new Set(['next_dhm', 'vlu_higher_purpose', 'vlu_inhouse_2027', 'online_kickoff']);
+const NEXT_DHM_LEAD_MIRROR_EVENT_TYPE = 'NEXT_DHM_LEAD_MIRROR';
 const VLU_ALLOWED_ANSWER_KEYS = new Set(['me', 'we', 'community', 'actionable', 'consent_accepted', 'model', 'iam']);
 const VLU_IAM_ALLOWED_KEYS = new Set(['interested', 'actionable', 'meaningful']);
 
@@ -267,10 +268,22 @@ async function handleLeadSubmission(db, payload, headers = {}) {
         }
     }
 
+    let outboxId = null;
+    if (requestedLane === 'next_dhm' && (db.from || (db.reporting_outbox && typeof db.reporting_outbox.insert === 'function'))) {
+        try {
+            const outboxEvent = buildNextDhmLeadMirrorOutboxEvent(leadRecord);
+            const outboxError = await insertReportingOutboxEvent(db, outboxEvent);
+            if (!outboxError) outboxId = outboxEvent.id;
+        } catch {
+            outboxId = null;
+        }
+    }
+
     return {
         success: true,
         interest_uuid,
         lane: requestedLane,
+        ...(outboxId ? { outbox_id: outboxId } : {}),
         message: requestedLane === 'vlu_higher_purpose'
             ? 'Đã ghi nhận bài thực hành Higher Purpose thành công'
             : 'Đã tiếp nhận thông tin quan tâm thành công'
@@ -713,6 +726,28 @@ async function insertReportingOutboxEvent(db, event) {
         return result && result.error ? result.error : null;
     }
     throw new Error('HUB_OUTBOX_INSERT_UNAVAILABLE');
+}
+
+function buildNextDhmLeadMirrorOutboxEvent(leadRecord) {
+    return {
+        id: String(leadRecord.id || ''),
+        event_type: NEXT_DHM_LEAD_MIRROR_EVENT_TYPE,
+        target_sheet: 'Next DHM Interest',
+        payload: {
+            type: 'NEXT_DHM_INTEREST',
+            lane: 'next_dhm',
+            event_id: 'NEXT_DHM_INTEREST',
+            interestUuid: String(leadRecord.interest_uuid || ''),
+            fullName: String(leadRecord.full_name || ''),
+            email: String(leadRecord.email || ''),
+            phone: String(leadRecord.phone || ''),
+            company: '',
+            jobTitle: '',
+            note: `[Khóa dự kiến: ${String(leadRecord.expected_cohort || 'DHM11')}] (Đồng bộ 1 chiều từ Supabase)`,
+            source: String(leadRecord.source || 'Web_Next_DHM_Interest')
+        },
+        status: 'PENDING'
+    };
 }
 
 /** Queue a verified GTCL completion for an update to the existing Hub row only. */
@@ -1243,6 +1278,36 @@ function isValidRedirectUrl(rawUrl) {
     return null;
 }
 
+function isActionLinkRedirectSafe(actionLink, expectedRedirectUrl) {
+    let parsedAction;
+    try {
+        parsedAction = new URL(String(actionLink || '').trim());
+    } catch {
+        return false;
+    }
+    if (!expectedRedirectUrl) return false;
+    const expectedIsHttps = expectedRedirectUrl.protocol === 'https:';
+    const normPath = p => String(p || '/').replace(/\/+$/, '') || '/';
+    const isLocalHost = h => ['localhost', '127.0.0.1', '::1'].includes(String(h || '').toLowerCase());
+
+    const embeddedRedirect = parsedAction.searchParams.get('redirect_to');
+    if (embeddedRedirect) {
+        let embUrl;
+        try {
+            embUrl = new URL(embeddedRedirect);
+        } catch {
+            return false;
+        }
+        if (expectedIsHttps && isLocalHost(embUrl.hostname)) return false;
+        return embUrl.origin === expectedRedirectUrl.origin &&
+            normPath(embUrl.pathname) === normPath(expectedRedirectUrl.pathname);
+    }
+
+    if (expectedIsHttps && isLocalHost(parsedAction.hostname)) return false;
+    return parsedAction.origin === expectedRedirectUrl.origin &&
+        normPath(parsedAction.pathname) === normPath(expectedRedirectUrl.pathname);
+}
+
 function isValidClientUuid(rawUuid) {
     return /^(?:[a-f0-9]{32}|[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12})$/.test(String(rawUuid || ''));
 }
@@ -1302,6 +1367,12 @@ async function updateOnlineKickoffLeadSurvey(db, interestUuid, surveyPatch) {
     }
 }
 
+/**
+ * Đăng ký Phiên Trực Tuyến: Khởi động với hạnh phúc (/register_DHM_online)
+ * - Lưu lead vào public.leads (lane = 'online_kickoff')
+ * - Tạo user LMS cơ bản (DHM_TRIAL_STAGE1) + Magic Link 1-chạm qua Supabase Admin API (không qua SMTP giới hạn)
+ * - Gửi email kích hoạt qua emailAdapter (GAS/Gmail) và tuyệt đối không trả link kích hoạt về trình duyệt
+ */
 async function handleOnlineKickoffRegister(db, payload, config) {
     if (!db || (!db.leads && !db.from)) {
         throw new Error('DATABASE_UNAVAILABLE: Kết nối cơ sở dữ liệu chưa sẵn sàng');
@@ -1365,7 +1436,7 @@ async function handleOnlineKickoffRegister(db, payload, config) {
 
     const redirectUrl = isValidRedirectUrl(
         (config && (config.onlineKickoffRedirectTo || config.trialAuthRedirectTo)) ||
-        'https://delivering-happiness.vercel.app/lms'
+        'https://culturecode-feedforward.vercel.app/lms'
     );
     if (!redirectUrl) {
         return { success: false, error: 'ONLINE_KICKOFF_REDIRECT_NOT_ALLOWED', code: 503, message: 'Đường dẫn kích hoạt LMS chưa hợp lệ' };
@@ -1435,6 +1506,14 @@ async function handleOnlineKickoffRegister(db, payload, config) {
     const actionLink = linkResult && linkResult.data && linkResult.data.action_link;
     if (!linkResult || linkResult.error || !authUser || !authUser.id || !actionLink) {
         return { success: false, error: 'LMS_LINK_GENERATION_FAILED', code: 502, message: 'Chưa khởi tạo được liên kết kích hoạt LMS' };
+    }
+    if (!isActionLinkRedirectSafe(actionLink, redirectUrl)) {
+        return {
+            success: false,
+            error: 'LMS_ACTIVATION_REDIRECT_MISMATCH',
+            code: 502,
+            message: 'Liên kết kích hoạt LMS chưa trỏ đúng tên miền chính thức. Hệ thống đã tạm chặn gửi email để đảm bảo an toàn.'
+        };
     }
 
     if (typeof db.auth.admin.updateUserById === 'function') {
@@ -1955,6 +2034,207 @@ async function handleAdminRoster(db, headers, config) {
         };
     });
     return { success: true, rows };
+}
+
+async function handleAdminLeads(db, headers, config, query = {}) {
+    const verified = await verifyAdminAccessToken(db, trialBearerToken(headers), config);
+    if (!verified.success) return verified;
+
+    if (query !== null && query !== undefined && (typeof query !== 'object' || Array.isArray(query))) {
+        return { success: false, error: 'INVALID_ADMIN_LEADS_QUERY', code: 400 };
+    }
+    const rawQuery = query || {};
+    const allowedQueryKeys = new Set(['lane', 'expected_cohort', 'since']);
+    for (const [key, value] of Object.entries(rawQuery)) {
+        if (!allowedQueryKeys.has(key) && String(value == null ? '' : value).trim() !== '') {
+            return { success: false, error: 'INVALID_ADMIN_LEADS_QUERY', code: 400 };
+        }
+        if (Array.isArray(value)) {
+            return { success: false, error: 'INVALID_ADMIN_LEADS_QUERY', code: 400 };
+        }
+    }
+
+    const rawLane = rawQuery.lane == null ? '' : String(rawQuery.lane).trim();
+    if (rawLane !== '' && !ALLOWED_LEAD_LANES.has(rawLane)) {
+        return { success: false, error: 'INVALID_LEAD_LANE', code: 400 };
+    }
+
+    const rawCohort = rawQuery.expected_cohort == null ? '' : String(rawQuery.expected_cohort).trim();
+    if (rawCohort !== '' && !/^[A-Za-z0-9_-]{1,40}$/.test(rawCohort)) {
+        return { success: false, error: 'INVALID_EXPECTED_COHORT', code: 400 };
+    }
+
+    const rawSince = rawQuery.since == null ? '' : String(rawQuery.since).trim();
+    let sinceMs = null;
+    if (rawSince !== '') {
+        const parsedMs = Date.parse(rawSince);
+        if (!/^\d{4}-\d{2}-\d{2}(?:[T\s].*)?$/.test(rawSince) || Number.isNaN(parsedMs)) {
+            return { success: false, error: 'INVALID_SINCE_DATE', code: 400 };
+        }
+        sinceMs = parsedMs;
+    }
+
+    const filters = {};
+    if (rawLane !== '') filters.lane = rawLane;
+    if (rawCohort !== '') filters.expected_cohort = rawCohort;
+
+    const result = await selectAdminRows(
+        db,
+        'leads',
+        'interest_uuid,full_name,email,phone,lane,expected_cohort,source,created_at',
+        filters
+    );
+    if (result.error) {
+        return { success: false, error: 'ADMIN_LEADS_UNAVAILABLE', code: 503 };
+    }
+    if (result.rows.length >= 1000) {
+        return { success: false, error: 'ADMIN_LEADS_LIMIT_EXCEEDED', code: 503 };
+    }
+
+    const normalizedRows = [];
+    for (const row of result.rows) {
+        if (!row || typeof row !== 'object') continue;
+        const createdAt = String(row.created_at || '');
+        const createdMs = Date.parse(createdAt);
+        if (sinceMs !== null && (Number.isNaN(createdMs) || createdMs < sinceMs)) {
+            continue;
+        }
+        normalizedRows.push({
+            interest_uuid: String(row.interest_uuid || ''),
+            full_name: String(row.full_name || ''),
+            email: String(row.email || '').trim().toLowerCase(),
+            phone: String(row.phone || '').trim(),
+            lane: String(row.lane || ''),
+            expected_cohort: String(row.expected_cohort || ''),
+            source: String(row.source || ''),
+            created_at: createdAt,
+            _createdMs: Number.isNaN(createdMs) ? 0 : createdMs
+        });
+    }
+
+    normalizedRows.sort((left, right) => {
+        if (right._createdMs !== left._createdMs) return right._createdMs - left._createdMs;
+        return right.interest_uuid.localeCompare(left.interest_uuid);
+    });
+
+    const rows = normalizedRows.map(({ _createdMs, ...publicRow }) => publicRow);
+    return { success: true, count: rows.length, rows };
+}
+
+async function handleAdminLeadsSyncSheets(db, headers, config, payload = {}, processBatchFn = null) {
+    const verified = await verifyAdminAccessToken(db, trialBearerToken(headers), config);
+    if (!verified.success) return verified;
+
+    if (payload !== null && payload !== undefined && (typeof payload !== 'object' || Array.isArray(payload))) {
+        return { success: false, error: 'INVALID_SYNC_PAYLOAD', code: 400 };
+    }
+    const rawBody = payload || {};
+    const allowedKeys = new Set(['limit', 'backfill_since']);
+    if (Object.keys(rawBody).some(key => !allowedKeys.has(key))) {
+        return { success: false, error: 'INVALID_SYNC_PAYLOAD', code: 400 };
+    }
+
+    let limit = 25;
+    if (rawBody.limit !== undefined && rawBody.limit !== null && rawBody.limit !== '') {
+        const parsedLimit = Number(rawBody.limit);
+        if (!Number.isInteger(parsedLimit) || parsedLimit < 1 || parsedLimit > 50) {
+            return { success: false, error: 'INVALID_SYNC_LIMIT', code: 400 };
+        }
+        limit = parsedLimit;
+    }
+
+    let backfillSinceMs = null;
+    if (rawBody.backfill_since !== undefined && rawBody.backfill_since !== null && String(rawBody.backfill_since).trim() !== '') {
+        const rawSince = String(rawBody.backfill_since).trim();
+        const parsedMs = Date.parse(rawSince);
+        if (!/^\d{4}-\d{2}-\d{2}(?:[T\s].*)?$/.test(rawSince) || Number.isNaN(parsedMs)) {
+            return { success: false, error: 'INVALID_SINCE_DATE', code: 400 };
+        }
+        backfillSinceMs = parsedMs;
+    }
+
+    const adapter = config && config.leadsSheetsMirrorAdapter;
+    if (!adapter || typeof adapter.appendRow !== 'function') {
+        return { success: false, error: 'LEADS_SHEETS_MIRROR_NOT_CONFIGURED', code: 503 };
+    }
+
+    let backfilled = 0;
+    if (backfillSinceMs !== null) {
+        const leadsResult = await selectAdminRows(
+            db,
+            'leads',
+            'id,interest_uuid,full_name,email,phone,lane,expected_cohort,source,created_at',
+            { lane: 'next_dhm' }
+        );
+        if (leadsResult.error) {
+            return { success: false, error: 'ADMIN_LEADS_UNAVAILABLE', code: 503 };
+        }
+        if (leadsResult.rows.length >= 1000) {
+            return { success: false, error: 'ADMIN_LEADS_LIMIT_EXCEEDED', code: 503 };
+        }
+        for (const lead of leadsResult.rows) {
+            if (!lead || !lead.id || !lead.interest_uuid) continue;
+            const createdMs = Date.parse(String(lead.created_at || ''));
+            if (Number.isNaN(createdMs) || createdMs < backfillSinceMs) continue;
+            let existingOutbox = null;
+            try {
+                existingOutbox = await findReportingOutboxById(db, String(lead.id));
+            } catch {
+                return { success: false, error: 'OUTBOX_QUERY_UNAVAILABLE', code: 503 };
+            }
+            if (!existingOutbox) {
+                const insertErr = await insertReportingOutboxEvent(db, buildNextDhmLeadMirrorOutboxEvent(lead));
+                if (!insertErr) {
+                    backfilled += 1;
+                } else if (insertErr.code !== '23505') {
+                    return { success: false, error: 'OUTBOX_QUERY_UNAVAILABLE', code: 503 };
+                }
+            }
+        }
+    }
+
+    let pendingRows = [];
+    if (!db || (!db.from && !Array.isArray(db.reporting_outbox) && (!db.reporting_outbox || typeof db.reporting_outbox.find !== 'function'))) {
+        return { success: false, error: 'OUTBOX_QUERY_UNAVAILABLE', code: 503 };
+    }
+    if (!db.from && db.reporting_outbox && !Array.isArray(db.reporting_outbox) && typeof db.reporting_outbox.find === 'function') {
+        try {
+            const found = await db.reporting_outbox.find({ status: 'PENDING' });
+            pendingRows = (found || []).filter(row => row && row.event_type === NEXT_DHM_LEAD_MIRROR_EVENT_TYPE && row.status === 'PENDING');
+        } catch {
+            return { success: false, error: 'OUTBOX_QUERY_UNAVAILABLE', code: 503 };
+        }
+    } else {
+        const outboxResult = await selectAdminRows(
+            db,
+            'reporting_outbox',
+            'id,event_type,status',
+            { status: 'PENDING', event_type: NEXT_DHM_LEAD_MIRROR_EVENT_TYPE }
+        );
+        if (outboxResult.error) {
+            return { success: false, error: 'OUTBOX_QUERY_UNAVAILABLE', code: 503 };
+        }
+        pendingRows = outboxResult.rows;
+    }
+
+    const batchRunner = processBatchFn || require('./reporting_outbox_worker').processOutboxBatch;
+    const targetRows = pendingRows.slice(0, limit);
+    let scanned = 0;
+    let processed = 0;
+    let failed = 0;
+    const errors = [];
+
+    for (const row of targetRows) {
+        const report = await batchRunner(db, adapter, 1, { onlyId: row.id });
+        scanned += report.scanned || 0;
+        processed += report.processed || 0;
+        failed += report.failed || 0;
+        if (Array.isArray(report.errors) && report.errors.length > 0) {
+            errors.push(...report.errors);
+        }
+    }
+
+    return { success: true, backfilled, scanned, processed, failed, errors };
 }
 
 async function handleAdminAnalyticsSummary(db, headers, config) {
@@ -2801,6 +3081,8 @@ module.exports = {
     handleAdminSession,
     handleAdminLogout,
     handleAdminRoster,
+    handleAdminLeads,
+    handleAdminLeadsSyncSheets,
     handleAdminAnalyticsSummary,
     handleProgressSync,
     handleProgressRestore,

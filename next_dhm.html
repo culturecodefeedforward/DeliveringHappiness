@@ -516,7 +516,7 @@
       <ul>
         <li><strong>Không gian đào tạo chuẩn mực:</strong> Học viên tham gia trực tiếp tại cơ sở đối tác chuẩn mực (Hà Nội: <strong>Apollo English - Phố Huế</strong>; TP.HCM: <strong>Apollo English - Phạm Ngọc Thạch</strong>).</li>
         <li><strong>Quyền lợi ưu tiên:</strong> Khi để lại thông tin quan tâm, CultureCode Team sẽ lưu bạn vào danh sách ưu tiên. Ngay khi khóa học tại khu vực bạn đăng ký mở cổng tuyển sinh, bạn sẽ nhận được thông báo sớm nhất để giữ chỗ chính thức.</li>
-        <li><strong>Trải nghiệm trước Phiên Online Chặng 1:</strong> Trong thời gian chờ lịch khóa mới (như DHM12 tại TP.HCM), bạn có thể <a href="register_DHM_online.html" style="color: #6ee7b7; font-weight: 700; text-decoration: underline;">đăng ký riêng Phiên Trực Tuyến: Khởi động với hạnh phúc →</a> để nhận tài khoản LMS cơ bản (Chặng 1) và email kích hoạt ngay.</li>
+        <li><strong>Trải nghiệm trước Phiên Online Chặng 1:</strong> Trong thời gian chờ lịch khóa mới (tại Hà Nội &amp; TP.HCM), bạn có thể <a href="register_DHM_online.html" style="color: #6ee7b7; font-weight: 700; text-decoration: underline;">đăng ký riêng Phiên Trực Tuyến: Khởi động với hạnh phúc →</a> để nhận tài khoản LMS cơ bản (Chặng 1) và email kích hoạt ngay.</li>
       </ul>
     </div>
 
@@ -545,8 +545,8 @@
             <input type="radio" name="preferredLocation" value="Hà Nội - Apollo English - Phố Huế" checked required />
             <div class="location-card-content">
               <span class="location-card-title">Hà Nội</span>
-              <span class="location-card-venue">Apollo English - Phố Huế (DHM11 — 17/01/2027)</span>
-              <span class="location-status-badge badge-open">🟢 Đang mở đăng ký chính thức</span>
+              <span class="location-card-venue">Apollo English - Phố Huế (Lịch khóa mới sẽ thông báo sau)</span>
+              <span class="location-status-badge badge-pending">Nhận thông tin đợt tới</span>
             </div>
           </label>
 
@@ -555,7 +555,7 @@
             <input type="radio" name="preferredLocation" value="TP.HCM - Apollo English - Phạm Ngọc Thạch" required />
             <div class="location-card-content">
               <span class="location-card-title">TP. Hồ Chí Minh</span>
-              <span class="location-card-venue">Apollo English - Phạm Ngọc Thạch (Dự kiến DHM12)</span>
+              <span class="location-card-venue">Apollo English - Phạm Ngọc Thạch (Dự kiến khóa tiếp theo)</span>
               <span class="location-status-badge badge-pending">Nhận thông tin đợt tới</span>
             </div>
           </label>
@@ -616,8 +616,8 @@
         Chương trình tại khu vực này đã có lịch học chính thức và đang mở cổng đăng ký giữ chỗ:
       </p>
       <div class="modal-details">
-        <div>🗓️ <strong>Thời gian:</strong> <span id="modalEventDate">Chủ Nhật, 17/01/2027 (08:00 – 17:00) • Phiên Online: Xác nhận sau</span></div>
-        <div>📍 <strong>Địa điểm:</strong> <span id="modalVenue">Cơ sở Apollo English, Số 181 - 183 - 185 Phố Huế, Phường Phố Huế, Quận Hai Bà Trưng, Hà Nội</span></div>
+        <div>🗓️ <strong>Thời gian:</strong> <span id="modalEventDate">Sẽ thông báo khi có lịch chính thức</span></div>
+        <div>📍 <strong>Địa điểm:</strong> <span id="modalVenue">Cơ sở Apollo English (Hà Nội / TP.HCM)</span></div>
         <div>⚡ <strong>Số lượng tối đa:</strong> <span id="modalCap">35 học viên (ưu tiên người hoàn tất đăng ký trước)</span></div>
         <div>💰 <strong>Chi phí hậu cần:</strong> <span id="modalFee">250.000đ / học viên</span></div>
       </div>
@@ -632,25 +632,28 @@
   </div>
 
   <script>
+    // ĐƯỜNG DẪN NHÓM ZALO NHẬN THÔNG TIN NEXT DHM (CHỈ HIỂN THỊ SAU KHI GỬI THÀNH CÔNG)
+    const NEXT_DHM_ZALO_INFO_GROUP_URL = 'https://zalo.me/g/7loppdh386fvvj0l6tom';
+
     // CẤU HÌNH CÁC KHÓA ĐANG MỞ / DỰ KIẾN (Dễ dàng mở rộng cho tương lai)
     const ACTIVE_COHORTS_CONFIG = {
       hcm: {
         isOpen: false,
-        cohortName: "Khóa DHM12 tại TP.HCM",
-        eventDate: "Dự kiến Quý 4/2026 (Offline trực tiếp)",
+        cohortName: "Khóa Next DHM tại TP.HCM",
+        eventDate: "Sẽ thông báo khi có lịch chính thức",
         venue: "Cơ sở Apollo English, 58 Phạm Ngọc Thạch, Phường Võ Thị Sáu, Quận 3, TP.HCM",
         fee: "250.000đ / học viên (bao gồm tài liệu, ăn trưa & tiệc nhẹ giải lao — Teabreak)",
         cap: 35,
         registerUrl: "next_dhm.html"
       },
       hn: {
-        isOpen: true,
-        cohortName: "Khóa DHM11 tại Hà Nội",
-        eventDate: "Chủ Nhật, 17/01/2027 (08:00 – 17:00) • Phiên Online: Xác nhận sau",
-        venue: "Cơ sở Apollo English, Số 181 - 183 - 185 Phố Huế, Phường Phố Huế, Quận Hai Bà Trưng, Hà Nội",
+        isOpen: false,
+        cohortName: "Khóa Next DHM tại Hà Nội",
+        eventDate: "Sẽ thông báo khi có lịch chính thức",
+        venue: "Cơ sở Apollo English, Số 181 - 183 - 185 Phố Huế, Phường Hai Bà Trưng, TP. Hà Nội (địa chỉ cũ: Phường Phố Huế, Quận Hai Bà Trưng, Hà Nội)",
         fee: "250.000đ / học viên (bao gồm tài liệu, ăn trưa & tiệc nhẹ giải lao — Teabreak)",
         cap: 35,
-        registerUrl: "register_dhm11.html"
+        registerUrl: "next_dhm.html"
       }
     };
 
@@ -790,7 +793,19 @@
         pendingInterestSubmission = null;
         event.target.reset();
         locationCards.forEach(c => c.classList.remove('selected'));
-        showInterestStatus('✨ <strong>Gửi thông tin thành công!</strong><br/>CultureCode Team đã tiếp nhận thông tin quan tâm của bạn cho các khóa <strong>Delivering Happiness Masterclass tiếp theo</strong>. Chúng tôi sẽ ưu tiên liên hệ và gửi thông báo khi khóa học tại khu vực bạn đăng ký mở cổng tuyển sinh.', false);
+        showInterestStatus(
+          '✨ <strong>Gửi thông tin thành công!</strong><br/>' +
+          'CultureCode Team đã tiếp nhận thông tin quan tâm của bạn cho các khóa <strong>Delivering Happiness Masterclass tiếp theo (Next DHM)</strong>. Chúng tôi sẽ ưu tiên liên hệ và gửi thông báo khi khóa học tại khu vực bạn đăng ký mở lịch mới.<br/>' +
+          '<div style="margin-top:16px; padding:16px; border-radius:12px; background:rgba(0,104,255,0.16); border:1px solid rgba(96,165,250,0.45);">' +
+            '<div style="font-weight:700; color:#bfdbfe; margin-bottom:10px;">📲 Mời bạn tham gia nhóm Zalo nhận thông tin các khóa Next DHM:</div>' +
+            '<a id="nextDhmZaloJoinBtn" href="' + NEXT_DHM_ZALO_INFO_GROUP_URL + '" target="_blank" rel="noopener noreferrer" ' +
+              'style="display:inline-block; padding:12px 20px; border-radius:10px; background:#0068ff; color:#ffffff; font-weight:700; text-decoration:none; margin-bottom:10px;">' +
+              '💬 Tham gia nhóm Zalo nhận thông tin Next DHM →' +
+            '</a>' +
+            '<div style="font-size:0.88rem; color:rgba(255,255,255,0.9); word-break:break-all;">Link nhóm: <a href="' + NEXT_DHM_ZALO_INFO_GROUP_URL + '" target="_blank" rel="noopener noreferrer" style="color:#93c5fd; text-decoration:underline;">' + NEXT_DHM_ZALO_INFO_GROUP_URL + '</a></div>' +
+          '</div>',
+          false
+        );
       } catch (err) {
         showInterestStatus('⚠️ <strong>Chưa xác nhận được thông tin.</strong><br/>Hệ thống chưa xác nhận đã nhận yêu cầu. Thông tin vẫn được giữ trong biểu mẫu; nếu gửi lại cùng nội dung, hệ thống sẽ dùng cùng mã yêu cầu để tránh ghi trùng.', true);
       } finally {

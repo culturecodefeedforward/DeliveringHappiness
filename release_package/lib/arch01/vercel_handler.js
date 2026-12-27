@@ -23,7 +23,9 @@ const ROUTE_METHODS = Object.freeze({
     '/api/admin/login': 'POST',
     '/api/admin/session': 'GET',
     '/api/admin/logout': 'POST',
-    '/api/admin/roster': 'GET'
+    '/api/admin/roster': 'GET',
+    '/api/admin/leads': 'GET',
+    '/api/admin/leads/sync-sheets': 'POST'
 });
 
 const OPTIONAL_ROUTE_FEATURES = Object.freeze({
@@ -47,46 +49,103 @@ function requiredEnv(env, name) {
     return value.trim();
 }
 
-function createGasOnlineKickoffEmailAdapter(gasUrl, timeoutMs = 12000, fetchImpl = fetch) {
+function parseHttpsUrl(rawUrl, invalidErrorCode) {
     let parsedUrl;
     try {
-        parsedUrl = new URL(String(gasUrl || '').trim());
+        parsedUrl = new URL(String(rawUrl || '').trim());
     } catch {
-        throw new Error('INVALID_ONLINE_KICKOFF_GAS_URL');
+        throw new Error(invalidErrorCode);
     }
     if (parsedUrl.protocol !== 'https:') {
-        throw new Error('INVALID_ONLINE_KICKOFF_GAS_URL');
+        throw new Error(invalidErrorCode);
     }
+    return parsedUrl;
+}
+
+async function postJsonToGas(parsedUrl, payload, timeoutMs = 4500, fetchImpl = fetch, fallbackErrorPrefix = 'GAS_HTTP_') {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
+    try {
+        const response = await fetchImpl(parsedUrl.toString(), {
+            method: 'POST',
+            redirect: 'follow',
+            headers: {
+                'Content-Type': 'application/json',
+                'Accept': 'application/json'
+            },
+            body: JSON.stringify(payload || {}),
+            signal: controller.signal
+        });
+        const text = await response.text();
+        let data = null;
+        if (text) {
+            try {
+                data = JSON.parse(text);
+            } catch {
+                data = null;
+            }
+        }
+        return { response, data };
+    } finally {
+        clearTimeout(timer);
+    }
+}
+
+function createGasLeadsMirrorAdapter(gasUrl, timeoutMs = 4500, fetchImpl = fetch) {
+    const parsedUrl = parseHttpsUrl(gasUrl, 'INVALID_GAS_MIRROR_URL');
+
+    return {
+        async appendRow(targetSheet, payload, meta = {}) {
+            const { response, data } = await postJsonToGas(
+                parsedUrl,
+                {
+                    ...(payload || {}),
+                    targetSheet,
+                    idempotencyKey: (meta && meta.idempotencyKey) || (payload && payload.interestUuid) || ''
+                },
+                timeoutMs,
+                fetchImpl
+            );
+            if (response.ok && data && data.success === true) {
+                return {
+                    success: true,
+                    duplicate: Boolean(data.duplicate),
+                    state: String(data.state || 'INTEREST_SAVED')
+                };
+            }
+            return {
+                success: false,
+                error: (data && data.error) || `GAS_MIRROR_HTTP_${response.status}`
+            };
+        }
+    };
+}
+
+function createGasOnlineKickoffEmailAdapter(gasUrl, timeoutMs = 12000, fetchImpl = fetch) {
+    const parsedUrl = parseHttpsUrl(gasUrl, 'INVALID_ONLINE_KICKOFF_GAS_URL');
+
     return {
         async sendActivationEmail(payload) {
-            const controller = new AbortController();
-            const timer = setTimeout(() => controller.abort(), timeoutMs);
-            try {
-                const response = await fetchImpl(parsedUrl.toString(), {
-                    method: 'POST',
-                    redirect: 'follow',
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'Accept': 'application/json'
-                    },
-                    body: JSON.stringify({
-                        action: 'online_kickoff_activation',
-                        ...(payload || {})
-                    }),
-                    signal: controller.signal
-                });
-                const text = await response.text();
-                let data = null;
-                if (text) {
-                    try { data = JSON.parse(text); } catch { data = null; }
-                }
-                if (response.ok && data && data.success === true) {
-                    return { success: true, duplicate: Boolean(data.duplicate), email_sent: data.email_sent !== false };
-                }
-                return { success: false, error: (data && data.error) || `GAS_EMAIL_HTTP_${response.status}` };
-            } finally {
-                clearTimeout(timer);
+            const { response, data } = await postJsonToGas(
+                parsedUrl,
+                {
+                    action: 'online_kickoff_activation',
+                    ...(payload || {})
+                },
+                timeoutMs,
+                fetchImpl
+            );
+            if (response.ok && data && data.success === true) {
+                return {
+                    success: true,
+                    duplicate: Boolean(data.duplicate),
+                    email_sent: data.email_sent !== false
+                };
             }
+            return {
+                success: false,
+                error: (data && data.error) || `GAS_EMAIL_HTTP_${response.status}`
+            };
         }
     };
 }
@@ -117,8 +176,19 @@ function createProductionServer(env = process.env) {
         throw new Error('API_CONFIGURATION_UNAVAILABLE');
     }
 
+    const enableLeadsSheetsMirror = env.ENABLE_LEADS_SHEETS_MIRROR === 'true';
+    const leadsMirrorUrl = String(env.LEADS_SHEETS_MIRROR_URL || env.DHM8_APPS_SCRIPT_URL || '').trim();
+    let leadsSheetsMirrorAdapter = null;
+    if (enableLeadsSheetsMirror && leadsMirrorUrl) {
+        try {
+            leadsSheetsMirrorAdapter = createGasLeadsMirrorAdapter(leadsMirrorUrl, 4500);
+        } catch {
+            leadsSheetsMirrorAdapter = null;
+        }
+    }
+
     const onlineKickoffGasUrl = String(env.ONLINE_KICKOFF_GAS_URL || env.LEADS_SHEETS_MIRROR_URL || env.DHM8_APPS_SCRIPT_URL || '').trim();
-    const onlineKickoffRedirectTo = String(env.ONLINE_KICKOFF_REDIRECT_TO || trialAuthRedirectTo || 'https://delivering-happiness.vercel.app/lms').trim();
+    const onlineKickoffRedirectTo = String(env.ONLINE_KICKOFF_REDIRECT_TO || trialAuthRedirectTo || 'https://culturecode-feedforward.vercel.app/lms').trim();
     let onlineKickoffEmailAdapter = null;
     if (onlineKickoffGasUrl) {
         try {
@@ -139,6 +209,7 @@ function createProductionServer(env = process.env) {
         trialAuthRedirectTo,
         onlineKickoffRedirectTo,
         onlineKickoffEmailAdapter,
+        leadsSheetsMirrorAdapter,
         adminEmailAllowlist: String(env.ADMIN_EMAIL_ALLOWLIST || '')
             .split(',').map(email => email.trim().toLowerCase()).filter(Boolean)
     };
@@ -298,6 +369,7 @@ function createVercelHandler(expectedPath, options = {}) {
 
 module.exports = {
     ROUTE_METHODS,
+    createGasLeadsMirrorAdapter,
     createGasOnlineKickoffEmailAdapter,
     createProductionServer,
     createVercelHandler
