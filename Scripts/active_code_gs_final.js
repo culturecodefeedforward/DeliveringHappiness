@@ -38,7 +38,7 @@ var DHM8_REGISTRATION_CAP = 32;
 var DHM9_REGISTRATION_CAP = 40;
 var DHM10_REGISTRATION_CAP = 35;
 var DHM11_REGISTRATION_CAP = 35;
-var DHM11_FORCE_CLOSED = true;
+var DHM11_FORCE_CLOSED = false;
 var DEFAULT_INTEREST_URL = 'https://delivering-happiness.vercel.app/interest.html';
 var DEFAULT_DH9_INTEREST_URL = 'https://delivering-happiness.vercel.app/interest_dh9.html';
 var DEFAULT_DH10_INTEREST_URL = 'https://delivering-happiness.vercel.app/interest_dh10.html';
@@ -248,7 +248,7 @@ function getLaneConfig_(laneKey) {
   if (resolvedLane === 'dh11') {
     var dh11CapRaw = parseInt(props.getProperty('DH11_REGISTRATION_CAP'), 10);
     var dh11ForceClosedProp = String(props.getProperty('DH11_REGISTRATION_CLOSED') || '').trim().toLowerCase();
-    var dh11ForceClosed = dh11ForceClosedProp === 'false' ? false : DHM11_FORCE_CLOSED;
+    var dh11ForceClosed = dh11ForceClosedProp === 'true' ? true : DHM11_FORCE_CLOSED;
     return {
       laneKey: 'dh11',
       paymentPrefix: 'DHM11',
@@ -266,7 +266,7 @@ function getLaneConfig_(laneKey) {
       classLabel: 'Delivering Happiness Masterclass 11 (DHM11)',
       cityLabel: 'Hà Nội',
       scheduleLabel: 'Chủ Nhật, 17/01/2027 (08:00 – 17:00, đón tiếp từ 07:30)',
-      onlineSessionLabel: 'Phiên Online khởi động Chặng 1: Diễn ra trước đó (thời gian cụ thể sẽ xác nhận sau)',
+      onlineSessionLabel: 'Phiên Online khởi động Chặng 1: Dự kiến Thứ Năm, 14/01/2027 (khung giờ cụ thể sẽ xác nhận qua email)',
       venueLabel: 'Cơ sở Apollo English, Số 181 - 183 - 185 Phố Huế, Phường Hai Bà Trưng, TP. Hà Nội (địa chỉ cũ: Phường Phố Huế, Quận Hai Bà Trưng, Hà Nội)',
       zaloGroupUrl: (props.getProperty('DH11_ZALO_GROUP_URL') || DEFAULT_DH11_ZALO_GROUP_URL).trim(),
       defaultEventId: 'DHM11_REG_2027_OFFLINE_HN',
