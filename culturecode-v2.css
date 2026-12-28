@@ -817,6 +817,12 @@ details[open] > summary .cc-acc-chevron {
   gap: 16px;
 }
 
+.cc-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
 .cc-grid-2 {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1466,7 +1472,8 @@ details[open] > summary .cc-acc-chevron {
   box-shadow: var(--shadow-sm);
 }
 
-.cc-strip-acc > summary {
+.cc-strip-acc > summary,
+.cc-strip-acc-head {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -1508,7 +1515,8 @@ details[open] > summary .cc-acc-chevron {
   box-shadow: var(--shadow-sm);
 }
 
-.cc-timeline-card > summary {
+.cc-timeline-card > summary,
+.cc-timeline-card-head {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -1547,13 +1555,15 @@ details[open] > summary .cc-acc-chevron {
   box-shadow: var(--shadow-sm);
 }
 
-.cc-archive-drawer > summary {
+.cc-archive-drawer > summary,
+.cc-archive-drawer-head {
   display: flex;
   align-items: center;
   gap: 12px;
 }
 
-.cc-archive-drawer > summary strong {
+.cc-archive-drawer > summary strong,
+.cc-archive-drawer-head strong {
   flex: 1;
   font-size: 0.95rem;
   font-weight: 800;
@@ -1650,6 +1660,13 @@ details[open] > summary .cc-acc-chevron {
   font-weight: 600;
   line-height: 1.6;
   color: var(--navy);
+}
+
+.cc-proof-body {
+  margin: 10px 0 0;
+  font-size: 0.89rem;
+  line-height: 1.62;
+  color: var(--ink-soft);
 }
 
 .cc-proof-footer {
@@ -1774,6 +1791,7 @@ details[open] > summary .cc-acc-chevron {
   }
 
   .cc-grid-3,
+  .cc-grid-4,
   .cc-eco-grid,
   .cc-faculty-lead-grid,
   .cc-lab-grid {
@@ -1882,6 +1900,7 @@ details[open] > summary .cc-acc-chevron {
   }
 
   .cc-grid-3,
+  .cc-grid-4,
   .cc-grid-2,
   .cc-eco-grid,
   .cc-faculty-lead-grid,
