@@ -95,12 +95,14 @@ function createMockDb() {
         leads: []
     };
     const generatedLinks = [];
+    const metadataUpdates = [];
     const rpcCalls = [];
     let otpCalls = 0;
 
     const db = {
         _tables: tables,
         _generatedLinks: generatedLinks,
+        _metadataUpdates: metadataUpdates,
         _rpcCalls: rpcCalls,
         get _otpCalls() { return otpCalls; },
         from(table) { return new MockPostgrestQuery(db, table); },
@@ -123,7 +125,8 @@ function createMockDb() {
                         error: null
                     };
                 },
-                async updateUserById() {
+                async updateUserById(userId, updates) {
+                    metadataUpdates.push({ userId, updates });
                     return { data: {}, error: null };
                 }
             }
@@ -217,6 +220,8 @@ async function run() {
             assert.strictEqual(res.data.activationUrl, undefined, 'Không được trả activationUrl về trình duyệt');
             assert.strictEqual(db._otpCalls, 0, 'Không được gọi Supabase signInWithOtp');
             assert.strictEqual(db._generatedLinks.length, 1);
+            assert.strictEqual(db._metadataUpdates.length, 1);
+            assert.strictEqual(db._metadataUpdates[0].updates.email_confirm, undefined, 'Không được gửi email_confirm: true sau generateLink');
             assert.strictEqual(db._rpcCalls.length, 1);
             assert.strictEqual(sentEmails.length, 1);
             assert.strictEqual(db._tables.leads.length, 1);
