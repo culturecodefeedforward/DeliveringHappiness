@@ -7489,7 +7489,7 @@ const initDhmLmsApp = () => {
                     }
                     if (btnRequestTrialText) btnRequestTrialText.textContent = "Đã Gửi Liên Kết";
                     startTrialCooldown(60);
-                } else if (resp.ok && data && data.error === "RATE_LIMIT_EXCEEDED") {
+                } else if (data && data.error === "RATE_LIMIT_EXCEEDED") {
                     const waitSec = data.retry_after_seconds || 60;
                     if (trialStatusMsg) {
                         trialStatusMsg.className = "p-2.5 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-300 text-xs text-left";
@@ -7500,8 +7500,8 @@ const initDhmLmsApp = () => {
                 } else {
                     if (trialStatusMsg) {
                         trialStatusMsg.className = "p-2.5 rounded-xl bg-red-500/15 border border-red-500/30 text-red-300 text-xs";
-                        trialStatusMsg.textContent = resp.ok && data && data.message
-                            ? data.message
+                        trialStatusMsg.textContent = data && typeof data.message === "string" && data.message.trim()
+                            ? data.message.trim()
                             : "Máy chủ chưa xác nhận yêu cầu gửi liên kết. Chưa có quyền học thử; vui lòng thử lại.";
                         trialStatusMsg.classList.remove("hidden");
                     }
