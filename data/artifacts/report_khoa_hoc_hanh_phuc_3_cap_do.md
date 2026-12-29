@@ -6,7 +6,7 @@ Trong bối cảnh quản trị hiện đại, hạnh phúc không còn là mộ
 
 Tại Zappos, triết lý "Delivering Happiness" (Trao gửi hạnh phúc) được cụ thể hóa đến mức họ sẵn sàng chi trả 3.000 đô la để nhân viên mới thôi việc nếu cảm thấy không phù hợp với văn hóa công ty. Điều này khẳng định rằng hạnh phúc là một sự lựa chọn chiến lược và có định hướng. Như Aristotle đã từng nhận định: *"Hạnh phúc phụ thuộc vào chính chúng ta"*. Đối với một doanh nghiệp tỷ đô, hạnh phúc của nhân sự chính là đòn bẩy trực tiếp tạo ra những trải nghiệm "Wow" cho khách hàng, từ đó tối ưu hóa hiệu suất kinh doanh bền vững.
 
-## 2. Mô hình 3 Cấp độ Hạnh phúc (Martin Seligman)
+## 2. Mô hình 3 Cấp độ Hạnh phúc — Martin Seligman
 
 Để xây dựng một tổ chức hạnh phúc, lãnh đạo cần hiểu rõ cấu trúc của niềm vui con người nhằm tránh việc đầu tư dàn trải vào những giá trị ngắn hạn. Dựa trên nghiên cứu của Martin Seligman, hạnh phúc được phân lớp theo ba cấp độ với độ bền vững khác nhau:
 
@@ -37,7 +37,7 @@ Một giá trị cốt lõi đúng nghĩa phải đáp ứng 5 yếu tố:
 4.  **Chỉ dẫn (Guidance):** Nguyên tắc dẫn dắt khi đối mặt với khó khăn.
 5.  **Đạo đức (Ethics):** Sự đúng đắn phù hợp với luân thường đạo lý.
 
-Bài kiểm tra thực sự của giá trị nằm ở **Thời điểm Quyết định Quan trọng (Critical Decision Moment - CBM)**. Ví dụ điển hình từ Intel: Với niềm tin *"Mọi thương vong đều có thể phòng tránh được"*, họ cụ thể hóa giá trị **An toàn (Safety)** bằng hành vi bắt buộc: *"Phải nắm tay vịn khi lên xuống cầu thang"*. Khi niềm tin trở thành hành vi đo lường được, văn hóa mới thực sự "sống". 
+Bài kiểm tra thực sự của giá trị nằm ở **Thời điểm Quyết định Quan trọng (Critical Decision Moment - CDM)**. Ví dụ điển hình từ Intel: Với niềm tin *"Mọi thương vong đều có thể phòng tránh được"*, họ cụ thể hóa giá trị **An toàn (Safety)** bằng hành vi bắt buộc: *"Phải nắm tay vịn khi lên xuống cầu thang"*. Khi niềm tin trở thành hành vi đo lường được, văn hóa mới thực sự "sống". 
 
 Về nhận thức tổ chức, mô hình 7 cấp độ đi từ **Sinh tồn (Survival)** đến **Phụng sự (Service)**. Cần lưu ý rằng đây không phải là thang đo Maslow tuyến tính; một doanh nghiệp đang ở giai đoạn sinh tồn (tập trung lợi nhuận) vẫn có thể thực hành phụng sự xã hội thông qua các hành động tử tế nhỏ nhưng có sức lan tỏa, thay vì đợi đến khi "giàu" mới cho đi.
 

@@ -37,12 +37,12 @@
         },
         {
           "id": "sub-1-quiz",
-          "title": "Cổng Sát Hạch Đầu Vào (Qualifying Gate)",
+          "title": "Cổng Sát Hạch Vượt Chặng (Qualifying Gate)",
           "target": "stage1-mod-quiz",
           "tab": "tab-practice"
         }
       ],
-      "summary": "Mọi hành động con người đều hội tụ về đích đến là Hạnh phúc (Aristotle). Tuy nhiên, não bộ rất nhanh thích nghi với Thú vui ngắn hạn do cơ chế thích nghi khoái lạc (Hedonic Adaptation). Để bền vững, ta cần nâng cấp lên Đam mê (Passion) và Mục đích cao cả (Higher Purpose) khi cống hiến cho điều lớn lao hơn bản thân.",
+      "summary": "Mọi hành động của con người suy cho cùng đều hội tụ về đích đến là Hạnh phúc. Tuy nhiên, não bộ rất nhanh thích nghi với Thú vui ngắn hạn do cơ chế thích nghi khoái lạc (Hedonic Adaptation). Để bền vững, ta cần nâng cấp lên Đam mê (Passion) và Mục đích cao cả (Higher Purpose) khi cống hiến cho điều lớn lao hơn bản thân.",
       "insights": [
         {
           "title": "Cấp độ 1: Thú vui (Pleasure)",
@@ -299,7 +299,7 @@
           "url": "data/artifacts/huong_dan_va_lo_trinh_hoc_dhm.md",
           "icon": "📘",
           "readOnline": true,
-          "desc": "Hướng dẫn chi tiết toàn bộ lộ trình 3 Mini-steps, quy chế Cổng Sát Hạch Đầu Vào (≥80%) và thao tác sử dụng hệ thống học tập LMS."
+          "desc": "Hướng dẫn chi tiết toàn bộ lộ trình 3 Mini-steps, quy chế Cổng Sát Hạch Vượt Chặng (≥80%) và thao tác sử dụng hệ thống học tập LMS."
         },
         {
           "title": "Báo cáo Nghiên cứu: Khoa Học Hạnh Phúc & Dòng Chảy Tổ Chức",
@@ -335,7 +335,7 @@
         },
         {
           "id": "sub-2a-0",
-          "title": "🚀 3 Đòn Bẩy Nơi Làm Việc (Deci & Ryan)",
+          "title": "🚀 3 Đòn Bẩy Nơi Làm Việc — Thuyết Tự Quyết",
           "target": "habit-panel-drivers",
           "habit": "drivers",
           "tab": "tab-practice"
@@ -456,7 +456,7 @@
           "name": "3 Đòn Bẩy (SDT Drivers)",
           "title": "3 Đòn Bẩy Hạnh Phúc Ở Nơi Làm Việc (Thuyết Tự Quyết SDT)",
           "icon": "🚀",
-          "description": "Kích hoạt 3 nhu cầu tâm lý phổ quát theo Thuyết Tự Quyết (Edward Deci & Richard Ryan): Tự chủ (Autonomy) • Tiến bộ (Progress / Competence) • Kết nối (Relatedness) để chuyển hóa năng lượng đội ngũ.",
+          "description": "Kích hoạt 3 nhu cầu tâm lý phổ quát theo Thuyết Tự Quyết của Edward Deci & Richard Ryan: Tự chủ (Autonomy) • Tiến bộ (Progress / Competence) • Kết nối (Relatedness) để chuyển hóa năng lượng đội ngũ.",
           "audioTracks": [
             {
               "id": "a2-drivers-1",
@@ -570,9 +570,9 @@
             },
             {
               "slideNumber": 41,
-              "title": "Slide 41: Khoảnh Khắc Hiện Tại Tròn Đầy Niềm Vui & Hạnh Phúc (~ Thích Nhất Hạnh)",
+              "title": "Slide 41: Khoảnh Khắc Hiện Tại Tròn Đầy Niềm Vui & Hạnh Phúc",
               "url": "data/artifacts/slides/slide_41.png",
-              "caption": "Khoảnh khắc hiện tại tròn đầy niềm vui và hạnh phúc (~ Thích Nhất Hạnh)"
+              "caption": "Khoảnh khắc hiện tại tròn đầy niềm vui và hạnh phúc"
             }
           ]
         },
@@ -902,7 +902,7 @@
           "name": "Phiêu (Flow & Microflow)",
           "title": "Phiêu & Trạng Thái Flow",
           "icon": "🌀",
-          "description": "Thiết lập trạng thái đắm chìm tối ưu (Optimal Experience) khi cân bằng giữa Thử thách và Kỹ năng (Mihaly Csikszentmihalyi).",
+          "description": "Thiết lập trạng thái đắm chìm tối ưu (Optimal Experience) theo nghiên cứu của Mihaly Csikszentmihalyi khi cân bằng giữa Thử thách và Kỹ năng.",
           "audioTrack": "data/artifacts/audio_flow.mp3",
           "tool": {
             "type": "microflow_tool",
@@ -1053,7 +1053,7 @@
           "url": "data/artifacts/huong_dan_va_lo_trinh_hoc_dhm.md",
           "icon": "📘",
           "readOnline": true,
-          "desc": "Hướng dẫn chi tiết toàn bộ lộ trình 3 Mini-steps, quy chế Cổng Sát Hạch Đầu Vào (≥80%) và thao tác sử dụng hệ thống học tập LMS."
+          "desc": "Hướng dẫn chi tiết toàn bộ lộ trình 3 Mini-steps, quy chế Cổng Sát Hạch Vượt Chặng (≥80%) và thao tác sử dụng hệ thống học tập LMS."
         },
         {
           "id": "rep-1",
@@ -1254,7 +1254,7 @@
         }
       ],
       "deepInsights": {
-        "title": "Khoa Học Hạnh Phúc Bền Vững & 3 Cấp Độ (Martin Seligman)",
+        "title": "Khoa Học Hạnh Phúc Bền Vững & 3 Cấp Độ — Martin Seligman",
         "zapposCaseStudy": {
           "title": "Case Study Zappos & Amazon (1,2 Tỷ USD): Khi Hạnh Phúc Là Lợi Thế Cạnh Tranh",
           "content": "Năm 2009, Amazon chi 1,2 tỷ USD mua lại Zappos không phải chỉ để bán giày, mà để sở hữu 'công nghệ văn hóa' tạo trải nghiệm WOW. Tại Zappos, nhân viên được tặng 3.000 USD để nghỉ việc ngay tuần đầu nếu không hợp văn hóa. Nhân viên CSKH không bị áp KPI thời lượng cuộc gọi (cuộc gọi kỷ lục kéo dài 10 tiếng 43 phút), vì mục đích cao cả là xây dựng sự kết nối con người sâu sắc."
@@ -1281,7 +1281,7 @@
         ],
         "compassClock": {
           "title": "La Bàn và Đồng Hồ: Bi kịch Lệch Pha Giữa Giá Trị và Hành Động",
-          "content": "La bàn đại diện cho Giá trị cốt lõi (những gì ta NGHĨ là quan trọng), Đồng hồ đại diện cho Thời gian/Hành động thực tế. Bất hạnh nảy sinh khi ta tuyên bố 'Gia đình là số 1' (La bàn) nhưng 100% thời gian lại dành cho bàn nhậu (Đồng hồ). Khoảnh khắc Quyết định Then chốt (Critical Decision Moment - CBM) sẽ phơi bày Bạn thực sự là ai (Who you are) thay vì Bạn nghĩ mình là ai.",
+          "content": "La bàn đại diện cho Giá trị cốt lõi (những gì ta NGHĨ là quan trọng), Đồng hồ đại diện cho Thời gian/Hành động thực tế. Bất hạnh nảy sinh khi ta tuyên bố 'Gia đình là số 1' (La bàn) nhưng 100% thời gian lại dành cho bàn nhậu (Đồng hồ). Khoảnh khắc Quyết định Then chốt (Critical Decision Moment) sẽ phơi bày Bạn thực sự là ai (Who you are) thay vì Bạn nghĩ mình là ai.",
           "intelExample": "Tại Intel, văn hóa an toàn bắt đầu từ niềm tin 'Mọi thương vong đều phòng tránh được', và được cụ thể hóa thành kỷ luật thép: 'Phải nắm tay vịn khi lên xuống cầu thang'."
         },
         "sdtLevers": [
@@ -1299,19 +1299,19 @@
           },
           {
             "lever": "Cảm giác Tiến bộ (Progress)",
-            "stat": "67% người lao động khẳng định sự ghi nhận của cấp trên là động lực hiệu suất số 1 (McKinsey). 49% bất mãn khi thiếu cơ hội tăng trưởng.",
+            "stat": "Theo khảo sát của McKinsey, 67% người lao động khẳng định sự ghi nhận của cấp trên là động lực hiệu suất số 1. 49% bất mãn khi thiếu cơ hội tăng trưởng.",
             "action": "Ghi nhận tức thì các bước tiến nhỏ (Small Wins), thiết lập cột mốc học tập rõ ràng.",
             "infographic": "data/artifacts/slides/slide_35.png"
           }
         ],
         "infographics": [
           {
-            "title": "Slide Bài Giảng: 3 Cấp Độ Hạnh Phúc (Martin Seligman)",
+            "title": "Slide Bài Giảng: 3 Cấp Độ Hạnh Phúc — Martin Seligman",
             "url": "data/artifacts/slides/slide_15.png",
             "desc": "Trích từ slide bài giảng chính thức DHM: 3 Cấp độ Hạnh phúc — Thú vui, Đam mê (Dấn thân gắn kết) và Mục đích cao cả."
           },
           {
-            "title": "Slide Bài Giảng: Ẩn Dụ Ba Tầng Lầu (Phong Tử Khải)",
+            "title": "Slide Bài Giảng: Ẩn Dụ Ba Tầng Lầu — Phong Tử Khải",
             "url": "data/artifacts/slides/slide_16.png",
             "desc": "Trích từ slide bài giảng chính thức DHM: Tầng 1 Vật chất, Tầng 2 Tinh thần, Tầng 3 Tâm hồn."
           },
@@ -1350,7 +1350,7 @@
           "id": "scenario-1-3",
           "title": "Tình Huống Thực Tế 1.3: Đòn Bẩy Tự Chủ (Báo Cáo MSR Tại Tập Đoàn Công Nghệ, Đối Thoại Khách Hàng 15 Năm) & Đòn Bẩy Kết Nối (Hướng Gió Máy Lạnh)",
           "context": "Tại một tập đoàn công nghệ toàn cầu, khi cấp trên trực tiếp chưa ghi nhận xứng đáng, thay vì cằn nhằn hay đóng vai nạn nhân thụ động (covert-aggressive), Chị An (nữ quản lý nhân sự) đã chủ động thực hành Đòn bẩy Tự chủ (Autonomy): tự tay viết Báo cáo Tình trạng Hàng tháng (Monthly Status Report - MSR) gửi thẳng ban giám đốc để chứng minh năng suất ngày thứ Sáu làm việc tại nhà (WFH) cao hơn 18% so với văn phòng, từ đó được phê duyệt chính sách linh hoạt ('You cannot change people, but you can change the context'). Tương tự, Chị Hà (Giám đốc Quản lý Khách hàng) khi bị một đối tác lớn 15 năm phản hồi gay gắt, thay vì né tránh, chị chủ động hẹn gặp đối thoại trực tiếp để làm rõ kỳ vọng, giành lại quyền làm chủ tình thế. Song song đó trong giờ làm việc tại văn phòng, Anh Nam (quản lý vận hành) nhận thấy người đồng nghiệp trẻ (Bình) ngồi ngay luồng gió máy lạnh phà thẳng vào đầu rất khó chịu nhưng ngại không dám nói, Anh Nam đã chủ động bước tới hỏi han và chỉnh lại hướng gió thổi sang vị trí khác, tạo nên sự thấu hiểu và gắn kết ấm áp (Đòn bẩy Kết nối).",
-          "facultyAnalysis": "Thuyết Tự Quyết (Self-Determination Theory - Deci & Ryan) chỉ ra 3 nhu cầu tâm lý cốt lõi nuôi dưỡng động lực nội tại: 1) Cảm giác Tự chủ (Autonomy / Sense of Control) - 'You cannot change people, but you can change the context', chuyển hóa từ làm vì SỢ sang làm vì TIN và chủ động kiểm soát kết quả; 2) Cảm giác Kết nối (Relatedness / Connection) - quan tâm tinh tế đến nhu cầu nhỏ của người khác (như hướng gió máy lạnh) để xây dựng an toàn tâm lý (Psychological Safety); 3) Cảm giác Tiến bộ (Competence / Progress) - tôn vinh các chiến thắng nhỏ (Small wins) và tiến trình nỗ lực.",
+          "facultyAnalysis": "Thuyết Tự Quyết (Self-Determination Theory) của Edward Deci & Richard Ryan chỉ ra 3 nhu cầu tâm lý cốt lõi nuôi dưỡng động lực nội tại: 1) Cảm giác Tự chủ (Autonomy / Sense of Control) - 'You cannot change people, but you can change the context', chuyển hóa từ làm vì SỢ sang làm vì TIN và chủ động kiểm soát kết quả; 2) Cảm giác Kết nối (Relatedness / Connection) - quan tâm tinh tế đến nhu cầu nhỏ của người khác (như hướng gió máy lạnh) để xây dựng an toàn tâm lý (Psychological Safety); 3) Cảm giác Tiến bộ (Competence / Progress) - tôn vinh các chiến thắng nhỏ (Small wins) và tiến trình nỗ lực.",
           "modelAnswer": "1. Kích hoạt Đòn bẩy Tự chủ: Thay đổi bối cảnh thay vì đóng vai nạn nhân. Chủ động giao tiếp bằng dữ liệu xác thực (như Báo cáo MSR) hoặc đối thoại can đảm (như Chị Hà) để xác lập lại sự hợp tác lành mạnh.\n2. Nuôi dưỡng Đòn bẩy Kết nối: Lắng nghe không phán xét, quan tâm tinh tế đến nhu cầu của đồng đội từ những hành động nhỏ hàng ngày.\n3. Thiết lập Đòn bẩy Tiến bộ: Chia nhỏ mục tiêu, ghi nhận các bước tiến nhỏ (Small wins) và tạo môi trường dám học hỏi từ lỗi lầm.",
           "reflectionPrompt": "Trong công việc hiện tại, bạn có đang để mình rơi vào thế bị động / đóng vai nạn nhân ở khía cạnh nào không? Bạn có thể chủ động thay đổi bối cảnh như cách Chị An viết MSR hoặc Chị Hà đối thoại ra sao?",
           "actionPrompt": "Một hành động cụ thể bạn sẽ thực hiện ngay tuần này để kích hoạt đòn bẩy Tự chủ hoặc Kết nối tại đội ngũ:"
@@ -1501,7 +1501,7 @@
           "url": "data/artifacts/huong_dan_va_lo_trinh_hoc_dhm.md",
           "icon": "📘",
           "readOnline": true,
-          "desc": "Hướng dẫn chi tiết toàn bộ lộ trình 3 Mini-steps, quy chế Cổng Sát Hạch Đầu Vào (≥80%) và thao tác sử dụng hệ thống học tập LMS."
+          "desc": "Hướng dẫn chi tiết toàn bộ lộ trình 3 Mini-steps, quy chế Cổng Sát Hạch Vượt Chặng (≥80%) và thao tác sử dụng hệ thống học tập LMS."
         },
         {
           "id": "rep-1",

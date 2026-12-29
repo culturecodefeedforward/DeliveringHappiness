@@ -35,7 +35,7 @@ const initDhmLmsApp = () => {
                     { id: "sub-1-1", title: "Khoa Học Hạnh Phúc & 3 Cấp Độ (Pleasure • Passion • Higher Purpose)", target: "stage1-mod-1-1", tab: "tab-practice" },
                     { id: "sub-1-2", title: "Định Vị Giá Trị Cốt Lõi Cá Nhân (Me Values)", target: "stage1-mod-1-2", tab: "tab-practice" },
                     { id: "sub-1-cp1", title: "Check point 1: Đúc Kết I • A • M", target: "stage1-mod-cp1", tab: "tab-practice" },
-                    { id: "sub-1-quiz", title: "Cổng Sát Hạch Đầu Vào (10 Câu • Đạt ≥ 80%)", target: "stage1-mod-quiz", tab: "tab-practice" }
+                    { id: "sub-1-quiz", title: "Cổng Sát Hạch Vượt Chặng (10 Câu • Đạt ≥ 80%)", target: "stage1-mod-quiz", tab: "tab-practice" }
                 ],
                 audios: [
                     { id: "a1-0", title: "0. Lời dẫn & Giới thiệu tổng quan", file: "data/artifacts/dh4_overview.mp3", duration: "2:45" },
@@ -44,7 +44,7 @@ const initDhmLmsApp = () => {
                     { id: "a1-3", title: "3. Ẩn dụ Ba tầng lầu & Case Study Zappos", file: "data/artifacts/ba_tang_zappos.mp3", duration: "40:15" },
                     { id: "a1-4", title: "4. Hạnh phúc không khẩu hiệu", file: "data/artifacts/hanh_phuc_khong_khau_hieu.mp3", duration: "38:40" }
                 ],
-                summary: "Mọi hành động con người đều hội tụ về đích đến là Hạnh phúc (Aristotle). Tuy nhiên, não bộ rất nhanh thích nghi với Thú vui ngắn hạn do cơ chế thích nghi khoái lạc (Hedonic Adaptation). Để bền vững, ta cần nâng cấp lên Đam mê (Passion) và Mục đích cao cả (Higher Purpose) khi cống hiến cho điều lớn lao hơn bản thân.",
+                summary: "Mọi hành động của con người suy cho cùng đều hội tụ về đích đến là Hạnh phúc. Tuy nhiên, não bộ rất nhanh thích nghi với Thú vui ngắn hạn do cơ chế thích nghi khoái lạc (Hedonic Adaptation). Để bền vững, ta cần nâng cấp lên Đam mê (Passion) và Mục đích cao cả (Higher Purpose) khi cống hiến cho điều lớn lao hơn bản thân.",
                 insights: [
                     { title: "Cấp độ 1: Thú vui (Pleasure)", desc: "Nhanh nguội lạnh do cơ chế thích nghi khoái lạc. Tiền bạc, tiện nghi vật chất chỉ đem lại thỏa mãn nhất thời." },
                     { title: "Cấp độ 2: Đam mê (Passion)", desc: "Dấn thân và gắn kết sâu với công việc. Say mê làm việc đến mức quên đi thời gian." },
@@ -224,7 +224,7 @@ const initDhmLmsApp = () => {
                     { title: "Slide Bài Giảng: Ai Khiến Hạnh Phúc Bền Lâu? (Cá Nhân • Tập Thể • Cộng Đồng) (Slide 20)", type: "image", url: "data/artifacts/slides/slide_20.png", icon: "📊" },
                     { title: "Slide Bài Giảng: Lộ Trình 3 Mini Step DHM (Slide 04)", type: "image", url: "data/artifacts/slides/slide_04.png", icon: "🗺️" },
                     { title: "Slide Bài Giảng: Triết Lý Văn Hóa Zappos — Tony Hsieh (Slide 09)", type: "image", url: "data/artifacts/slides/slide_09.png", icon: "💡" },
-                    { id: "res-roadmap", title: "Cẩm Nang: Lộ Trình Học Tập & Hướng Dẫn Sử Dụng LMS", type: "markdown", url: "data/artifacts/huong_dan_va_lo_trinh_hoc_dhm.md", icon: "📘", readOnline: true, desc: "Hướng dẫn chi tiết toàn bộ lộ trình 3 Mini-steps, quy chế Cổng Sát Hạch Đầu Vào (≥80%) và thao tác sử dụng hệ thống học tập LMS." },
+                    { id: "res-roadmap", title: "Cẩm Nang: Lộ Trình Học Tập & Hướng Dẫn Sử Dụng LMS", type: "markdown", url: "data/artifacts/huong_dan_va_lo_trinh_hoc_dhm.md", icon: "📘", readOnline: true, desc: "Hướng dẫn chi tiết toàn bộ lộ trình 3 Mini-steps, quy chế Cổng Sát Hạch Vượt Chặng (≥80%) và thao tác sử dụng hệ thống học tập LMS." },
                     { title: "Báo cáo Nghiên cứu: Khoa Học Hạnh Phúc & Dòng Chảy Tổ Chức", type: "markdown", url: "data/artifacts/report_dong_chay.md", icon: "📄", readOnline: true },
                     { title: "Tài liệu Ôn tập: 25 Câu Hỏi Khắc Sâu Văn Hóa", type: "html", url: "data/artifacts/flashcards.html", icon: "📖" }
                 ]
@@ -240,7 +240,7 @@ const initDhmLmsApp = () => {
                 videoUrl: null,
                 subSections: [
                     { id: "sub-2-cp", title: "📜 Thỏa Thuận Văn Hóa (Culture Pact)", target: "habit-panel-culture-pact", habit: "culture-pact", tab: "tab-practice" },
-                    { id: "sub-2-0", title: "🚀 3 Đòn Bẩy Nơi Làm Việc (Deci & Ryan)", target: "habit-panel-drivers", habit: "drivers", tab: "tab-practice" },
+                    { id: "sub-2-0", title: "🚀 3 Đòn Bẩy Nơi Làm Việc — Thuyết Tự Quyết", target: "habit-panel-drivers", habit: "drivers", tab: "tab-practice" },
                     { id: "sub-2-1", title: "🌿 Tỉnh Thức", target: "habit-panel-mindfulness", habit: "mindfulness", tab: "tab-practice" },
                     { id: "sub-2-2", title: "🙏 Biết Ơn", target: "habit-panel-gratitude", habit: "gratitude", tab: "tab-practice" },
                     { id: "sub-2-3", title: "☀️ Lạc Quan", target: "habit-panel-optimism", habit: "optimism", tab: "tab-practice" },
@@ -2725,7 +2725,7 @@ const initDhmLmsApp = () => {
             const isQuizPassed = Boolean(s1Data.passed || (s1Data.percentage >= 80) || (s1Data.score >= 8));
 
             if (!isQuizPassed) {
-                alert("🔒 Chặng 2A đang bị khóa!\n\nBạn cần hoàn thành và đạt tối thiểu 80% ở Cổng Sát Hạch Đầu Vào (Chặng 1) để mở khóa Chặng 2A.");
+                alert("🔒 Chặng 2A đang bị khóa!\n\nBạn cần hoàn thành và đạt tối thiểu 80% ở Cổng Sát Hạch Vượt Chặng (Chặng 1) để mở khóa Chặng 2A.");
                 jumpToStage1Quiz();
                 return;
             }
@@ -3112,7 +3112,7 @@ const initDhmLmsApp = () => {
                         </div>
                         <div class="min-w-0">
                             <div class="flex items-center gap-2 flex-wrap">
-                                <span class="px-2 py-0.5 rounded bg-brand-amber text-black font-extrabold text-[10px] uppercase tracking-wider shrink-0">Cổng Sát Hạch Đầu Vào</span>
+                                <span class="px-2 py-0.5 rounded bg-brand-amber text-black font-extrabold text-[10px] uppercase tracking-wider shrink-0">Cổng Sát Hạch Vượt Chặng</span>
                                 <h3 class="text-xs sm:text-sm lg:text-base font-extrabold text-white truncate">BÀI SÁT HẠCH ĐẦU VÀO CHẶNG 1 (10 CÂU)</h3>
                                 <span class="text-[11px] sm:text-xs px-2 py-0.5 rounded-full bg-brand-amber/15 text-brand-amber font-mono font-bold border border-brand-amber/30 shrink-0">
                                     Đạt ≥ 80%
@@ -3942,7 +3942,7 @@ const initDhmLmsApp = () => {
     function renderStage1View(stage) {
         const sData = learnerProgress.stageData["stage-1"] || {};
 
-        // 9.1 Render Quiz (Cổng Sát Hạch Đầu Vào - 10 Câu - Đạt ≥80% - Tối đa 3 lần thử)
+        // 9.1 Render Quiz (Cổng Sát Hạch Vượt Chặng - 10 Câu - Đạt ≥80% - Tối đa 3 lần thử)
         quizItemsContainer.innerHTML = "";
         const mod1 = (stage.modules && stage.modules[0]) ? stage.modules[0] : null;
         const quizzes = (mod1 && mod1.quizzes) ? mod1.quizzes : [];
@@ -5532,7 +5532,7 @@ const initDhmLmsApp = () => {
                 diHtml += `
                     <div class="p-4 rounded-xl bg-brand-dark/70 border border-brand-border space-y-3">
                         <div class="text-xs font-bold text-white flex items-center gap-1.5">
-                            <span>📚</span> 3 Cấp Độ Hạnh Phúc Bền Vững (Martin Seligman)
+                            <span>📚</span> 3 Cấp Độ Hạnh Phúc Bền Vững — Martin Seligman
                         </div>
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                             ${di.seligmanLevels.map(lvl => `
@@ -5841,9 +5841,9 @@ const initDhmLmsApp = () => {
                     <div class="flex items-center justify-between flex-wrap gap-2">
                         <div class="flex items-center gap-2">
                             <span class="text-lg">⚖️</span>
-                            <h3 class="text-sm font-bold text-white">So Sánh 3 Cấp Độ Hạnh Phúc (Martin Seligman)</h3>
+                            <h3 class="text-sm font-bold text-white">So Sánh 3 Cấp Độ Hạnh Phúc — Martin Seligman</h3>
                         </div>
-                        <button type="button" class="btn-view-infographic text-xs px-3 py-1 rounded-lg bg-brand-dark/70 hover:bg-brand-card text-brand-amber border border-brand-amber/30 transition-all flex items-center gap-1.5" data-img="data/artifacts/slides/slide_15.png" data-title="Slide Bài Giảng: 3 Cấp Độ Hạnh Phúc (Martin Seligman)">
+                        <button type="button" class="btn-view-infographic text-xs px-3 py-1 rounded-lg bg-brand-dark/70 hover:bg-brand-card text-brand-amber border border-brand-amber/30 transition-all flex items-center gap-1.5" data-img="data/artifacts/slides/slide_15.png" data-title="Slide Bài Giảng: 3 Cấp Độ Hạnh Phúc — Martin Seligman">
                             <span>📷 Xem Slide 3 Cấp Độ</span>
                         </button>
                     </div>
@@ -5972,8 +5972,8 @@ const initDhmLmsApp = () => {
                         <span class="text-lg">🔬</span>
                         <h3 class="text-sm font-bold text-white">Nền Tảng Khoa Học Thần Kinh & Tâm Lý Học Của 5 Thói Quen</h3>
                     </div>
-                    <button type="button" class="btn-view-infographic text-xs px-3 py-1 rounded-lg bg-brand-dark/70 hover:bg-brand-card text-brand-amber border border-brand-amber/30 transition-all flex items-center gap-1.5" data-img="data/artifacts/slides/slide_09.png" data-title="Slide Bài Giảng: Triết Lý Văn Hóa Zappos (Tony Hsieh)">
-                        <span>📷 Xem Slide Văn Hóa (Tony Hsieh)</span>
+                    <button type="button" class="btn-view-infographic text-xs px-3 py-1 rounded-lg bg-brand-dark/70 hover:bg-brand-card text-brand-amber border border-brand-amber/30 transition-all flex items-center gap-1.5" data-img="data/artifacts/slides/slide_09.png" data-title="Slide Bài Giảng: Triết Lý Văn Hóa Zappos — Tony Hsieh">
+                        <span>📷 Xem Slide Văn Hóa Zappos</span>
                     </button>
                 </div>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">${habitsHtml}</div>
@@ -5988,10 +5988,10 @@ const initDhmLmsApp = () => {
             const galleryList = [
                 { title: "Lộ Trình 3 Mini Step DHM", file: "slide_04.png" },
                 { title: "Đội Ngũ Đồng Hành (Your Guides)", file: "slide_05.png" },
-                { title: "Triết Lý Văn Hóa Tony Hsieh (Zappos)", file: "slide_09.png" },
+                { title: "Triết Lý Văn Hóa Zappos — Tony Hsieh", file: "slide_09.png" },
                 { title: "Mọi Mục Tiêu Đều Quy Về Hạnh Phúc (Chuỗi Câu Hỏi Tại Sao?)", file: "slide_14.png" },
-                { title: "3 Cấp Độ Hạnh Phúc (Martin Seligman)", file: "slide_15.png" },
-                { title: "Ẩn Dụ Ba Tầng Lầu (Phong Tử Khải)", file: "slide_16.png" },
+                { title: "3 Cấp Độ Hạnh Phúc — Martin Seligman", file: "slide_15.png" },
+                { title: "Ẩn Dụ Ba Tầng Lầu — Phong Tử Khải", file: "slide_16.png" },
                 { title: "Giá Trị Cốt Lõi Cá Nhân (Me Values)", file: "slide_23.png" },
                 { title: "Thuyết Tự Quyết (SDT) & 3 Đòn Bẩy", file: "slide_17.png" },
                 { title: "5 Thói Quen Hạnh Phúc Tự Thân", file: "slide_27.png" },

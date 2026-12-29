@@ -4,7 +4,7 @@ Trong kỷ nguyên quản trị hiện đại, hạnh phúc không còn là mộ
 
 ---
 
-## 1. Hệ thống hóa các Cấp độ Hạnh phúc (Mô hình Martin Seligman)
+## 1. Hệ thống hóa các Cấp độ Hạnh phúc — Mô hình Martin Seligman
 
 Để quản trị kỳ vọng và thiết lập lộ trình phát triển cá nhân lẫn tổ chức, chúng ta cần phân loại cảm xúc dựa trên độ bền vững và khả năng kiểm soát. Dựa trên mô hình của Martin Seligman, hạnh phúc được cấu thành từ ba cấp độ tịnh tiến:
 
@@ -65,8 +65,8 @@ Văn hóa tổ chức đi từ cấp độ thấp nhất là **Sinh tồn (Survi
 
 Sự xung đột giữa La bàn và Đồng hồ tạo ra sự bất hạnh. Ví dụ: Một lãnh đạo tuyên bố "Gia đình là số 1" (La bàn) nhưng luôn chọn ở lại các bữa tiệc để ngoại giao thay vì về ăn cơm cùng con (Đồng hồ).
 
-**Khoảnh khắc Quyết định Then chốt (Critical Decision Moment - CBM):** 
-Đây là thời điểm bạn buộc phải lựa chọn giữa hai giá trị đối lập trong hoàn cảnh khó khăn. CBM sẽ tiết lộ **"Who you are"** (Bạn thực sự là ai) thay vì **"Who you think you are"** (Bạn nghĩ mình là ai). Lựa chọn của bạn trong lúc ngặt nghèo nhất chính là giá trị cốt lõi thực sự của bạn.
+**Khoảnh khắc Quyết định Then chốt (Critical Decision Moment - CDM):** 
+Đây là thời điểm bạn buộc phải lựa chọn giữa hai giá trị đối lập trong hoàn cảnh khó khăn. CDM sẽ tiết lộ **"Who you are"** (Bạn thực sự là ai) thay vì **"Who you think you are"** (Bạn nghĩ mình là ai). Lựa chọn của bạn trong lúc ngặt nghèo nhất chính là giá trị cốt lõi thực sự của bạn.
 
 ---
 

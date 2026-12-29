@@ -32,13 +32,13 @@
 ### PHẦN D: KẾT QUẢ TRÍCH XUẤT NOTEBOOKLM — NGÂN HÀNG CASE STUDY THỰC TẾ
 Đã truy vấn NotebookLM và trích xuất thành công toàn bộ hệ thống tình huống thực tế và bài giải mẫu cho cả 3 Đòn Bẩy (Chặng 1) và 5 Thói Quen (Chặng 2 & Chặng 3):
 1. **3 Cấp Độ Hạnh Phúc:** Case Trưởng phòng kinh doanh đạt đỉnh 130% KPI nhưng rơi vào trống rỗng (Thích nghi khoái lạc & Chuyển dịch lên Flow/Purpose).
-2. **La Bàn Giá Trị:** Case Xung đột cuối quý giữa 'Chính trực' và 'Áp lực thưởng' (Tony Hsieh Zappos & Đối thoại dũng cảm).
+2. **La Bàn Giá Trị:** Case Xung đột cuối quý giữa 'Chính trực' và 'Áp lực thưởng' — triết lý Tony Hsieh (Zappos) & Đối thoại dũng cảm.
 3. **Thuyết Tự Quyết (SDT):** Case Nhân viên Gen Z làm việc đối phó (Kích hoạt Tự chủ Autonomy, Kết nối Relatedness, và Small Wins).
-4. **Thói Quen 1 (Biết Ơn):** Case Bồn tắm đá 900kg suýt sập nhà & Storytelling chiếc máy lạnh dưới 60s (Robert Emmons, Biết ơn nghịch cảnh).
-5. **Thói Quen 2 (Tỉnh Thức):** Case Cô Châu đại phẫu mổ mở 2018 'làm bạn với cơn đau' & Kỹ thuật SBA (MBSR Jon Kabat-Zinn, Khoảng dừng SBA; câu chuyện cá nhân SCBA).
-6. **Thói Quen 3 (Lạc Quan):** Case Account Manager Linh đối mặt khách hàng khó tính 15 năm & Báo cáo Intel WFH thứ Sáu (Seligman ABCDE, Khử độc tố 3P).
-7. **Thói Quen 4 (Phiêu):** Case Cân bằng Thử thách 4% & Chu kỳ 4 bước Struggle-Release-Flow-Recovery (Mihaly Csikszentmihalyi, Flow Before Phones).
-8. **Thói Quen 5 (Vị Nhân):** Case Thầy Vũ bị lừa tại quán ăn (Smart Giver Bi-Trí-Dũng) & Bảo hiểm Nice Company cho con công nhân yếm thế (Adam Grant, 5-Minute Favors).
+4. **Thói Quen 1 (Biết Ơn):** Case Bồn tắm đá 900kg suýt sập nhà & Storytelling chiếc máy lạnh dưới 60s — theo nghiên cứu của Robert Emmons về Biết ơn nghịch cảnh.
+5. **Thói Quen 2 (Tỉnh Thức):** Case Cô Châu đại phẫu mổ mở 2018 'làm bạn với cơn đau' & Kỹ thuật SBA — nền tảng MBSR của Jon Kabat-Zinn, khoảng dừng SBA; câu chuyện cá nhân SCBA.
+6. **Thói Quen 3 (Lạc Quan):** Case Account Manager Linh đối mặt khách hàng khó tính 15 năm & Báo cáo Intel WFH thứ Sáu — khung ABCDE của Martin Seligman & khử độc tố 3P.
+7. **Thói Quen 4 (Phiêu):** Case Cân bằng Thử thách 4% & Chu kỳ 4 bước Struggle-Release-Flow-Recovery — theo Mihaly Csikszentmihalyi & nguyên tắc Flow Before Phones.
+8. **Thói Quen 5 (Vị Nhân):** Case Thầy Vũ bị lừa tại quán ăn (Smart Giver Bi-Trí-Dũng) & Bảo hiểm Nice Company cho con công nhân yếm thế — theo Adam Grant & kỹ thuật 5-Minute Favors.
 
 ---
 
