@@ -42,3 +42,16 @@ lms/UAT/
 node_modules/
 UAT/error_page.html
 UAT/playwright_test/node_modules/
+
+# Deduplicated MP3 copies kept locally (served via vercel.json rewrites -> khoa_hoc_hanh_phuc.mp3)
+data/artifacts/70000_gio_lam_viec.mp3
+data/artifacts/audio_3_cap_do.mp3
+data/artifacts/ba_cap_do_ben_vung.mp3
+data/artifacts/ba_tang_zappos.mp3
+data/artifacts/biet_on_hieu_suat.mp3
+data/artifacts/hanh_phuc_khong_khau_hieu.mp3
+data/artifacts/lac_quan_abcde.mp3
+data/artifacts/lam_viec_phieu.mp3
+data/artifacts/nghich_ly_tu_te.mp3
+data/artifacts/nguoi_vi_nhan.mp3
+data/artifacts/thoa_thuan_van_hoa.mp3
