@@ -973,11 +973,27 @@ const initDhmLmsApp = () => {
             if (authErrorBanner) authErrorBanner.classList.add("hidden");
             hideAuthModal();
             applyUserSession();
-            alert("🎉 Email đã được xác minh. Quyền học thử Chặng 1 đã mở.");
+            showTrialActivatedModal();
             return true;
         } catch (error) {
             console.warn("Trial email activation failed.", error);
             return showVerificationError("Không kết nối được dịch vụ xác minh. Chưa có quyền học thử; hãy thử lại khi kết nối ổn định.");
+        }
+    }
+
+    function showTrialActivatedModal() {
+        const modal = document.getElementById("trial-activated-modal");
+        if (modal) {
+            modal.classList.remove("hidden");
+        } else {
+            alert("🎉 Email đã được xác minh. Quyền học thử Chặng 1 đã mở.");
+        }
+    }
+
+    function hideTrialActivatedModal() {
+        const modal = document.getElementById("trial-activated-modal");
+        if (modal) {
+            modal.classList.add("hidden");
         }
     }
 
@@ -7078,10 +7094,32 @@ const initDhmLmsApp = () => {
     }
 
     window.addEventListener("keydown", (e) => {
-        if (e.key === "Escape" && authModal && !authModal.classList.contains("hidden")) {
-            hideAuthModal();
+        if (e.key === "Escape") {
+            const activatedModal = document.getElementById("trial-activated-modal");
+            if (activatedModal && !activatedModal.classList.contains("hidden")) {
+                hideTrialActivatedModal();
+                return;
+            }
+            if (authModal && !authModal.classList.contains("hidden")) {
+                hideAuthModal();
+            }
         }
     });
+
+    const trialActivatedModalEl = document.getElementById("trial-activated-modal");
+    const btnCloseTrialActivated = document.getElementById("btn-close-trial-activated");
+    const btnTrialActivatedStart = document.getElementById("btn-trial-activated-start");
+    if (btnCloseTrialActivated) {
+        btnCloseTrialActivated.addEventListener("click", hideTrialActivatedModal);
+    }
+    if (btnTrialActivatedStart) {
+        btnTrialActivatedStart.addEventListener("click", hideTrialActivatedModal);
+    }
+    if (trialActivatedModalEl) {
+        trialActivatedModalEl.addEventListener("click", (e) => {
+            if (e.target === trialActivatedModalEl) hideTrialActivatedModal();
+        });
+    }
 
     if (btnLogout) {
         btnLogout.addEventListener("click", async () => {
