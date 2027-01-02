@@ -363,7 +363,8 @@
       <strong style="color: var(--warm-yellow, #f59e0b); font-size: 0.98rem;">📌 Thông tin phiên học &amp; Kích hoạt LMS:</strong>
       <ul>
         <li><strong>Hình thức &amp; Lịch tham dự:</strong> Phiên trực tuyến qua <strong>Zoom</strong>. Thời gian chi tiết và đường dẫn phòng học Zoom sẽ được CultureCode Team gửi tới bạn qua Email / Zalo trước khi chương trình diễn ra.</li>
-        <li><strong>Tài khoản LMS cơ bản (Chặng 1):</strong> Ngay sau khi gửi biểu mẫu, hệ thống sẽ khởi tạo tài khoản LMS cơ bản mở khóa <strong>Chặng 1 — Khởi động với hạnh phúc</strong> và gửi <strong>email kích hoạt 1-chạm</strong> về hộp thư của bạn.</li>
+        <li><strong>Tài khoản LMS cơ bản (Chặng 1):</strong> Ngay sau khi gửi biểu mẫu, hệ thống sẽ khởi tạo tài khoản LMS cơ bản mở khóa <strong>Chặng 1 — Khởi động với hạnh phúc</strong> và gửi <strong>email kích hoạt 1-chạm</strong> về hộp thư của bạn. <strong style="color: #fcd34d;">Lưu ý: Link kích hoạt chỉ có hiệu lực trong 1 giờ và dùng 1 lần</strong> (nếu mở muộn quá 1 giờ, bạn chỉ cần vào <a href="/lms" style="color: #fcd34d; text-decoration: underline;">/lms</a> để nhận link mới).</li>
+        <li><strong>⏱️ Quan trọng — Tham gia ngay Nhóm Zalo Quan Tâm:</strong> Do email tự động đôi khi bị nhà cung cấp lọc/chặn hoặc rơi vào <strong>Spam / Quảng cáo</strong>, ngay sau khi bấm gửi biểu mẫu bạn hãy <strong>vào Nhóm Zalo Quan Tâm</strong> để nhận lịch Zoom và được CultureCode Team hỗ trợ kích hoạt nhanh nhất.</li>
         <li><strong>Chuẩn bị trước phiên:</strong> Bạn có thể đăng nhập LMS qua email kích hoạt để xem video mở đầu và hoàn tất bài định vị Giá Trị Cốt Lõi Cá Nhân trước giờ G.</li>
         <li><strong>Đăng ký trọn vẹn chương trình gồm 3 chặng:</strong> Nếu bạn muốn tham dự đầy đủ cả 3 chặng (gồm ngày học tập trung trực tiếp), vui lòng xem tại <a href="/register_dhm11" style="color: #6ee7b7; font-weight: 700; text-decoration: underline;">Đăng ký chính thức DHM11 tại Hà Nội (17/01/2027)</a> hoặc <a href="/next_dhm" style="color: #fcd34d; font-weight: 700; text-decoration: underline;">Đăng ký quan tâm Next DHM tại TP.HCM &amp; các khóa sau</a>.</li>
       </ul>
@@ -430,6 +431,7 @@
       const statusBox = document.getElementById('onlineStatus');
 
       const DEFAULT_BTN_TEXT = 'Đăng ký & Nhận email kích hoạt LMS';
+      const INTEREST_ZALO_GROUP_URL = 'https://zalo.me/g/7loppdh386fvvj0l6tom';
       let currentInterestUuid = '';
       let lastKeySignature = '';
       let cooldownTimer = null;
@@ -516,9 +518,18 @@
         if (statusBox) {
           statusBox.innerHTML = `
             <div class="status-title">🎉 Đăng ký thành công! Tài khoản LMS cơ bản đã sẵn sàng</div>
+            <div style="margin: 12px 0; padding: 16px; border-radius: 12px; background: rgba(0, 104, 255, 0.22); border: 1px solid rgba(96, 165, 250, 0.6);">
+              <div style="font-weight: 800; color: #dbeafe; font-size: 0.98rem; margin-bottom: 6px;">📲 BƯỚC QUAN TRỌNG NHẤT: VÀO NGAY NHÓM ZALO QUAN TÂM</div>
+              <div style="font-size: 0.9rem; color: #e0f2fe; margin-bottom: 12px;">Email có thể bị chặn hoặc rơi vào mục <strong>Spam / Quảng cáo</strong>. Hãy tham gia Nhóm Zalo Quan Tâm ngay bây giờ để nhận lịch học Zoom và được hỗ trợ kích hoạt vào LMS kịp thời.</div>
+              <a id="onlineKickoffZaloJoinBtn" href="${INTEREST_ZALO_GROUP_URL}" target="_blank" rel="noopener noreferrer" style="display: inline-block; padding: 12px 20px; border-radius: 10px; background: #0068ff; color: #ffffff; font-weight: 800; text-decoration: none; margin-bottom: 8px;">💬 Tham gia Nhóm Zalo Quan Tâm (Nhận lịch Zoom &amp; Hỗ trợ) →</a>
+              <div style="font-size: 0.85rem; color: rgba(255,255,255,0.88); word-break: break-all;">Link nhóm: <a href="${INTEREST_ZALO_GROUP_URL}" target="_blank" rel="noopener noreferrer" style="color: #93c5fd; text-decoration: underline;">${INTEREST_ZALO_GROUP_URL}</a></div>
+            </div>
+            <div style="margin: 12px 0; padding: 14px 16px; border-radius: 12px; background: rgba(245, 158, 11, 0.18); border: 1px solid rgba(251, 191, 36, 0.55); color: #fef3c7;">
+              <strong style="color: #fde68a;">⏱️ LƯU Ý QUAN TRỌNG — LINK KÍCH HOẠT HẾT HẠN SAU 1 GIỜ:</strong><br/>
+              Email chứa nút kích hoạt 1-chạm đã được gửi tới <strong>${escapeHtml(masked)}</strong>, nhưng liên kết <strong>chỉ có hiệu lực trong 1 giờ và dùng 1 lần</strong>. Vui lòng mở hộp thư (kể cả <strong>Spam / Quảng cáo</strong>) và bấm kích hoạt ngay. Nếu mở muộn quá 1 giờ, chỉ cần vào <a href="/lms" style="color: #fcd34d; text-decoration: underline; font-weight: 700;">/lms</a> nhập lại email để lấy link mới trong 10 giây.
+            </div>
             <div>• Hệ thống đã khởi tạo quyền học tập <strong>Chặng 1 — Khởi động với hạnh phúc</strong> cho email <strong>${escapeHtml(masked)}</strong>.</div>
-            <div>• Email chứa nút kích hoạt 1-chạm đã được gửi đi. Vui lòng kiểm tra hộp thư (kể cả mục <strong>Spam / Quảng cáo</strong>) và bấm nút kích hoạt để vào học ngay.</div>
-            <div>• <strong>Lịch &amp; Link Zoom:</strong> Thời gian cụ thể và đường dẫn phòng học Zoom sẽ được gửi trước khi chương trình diễn ra.</div>
+            <div>• <strong>Lịch &amp; Link Zoom:</strong> Thời gian cụ thể và đường dẫn phòng học Zoom sẽ được gửi trong Nhóm Zalo Quan Tâm &amp; qua email trước khi chương trình diễn ra.</div>
             <div class="status-actions">
               <a href="/lms" class="btn-secondary">Mở Cổng học tập LMS →</a>
               <a href="/register_dhm11" class="btn-secondary">Đăng ký trọn vẹn DHM11 Hà Nội →</a>

@@ -2576,6 +2576,7 @@
                     <span>⚠️</span> <span id="auth-error-title">Thông báo đăng nhập</span>
                 </div>
                 <p id="auth-error-desc">Email không khớp với danh sách học viên.</p>
+                <div id="auth-error-actions" class="hidden pt-2 flex flex-col gap-2"></div>
             </div>
 
             <!-- Greeting Banner for recognized user -->
@@ -2669,6 +2670,9 @@
                         <p class="text-[11px] text-slate-400 mb-3 leading-relaxed">
                             Nhận liên kết kích hoạt 1-chạm gửi qua email để mở khóa học phần tự học Chặng 1 hoàn toàn miễn phí.
                         </p>
+                        <div class="p-2.5 mb-3 rounded-xl bg-amber-500/15 border border-amber-400/40 text-amber-200 text-[11px] leading-relaxed">
+                            <strong class="text-amber-300">⏱️ Lưu ý quan trọng:</strong> Liên kết kích hoạt gửi qua email <strong>chỉ có hiệu lực trong 1 giờ và dùng 1 lần</strong>. Hãy mở hộp thư (kể cả <strong>Spam / Quảng cáo</strong>) và bấm kích hoạt ngay sau khi gửi.
+                        </div>
 
                         <div class="space-y-2.5">
                             <div>
@@ -2699,7 +2703,7 @@
                             <!-- Trạng thái chờ kích hoạt (Single State - Single CTA) -->
                             <div id="trial-resend-wrapper" class="hidden space-y-2 pt-1 text-center">
                                 <div id="trial-sent-notice" class="p-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs text-left">
-                                    📩 Liên kết kích hoạt đã được gửi tới email của bạn. Vui lòng kiểm tra hộp thư (kể cả mục Spam).
+                                    📩 Liên kết kích hoạt đã được gửi (chỉ có hiệu lực trong 1 giờ &amp; dùng 1 lần). Vui lòng mở hộp thư (kể cả Spam / Quảng cáo) bấm kích hoạt ngay.
                                 </div>
                                 <button type="button" id="btn-resend-trial" disabled class="w-full py-2.5 px-4 rounded-xl font-bold text-xs transition-all flex items-center justify-center gap-1.5 bg-slate-800 text-slate-500 cursor-not-allowed border border-slate-700">
                                     Gửi lại liên kết sau (60s)

@@ -714,6 +714,7 @@ const initDhmLmsApp = () => {
 
     function resetToDefaultLoginView() {
         if (authErrorBanner) authErrorBanner.classList.add("hidden");
+        clearAuthErrorActions();
         if (authUserDetected) authUserDetected.classList.add("hidden");
         if (passwordGroup) passwordGroup.classList.remove("hidden");
         if (loginPasswordInput) {
@@ -823,6 +824,15 @@ const initDhmLmsApp = () => {
     const TRIAL_PENDING_ACCESS_TOKEN_KEY = "dhm_lms_trial_pending_access_token";
     const TRIAL_PENDING_REFRESH_TOKEN_KEY = "dhm_lms_trial_pending_refresh_token";
     const TRIAL_SIGNUP_PROFILE_KEY = "dhm_lms_trial_signup_profile";
+    const INTEREST_ZALO_GROUP_URL = "https://zalo.me/g/7loppdh386fvvj0l6tom";
+
+    function clearAuthErrorActions() {
+        const actionsEl = document.getElementById("auth-error-actions");
+        if (actionsEl) {
+            actionsEl.innerHTML = "";
+            actionsEl.classList.add("hidden");
+        }
+    }
 
     function clearTrialSessionTokens() {
         sessionStorage.removeItem(TRIAL_ACCESS_TOKEN_KEY);
@@ -898,6 +908,26 @@ const initDhmLmsApp = () => {
             if (authErrorTitle) authErrorTitle.textContent = "Chưa xác minh được liên kết";
             if (authErrorDesc) authErrorDesc.textContent = message;
             if (authErrorBanner) authErrorBanner.classList.remove("hidden");
+            const actionsEl = document.getElementById("auth-error-actions");
+            if (actionsEl) {
+                actionsEl.innerHTML = `
+                    <button type="button" id="btn-expired-request-new-link" class="w-full py-2 px-3 rounded-lg bg-gradient-to-r from-brand-orange to-brand-amber text-black font-extrabold text-xs cursor-pointer">
+                        🔄 Nhận liên kết kích hoạt mới ngay ➔
+                    </button>
+                    <a href="${INTEREST_ZALO_GROUP_URL}" target="_blank" rel="noopener noreferrer" class="w-full py-2 px-3 rounded-lg bg-[#0068ff] hover:bg-blue-600 text-white font-bold text-xs text-center transition-colors">
+                        💬 Email bị chặn? Vào Nhóm Zalo Quan Tâm để hỗ trợ ➔
+                    </a>
+                `;
+                actionsEl.classList.remove("hidden");
+                const retryBtn = document.getElementById("btn-expired-request-new-link");
+                if (retryBtn) {
+                    retryBtn.addEventListener("click", () => {
+                        if (authErrorBanner) authErrorBanner.classList.add("hidden");
+                        clearAuthErrorActions();
+                        showTrialOnboardingView(loginIdentityInput ? loginIdentityInput.value : "", false);
+                    });
+                }
+            }
             return true;
         };
 
@@ -905,7 +935,7 @@ const initDhmLmsApp = () => {
             clearTrialSessionTokens();
             return showVerificationError(legacyTrialToken
                 ? "Liên kết học thử cũ không còn được chấp nhận. Vui lòng yêu cầu liên kết mới."
-                : "Liên kết xác minh không hợp lệ hoặc đã hết hạn. Vui lòng yêu cầu liên kết mới.");
+                : "Liên kết kích hoạt chỉ có hiệu lực trong 1 giờ (dùng 1 lần) nên đã hết hạn hoặc không còn hợp lệ. Hãy bấm nút bên dưới để nhận liên kết mới ngay.");
         }
 
         if (urlAccessToken) {
@@ -6887,6 +6917,7 @@ const initDhmLmsApp = () => {
         if (submitButton) submitButton.disabled = true;
         if (btnSubmitText) btnSubmitText.textContent = "Đang xác thực...";
         authErrorBanner.classList.add("hidden");
+        clearAuthErrorActions();
         try {
             const response = await fetch("/api/auth/login", {
                 method: "POST",
@@ -7002,6 +7033,7 @@ const initDhmLmsApp = () => {
 
         // Giữ ô mật khẩu và nút submit luôn hiển thị, ẩn lỗi cũ nếu có
         if (authErrorBanner) authErrorBanner.classList.add("hidden");
+        clearAuthErrorActions();
         if (trialTriggerWrapper) trialTriggerWrapper.classList.add("hidden");
         if (trialOnboardingGroup) trialOnboardingGroup.classList.add("hidden");
         if (newcomerToggleWrapper) newcomerToggleWrapper.classList.remove("hidden");
@@ -7481,8 +7513,14 @@ const initDhmLmsApp = () => {
                             <div class="text-slate-200">
                                 Hệ thống đã gửi liên kết mở khóa Chặng 1 tới <strong>${escapeHtml(email)}</strong>.
                             </div>
-                            <div class="p-2.5 rounded-lg bg-black/40 border border-brand-green/20 text-[11px] text-slate-300 leading-relaxed">
-                                <strong>💡 Lưu ý quan trọng:</strong> Thư tự động có thể bị bộ lọc đưa vào mục <strong>Spam / Thư rác</strong> hoặc tab <strong>Quảng cáo</strong>. Vui lòng kiểm tra các mục này và nhấp vào liên kết để bắt đầu học.
+                            <div class="p-2.5 rounded-lg bg-amber-500/20 border border-amber-400/50 text-[11px] text-amber-100 leading-relaxed">
+                                <strong class="text-amber-300">⏱️ HẾT HẠN SAU 1 GIỜ (DÙNG 1 LẦN):</strong> Liên kết kích hoạt chỉ có hiệu lực trong <strong>1 giờ</strong>. Vui lòng kiểm tra hộp thư (kể cả <strong>Spam / Thư rác / Quảng cáo</strong>) và bấm kích hoạt ngay.
+                            </div>
+                            <div class="p-2.5 rounded-lg bg-[#0068ff]/20 border border-blue-400/50 text-[11px] text-blue-100 leading-relaxed space-y-2">
+                                <div><strong>📲 Không thấy email hoặc email bị chặn?</strong> Mời bạn tham gia <strong>Nhóm Zalo Quan Tâm</strong> để nhận lịch Zoom &amp; hỗ trợ vào học ngay:</div>
+                                <a href="${INTEREST_ZALO_GROUP_URL}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-full py-2 px-3 rounded-lg bg-[#0068ff] hover:bg-blue-600 text-white font-bold text-xs text-center transition-colors">
+                                    💬 Tham gia Nhóm Zalo Quan Tâm ➔
+                                </a>
                             </div>
                         `;
                         trialStatusMsg.classList.remove("hidden");
