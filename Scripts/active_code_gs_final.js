@@ -6319,6 +6319,7 @@ function handleOnlineKickoffActivation_(body) {
   try {
     var safeName = escapeHtml_(fullName);
     var safeUrl = escapeHtml_(activationUrl);
+    var interestZaloUrl = 'https://zalo.me/g/7loppdh386fvvj0l6tom';
     var bodyHtml = '' +
       '<div class="greeting">Thân gửi Anh/Chị ' + safeName + ',</div>' +
       '<p class="paragraph">Cảm ơn Anh/Chị đã đăng ký tham gia <strong>Phiên Trực Tuyến: Khởi động với hạnh phúc</strong> (Chặng 1 — Delivering Happiness Movement cùng CultureCode).</p>' +
@@ -6326,16 +6327,24 @@ function handleOnlineKickoffActivation_(body) {
         '<span class="event-badge">Chặng 1 • ONLINE – Khởi động với hạnh phúc</span>' +
         '<div class="event-title">Tài khoản LMS cơ bản của Anh/Chị đã sẵn sàng</div>' +
         '<div class="event-detail"><strong>Phạm vi truy cập:</strong> Chặng 1 — Khởi động với hạnh phúc (Hệ thống học tập trực tuyến LMS).</div>' +
-        '<div class="event-detail"><strong>Hình thức &amp; Link Zoom:</strong> Thời gian chi tiết và đường dẫn phòng học Zoom sẽ được CultureCode Team gửi tới Anh/Chị qua email / Zalo trước khi chương trình diễn ra.</div>' +
+        '<div class="event-detail"><strong>Hình thức &amp; Link Zoom:</strong> Thời gian chi tiết và đường dẫn phòng học Zoom sẽ được CultureCode Team gửi tới Anh/Chị trong Nhóm Zalo Quan Tâm &amp; qua email trước khi chương trình diễn ra.</div>' +
       '</div>' +
       '<p class="paragraph">Để sẵn sàng cho phiên trực tuyến sắp tới, mời Anh/Chị nhấp vào nút bên dưới để kích hoạt tài khoản và trải nghiệm trước phần nội dung mở đầu của Chặng 1 (bao gồm định vị <strong>Giá Trị Cốt Lõi Cá Nhân (Me Values)</strong>):</p>' +
       '<p style="text-align:center; margin: 26px 0;">' +
         '<a class="btn" href="' + safeUrl + '" target="_blank" style="background:#d97706; color:#ffffff!important;">KÍCH HOẠT TÀI KHOẢN &amp; VÀO HỌC CHẶNG 1</a>' +
       '</p>' +
       '<div class="box warning">' +
-        '<strong>Lưu ý khi mở liên kết:</strong><br>' +
-        '1. Liên kết kích hoạt chỉ sử dụng một lần để đăng nhập nhanh vào LMS.<br>' +
-        '2. Nếu chưa thấy email này ở Hộp thư đến, Anh/Chị vui lòng kiểm tra mục <em>Spam / Quảng cáo</em> hoặc phản hồi lại email để CultureCode Team hỗ trợ.' +
+        '<strong>⏱️ Lưu ý quan trọng khi mở liên kết:</strong><br>' +
+        '1. Liên kết kích hoạt <strong>chỉ có hiệu lực trong 1 giờ và sử dụng một lần</strong>. Hãy bấm nút màu cam ở trên ngay bây giờ.<br>' +
+        '2. Nếu mở email muộn quá 1 giờ và liên kết đã hết hạn, Anh/Chị chỉ cần truy cập <a href="https://culturecode-feedforward.vercel.app/lms" target="_blank" style="color:#b45309; font-weight:700; text-decoration:underline;">https://culturecode-feedforward.vercel.app/lms</a>, bấm <em>"Người mới chưa có tài khoản? Nhận liên kết kích hoạt học thử Chặng 1"</em> để nhận liên kết mới ngay trong 10 giây.' +
+      '</div>' +
+      '<div class="box" style="background:#eff6ff; border-color:#93c5fd;">' +
+        '<strong style="color:#1d4ed8;">📲 Tham gia ngay Nhóm Zalo Quan Tâm (Nhận lịch Zoom &amp; Hỗ trợ kích hoạt):</strong><br>' +
+        '<p style="margin:8px 0 12px 0; font-size:13.5px; color:#1e3a8a;">Do email tự động đôi khi bị nhà cung cấp lọc/chặn, mời Anh/Chị tham gia Nhóm Zalo Quan Tâm để nhận lịch học Zoom và được CultureCode Team hỗ trợ vào LMS ngay khi cần.</p>' +
+        '<p style="text-align:center; margin:12px 0 8px 0;">' +
+          '<a class="btn" href="' + interestZaloUrl + '" target="_blank" style="background:#0068ff; color:#ffffff!important;">💬 Tham gia Nhóm Zalo Quan Tâm →</a>' +
+        '</p>' +
+        '<div style="font-size:12px; color:#334155; text-align:center; word-break:break-all;">Link nhóm: <a href="' + interestZaloUrl + '" target="_blank" style="color:#1d4ed8;">' + interestZaloUrl + '</a></div>' +
       '</div>';
 
     var htmlBody = renderEmailShell_(
